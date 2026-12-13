@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "josemunozmatos-com",
   "compatibility_date": "2026-12-01",
+  // Stand-in for josemunozmatos.webflow.io until launch, plus a preview URL per branch.
+  "workers_dev": true,
+  "preview_urls": true,
   // Static site only: no Worker script, Cloudflare serves the built files in dist/.
   "assets": {
     "directory": "./dist",
