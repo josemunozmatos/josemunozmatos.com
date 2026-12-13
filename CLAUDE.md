@@ -5,7 +5,9 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 ## Stack
 
 - Astro 7, fully static (no adapter). Content as Markdown/MDX in content collections.
-- Hosted on Cloudflare Workers with static assets (`wrangler.jsonc`), deployed by Workers Builds on every push. Every branch gets a preview URL.
+- Hosted on Cloudflare Workers with static assets (`wrangler.jsonc`), deployed by Workers Builds on every push.
+  - `main`: https://josemunozmatos-com.josemunozmatos.workers.dev (stand-in for josemunozmatos.webflow.io until launch)
+  - Each branch: `https://<branch-name-with-dashes>-josemunozmatos-com.josemunozmatos.workers.dev`. Cloudflare also comments a per-commit preview link on each pull request.
 - Redirects and headers go in `public/_redirects` and `public/_headers` (real 301s). Don't use Astro's `redirects` config: on a static site it makes meta-refresh pages.
 
 ## URLs
