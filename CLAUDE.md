@@ -1,0 +1,41 @@
+# josemunozmatos.com
+
+José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `docs/site-migration-brief.md` for the plan and phases, and `docs/design-system-audit.md` before touching styles.
+
+## Stack
+
+- Astro 7, fully static (no adapter). Content as Markdown/MDX in content collections.
+- Hosted on Cloudflare Workers with static assets (`wrangler.jsonc`), deployed by Workers Builds on every push. Every branch gets a preview URL.
+- Redirects and headers go in `public/_redirects` and `public/_headers` (real 301s). Don't use Astro's `redirects` config: on a static site it makes meta-refresh pages.
+
+## URLs
+
+- `trailingSlash: 'never'` and `build.format: 'file'`: `/about` is served from `about.html`. Never link with a trailing slash.
+- Every Webflow URL and RSS URL (`/blog/rss.xml`, `/bookmarks/rss.xml`, `/changelog/rss.xml`) must stay identical.
+
+## Content rules
+
+- Every collection has a strict schema in the content config.
+- Flat, simple frontmatter that maps one-to-one to CMS fields or Notion properties.
+- Every entry keeps a stable `id` (Webflow item ID on import).
+- Images live in one predictable folder per entry. No images left on Webflow's CDN.
+- Nothing only Claude knows: conventions belong in the schema or in this file.
+
+## Writing
+
+Anything José writes as himself follows `voice.md` in this folder. For publishing posts, fix grammar and spelling only; never change structure, voice or tone.
+
+## How we work
+
+- Never commit to `main`. Every change is a branch, a pull request with a preview link, then a merge after José approves.
+- Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
+- José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
+- Before pushing, check `gh auth status`: the personal account `josemunozmatos` must be active, not the Bold work account.
+- Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
+
+## Commands
+
+- `npm run dev` — local dev server
+- `npm run build` — build to `dist/`
+- `npm run check` — type check
+- `npm run preview` — build, then serve with Wrangler the way Cloudflare does
