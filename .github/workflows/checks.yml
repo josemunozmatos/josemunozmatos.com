@@ -27,6 +27,9 @@ jobs:
           args: --offline --no-progress --root-dir "${{ github.workspace }}/dist" --remap "https://josemunozmatos.com file://${{ github.workspace }}/dist" "dist/**/*.html"
           fail: true
       - name: Accessibility
+        env:
+          # Use the runner's preinstalled Chrome instead of Puppeteer's download.
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
           npx --yes serve@14 dist -l 4321 &
           npx --yes wait-on@8 http://localhost:4321
