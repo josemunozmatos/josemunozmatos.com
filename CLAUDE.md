@@ -20,7 +20,8 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 - Every collection has a strict schema in the content config.
 - Flat, simple frontmatter that maps one-to-one to CMS fields or Notion properties.
 - Every entry keeps a stable `id` (Webflow item ID on import).
-- Images live in one predictable folder per entry. No images left on Webflow's CDN.
+- Images live in one predictable folder per entry: `src/content/<collection>/<slug>/index.md` plus its images. Entries without images are `src/content/<collection>/<slug>.md`. No images left on Webflow's CDN.
+- Schemas are in `src/content.config.ts`. False booleans and empty fields are left out of files and default there.
 - Nothing only Claude knows: conventions belong in the schema or in this file.
 
 ## Writing
@@ -41,3 +42,4 @@ Anything José writes as himself follows `voice.md` in this folder. For publishi
 - `npm run build` — build to `dist/`
 - `npm run check` — type check
 - `npm run preview` — build, then serve with Wrangler the way Cloudflare does
+- `npm run export:webflow` — re-import every Webflow collection and image into `src/content` (needs `WEBFLOW_TOKEN` in `.env`). Rewrites imported entries; run it once more right before launch.

@@ -11,13 +11,16 @@
     "preview": "npm run build && wrangler dev",
     "check": "astro check",
     "deploy": "astro build && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "export:webflow": "node scripts/export-webflow.mjs"
   },
   "dependencies": {
     "astro": "^7.5.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
   },
