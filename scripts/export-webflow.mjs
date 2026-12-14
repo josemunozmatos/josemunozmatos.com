@@ -168,6 +168,7 @@ function localHref(href) {
   if (out === '') out = '/';
   if (out.startsWith('/') && out.length > 1) out = out.replace(/\/(?=$|[?#])/, '');
   out = LINK_FIXES[out] ?? out;
+  if (/^www\./i.test(out)) out = `https://${out}`; // links typed without https://
   return out.replace(/ /g, '%20');
 }
 
