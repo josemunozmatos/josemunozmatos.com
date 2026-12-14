@@ -30,3 +30,6 @@ pnpm-debug.log*
 # Personal writing-voice notes (kept local)
 voice.md
 voice-test-samples.md
+
+# Webflow export image cache
+.cache/
