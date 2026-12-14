@@ -13,7 +13,7 @@ tags: ["tech"]
 category: "tech"
 mastodonUrl: "https://mastodon.social/@josemunozmatos"
 threadsUrl: "https://www.threads.net/@josemunozmatos/post/C01tA0vry-Y/?igshid=ODhhZWM5NmIwOQ=="
-views: 4038
+views: 4057
 ---
 
 StandBy is a new feature in this year's iOS update. It is basically a kind of smart display for your ‌iPhone‌ that offers fast access to different screens of glanceable information. It activates when your phone is locked, in landscape mode, and charging.

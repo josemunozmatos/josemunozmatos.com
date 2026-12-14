@@ -9,7 +9,7 @@ showImage: true
 featured: true
 designPost: true
 tags: ["carplay","tesla","ux-design","ios","personal"]
-views: 118
+views: 126
 ---
 
 I've been an Apple person for years now. In 2019 I got a [Tesla](https://link.josemunozmatos.com/tesla) and I've been driving it daily ever since. And while I love the car and the UI, I've been missing CarPlay a lot. These past few days made it extra obvious. My Tesla is in the shop so I've been driving my wife's Volkswagen, and on top of that I've been testing [iOS 27](https://www.apple.com/ios/ios-27/) which has some genuinely great CarPlay improvements. The combo of driving a CarPlay car again while testing iOS 27 basically turned into an unplanned side by side comparison. Man, I really miss CarPlay. I keep searching for aftermarket ways to give a Tesla CarPlay capabilities and I keep hoping the rumors of Tesla supporting it officially will be true. I just really, really miss it.

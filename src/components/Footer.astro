@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import charizard from '../assets/site/charizard.gif';
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const webring = 'https://webri.ng/webring/cssjoy';
+const via = `?via=${site.url}`;
+---
+
+<footer class="gutter">
+  <div class="container">
+    <div class="columns">
+      <section aria-labelledby="footer-general">
+        <h2 id="footer-general">General</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/now">Now</a> &amp; <a href="/then">Then</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-fun">
+        <h2 id="footer-fun">Fun</h2>
+        <ul>
+          <li><a href="/uses">Uses</a></li>
+          <li><a href="/bookmarks">Bookmarks</a></li>
+          <li><a href="/collections/lego">Lego Collection</a></li>
+          <li>
+            <a href="https://cs.sjoy.lol" target="_blank" rel="noopener">Webring:</a>
+            <a href={`${webring}/previous${via}`} target="_blank" rel="noopener" aria-label="Previous site in the webring"><Icon name="arrow-left" size="0.875rem" /></a>
+            <a href={`${webring}/random${via}`} target="_blank" rel="noopener" aria-label="Random site in the webring">⁙</a>
+            <a href={`${webring}/next${via}`} target="_blank" rel="noopener" aria-label="Next site in the webring"><Icon name="arrow-right" size="0.875rem" /></a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-connect">
+        <h2 id="footer-connect">Connect</h2>
+        <ul>
+          <li><a href="/feeds">RSS Feeds</a></li>
+          <li><a href={site.mastodon} target="_blank" rel="me noopener">Mastodon</a></li>
+          <li><a href={`mailto:${site.email}?subject=Hello!`}>Email</a></li>
+          <li><a href={site.kofi} target="_blank" rel="noopener">Donate via Ko-fi</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="bottom">
+      <p>
+        © {`${site.name} ${year}`} – <a href="/changelog">Changelog</a> – <a href="/styleguide">Styleguide</a>
+      </p>
+      <Image src={charizard} alt="" height={27} />
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: auto;
+    border-top: var(--border-width) solid var(--border-default);
+    background-color: var(--bg-brand-subtle);
+  }
+  .columns {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--space-7);
+  }
+  h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-md);
+  }
+  ul {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm);
+  }
+  ul a {
+    color: var(--text-subtle);
+    text-decoration: none;
+  }
+  ul a:hover {
+    color: var(--link-brand-hover);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--border-default);
+  }
+  .bottom p {
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .bottom img {
+    max-height: 27px;
+    width: auto;
+  }
+  @media (max-width: 767px) {
+    .bottom {
+      padding-bottom: var(--space-7);
+    }
+  }
+  @media (max-width: 479px) {
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+    }
+  }
+</style>

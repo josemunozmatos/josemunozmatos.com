@@ -12,7 +12,7 @@ featured: true
 tags: ["review"]
 category: "tech"
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111448877074469345"
-views: 3496
+views: 3498
 ---
 
 Since Apple announced HomeKit Secure Video, I have been wanting to get a compatible Video Doorbell. The only problem was that for a while, there was no true wireless option that supported Homekit natively. This was frustrating in my case because we live in an apartment complex that does not have built-in wiring for doorbells. And although we own the place, because of our thick concrete walls, it was impossible to install them.

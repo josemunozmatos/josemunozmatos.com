@@ -7,7 +7,7 @@ featured: true
 tags: ["ios","mac","this-site"]
 category: "meta"
 series: "this-site"
-views: 57
+views: 58
 ---
 
 ![](./cleanshot-2023-03-14-at-16-01-16-2.jpg)

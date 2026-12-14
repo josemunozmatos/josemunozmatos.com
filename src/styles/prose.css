@@ -1,0 +1,166 @@
+/* Long-form text from Markdown (posts, changelog, product descriptions). */
+
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose h1 {
+  margin: var(--space-7) 0 var(--space-6);
+}
+.prose h2 {
+  margin: var(--space-12) 0 1.25rem;
+}
+.prose h3 {
+  margin: 2.25rem 0 1.25rem;
+}
+.prose h4 {
+  margin: var(--space-7) 0 var(--space-6);
+}
+.prose h5 {
+  margin: 1.25rem 0 var(--space-6);
+}
+
+.prose p {
+  margin: 0 0 1.25rem;
+  line-height: var(--leading-prose);
+}
+
+/* Lists with the live site's custom bullets */
+.prose ul,
+.prose ol {
+  color: var(--text-secondary);
+  line-height: 170%;
+}
+.prose ul {
+  list-style: none;
+  margin: -0.25rem 0 1.25rem;
+  padding-left: 1.75rem;
+}
+.prose ol {
+  margin: 1.3rem 0;
+  padding-left: var(--space-8);
+}
+.prose li {
+  margin-bottom: var(--space-5);
+  padding-left: var(--space-2);
+}
+.prose li:last-child {
+  margin-bottom: 0;
+}
+.prose ul > li::before {
+  content: '•';
+  color: var(--text-secondary);
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+.prose ul ul > li::before {
+  content: '◦';
+}
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--space-5);
+  margin-bottom: 0;
+}
+
+.prose blockquote {
+  margin: 0 0 1.25rem;
+  padding: 0 1.25rem;
+  border-left: 0.25rem solid var(--border-default);
+  color: var(--text-subtle);
+  line-height: 160%;
+}
+.prose blockquote p {
+  color: inherit;
+}
+
+/* Images and captions (Markdown image titles become captions) */
+.prose img {
+  display: block;
+  border-radius: var(--radius-lg);
+}
+.prose figure {
+  margin: var(--space-7) 0;
+}
+.prose figcaption {
+  margin-top: var(--space-4);
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+}
+.prose p:has(> img:only-child) {
+  margin: var(--space-7) 0;
+}
+
+/* Code blocks (Shiki adds the colors) */
+.prose pre {
+  margin: var(--space-8) 0 var(--space-7);
+  padding: 2em;
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-code) !important;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Heading anchor links, shown on hover */
+.prose :is(h2, h3, h4) {
+  position: relative;
+}
+.prose .heading-anchor {
+  position: absolute;
+  left: -1.5rem;
+  padding-right: var(--space-4);
+  color: var(--text-subtle);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.prose :is(h2, h3, h4):hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Callouts: old posts used a "callout" div or a restyled h6 */
+.prose .callout,
+.prose h6 {
+  margin: 0 0 1.25rem;
+  padding: var(--space-6) var(--space-7);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-md);
+}
+.prose .callout {
+  display: flex;
+  padding: var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+.prose .callout-icon {
+  display: none;
+}
+.prose .callout p {
+  margin: var(--space-4) 0 0;
+  line-height: var(--leading-sm);
+}
+.prose .callout :is(ul, ol) {
+  margin: var(--space-5) 0 0;
+  padding-left: var(--space-6);
+}
+.prose .callout li {
+  margin-bottom: var(--space-2);
+}

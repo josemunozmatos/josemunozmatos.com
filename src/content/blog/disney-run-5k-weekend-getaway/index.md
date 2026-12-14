@@ -8,7 +8,7 @@ showExcerpt: true
 featured: true
 tags: ["journal"]
 category: "personal"
-views: 109
+views: 112
 ---
 
 Since I started this Blog I always envisioned posting blogs about my trips, and for the past 3 trips I’ve started the draft but never got to post it. So this year I decided that is enough, we recently came back from our trip to Orlando where we participated in the Run Disney 5k! it wont be perfect, pics wont be edited and wont be perfectly curated but here it goes! Better live than on my drafts!

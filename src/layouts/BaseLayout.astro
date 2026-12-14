@@ -1,0 +1,78 @@
+---
+// Every page: <head> tags, header, footer and analytics.
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { feeds, site } from '../lib/site';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import defaultOg from '../assets/site/og-home.png';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image = defaultOg, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', quality: 80 })).src, site.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={og} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={og} />
+    <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+    {feeds.map((f) => <link rel="alternate" type="application/rss+xml" title={f.title} href={new URL(f.href, site.url)} />)}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main" class="gutter">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline defer src={site.tinylytics}></script>
+  </body>
+</html>
+
+<style>
+  main {
+    margin-block: var(--space-10);
+  }
+  @media (max-width: 767px) {
+    main {
+      margin-block: var(--space-12);
+    }
+  }
+  .skip-link {
+    position: absolute;
+    left: var(--space-6);
+    top: -3rem;
+    padding: var(--space-4) var(--space-6);
+    background: var(--bg-default);
+    border-radius: var(--radius-md);
+  }
+  .skip-link:focus {
+    top: var(--space-6);
+  }
+</style>

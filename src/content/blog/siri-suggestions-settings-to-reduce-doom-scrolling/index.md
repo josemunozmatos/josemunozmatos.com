@@ -6,7 +6,7 @@ image: "./img-2897.png"
 showImage: true
 showExcerpt: true
 featured: true
-views: 151
+views: 152
 ---
 
 As anyone, I like to occasionally doomscroll. I’ve realized that I need to be intentional about it, which is why I purposely reserve time in the afternoon for diving into the feeds. The issue is those sneaky moments when I pick up my phone for a quick task and get sucked into an app without intending to. Apps like X, Facebook, Threads and Instagram are the main culprits.

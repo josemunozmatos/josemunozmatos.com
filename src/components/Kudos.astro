@@ -1,0 +1,42 @@
+---
+// Tinylytics kudos button. The Tinylytics script (in BaseLayout) fills in the count.
+interface Props {
+  size?: 'tiny' | 'default';
+}
+const { size = 'default' } = Astro.props;
+---
+
+<button class:list={['tinylytics_kudos', size]} aria-label="Give kudos to this post"></button>
+
+<style>
+  button {
+    min-height: 1.5rem;
+    min-width: 2.5rem;
+    padding: 1px 9px;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: 20px;
+    background: none;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    box-shadow: var(--shadow-button);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--gray-100);
+  }
+  .tiny {
+    min-height: 1.25rem;
+    padding: 1px 8px;
+    border-radius: 27px;
+    color: var(--text-subtle);
+    font-size: 10px;
+    box-shadow: none;
+  }
+  :global(.did_select) {
+    background: var(--gray-100);
+    filter: grayscale(80%);
+    cursor: not-allowed;
+  }
+</style>

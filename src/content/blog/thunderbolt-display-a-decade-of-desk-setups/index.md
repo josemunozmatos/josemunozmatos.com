@@ -8,7 +8,7 @@ image: "./feature-image.jpg"
 showImage: true
 featured: true
 tags: ["apple","tech"]
-views: 608
+views: 613
 ---
 
 Last week Apple released an [internal memo](https://www.macrumors.com/2023/05/02/thunderbolt-display-obsolete-list/) announcing that they will add Thunderbolt Display to their list of obsolete products. The news struck me as I used mine for almost 10 years straight, and it became one of my all-time favorite and longest-lasting Apple products.

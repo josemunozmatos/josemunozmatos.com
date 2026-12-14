@@ -8,7 +8,7 @@ showImage: true
 featured: true
 tags: ["iphone","review","uses"]
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111133351588400934"
-views: 2728
+views: 2733
 ---
 
 I recently upgraded to the iPhone 15 Pro, and I love it! It feels much smaller and lighter, and I'm having tons of fun playing with the Action Button. I've been upgrading my iPhone annually and every year, I buy and test multiple cases looking for the perfect one. This year, I wanted to share my insights and maybe help others decide.

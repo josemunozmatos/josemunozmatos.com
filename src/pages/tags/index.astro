@@ -1,0 +1,26 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import TagList from '../../components/TagList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTags } from '../../lib/posts';
+
+const tags = (await getTags()).map((t) => ({ id: t.id, title: t.data.title }));
+---
+
+<BaseLayout title="Tags" description="A list of topics from my blog posts sorted alphabetically.">
+  <PageHeader title="Tags">
+    <p>
+      A list of topics from my blog posts sorted alphabetically. I'm working on adding a number for how many blog posts
+      there are in each tag. <a href="/blog">View all posts instead</a>.
+    </p>
+  </PageHeader>
+  <div class="container list">
+    <TagList tags={tags} />
+  </div>
+</BaseLayout>
+
+<style>
+  .list {
+    padding-block: var(--space-8);
+  }
+</style>

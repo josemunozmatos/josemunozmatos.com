@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/site/avatar-small.avif';
+import { navLinks, site } from '../lib/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="gutter">
+  <nav class="container" aria-label="Main">
+    <a class="logo" href="/">
+      <Image src={avatar} alt="" width={64} height={64} />
+      <span>{site.name}</span>
+    </a>
+    <ul>
+      {
+        navLinks.map((l) => (
+          <li>
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    padding-top: var(--space-8);
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--text-default);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.01rem;
+    text-decoration: none;
+  }
+  .logo img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+  }
+  ul {
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul a {
+    color: var(--text-subtle);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.01rem;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  ul a:hover {
+    color: var(--button-hover);
+  }
+  ul a[aria-current='page'] {
+    color: var(--link-brand);
+    font-weight: var(--weight-semibold);
+  }
+  @media (max-width: 479px) {
+    .logo {
+      gap: 0.3rem;
+    }
+    .logo,
+    ul a {
+      font-size: var(--text-sm);
+      line-height: var(--leading-xs);
+    }
+    .logo img {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    ul {
+      gap: 0.6rem;
+    }
+  }
+</style>

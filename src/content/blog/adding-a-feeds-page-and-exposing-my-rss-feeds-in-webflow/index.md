@@ -11,7 +11,7 @@ tags: ["webflow","tech","rss","shortcuts","this-site"]
 category: "meta"
 series: "this-site"
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111381900687887255"
-views: 197
+views: 198
 ---
 
 I’ve been a massive fan of RSS since the Google Reader days. So, naturally, I added feeds to my site. This week, I read an [excellent post](https://rknight.me/please-expose-your-rss/) by Robb explaining how difficult it was for him to find the RSS feeds on most personal websites. Even though mine have been accessible in the nav footer, I wanted to follow his tips to make them even more discoverable.

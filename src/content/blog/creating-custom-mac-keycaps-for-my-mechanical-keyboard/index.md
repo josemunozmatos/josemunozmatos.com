@@ -9,7 +9,7 @@ showImage: true
 showExcerpt: true
 featured: true
 tags: ["uses","mac"]
-views: 4442
+views: 4459
 ---
 
 I was thrilled to have my desk setup [showcased](https://www.workspaces.xyz/p/278-jose-munoz) on [Workpsaces.xyz](https://www.workspaces.xyz/p/278-jose-munoz), a weekly newsletter about, you guessed it, workspaces. Afterward, a few people reached out with some questions about my mechanical keyboard and its keycaps. I thought it would be nice to share the keyboard’s specs plus go over how to order custom keycaps. Let's dive in!

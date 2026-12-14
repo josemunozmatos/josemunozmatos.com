@@ -1,0 +1,52 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import PostList from '../../components/PostList.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import TagList from '../../components/TagList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ogImage from '../../assets/site/og-blog.png';
+import { getPosts, getTags } from '../../lib/posts';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const tags = (await getTags()).map((t) => ({ id: t.id, title: t.data.title }));
+---
+
+<BaseLayout
+  title="Blog"
+  description="A blog covering tech, design, home automation, productivity, Lego, and more."
+  image={ogImage}
+>
+  <PageHeader title="Blog Archive">
+    <p>
+      I write about tech, design, home automation, productivity, Lego, and more. You can also browse by <a href="/tags"
+        >tags/topics</a
+      >.
+    </p>
+    <p>Subscribe via <a href="/blog/rss.xml">RSS feed</a> or <a href="https://buttondown.email/josemunozmatos">email</a>.</p>
+  </PageHeader>
+
+  <div class="container">
+    {
+      years.map((year) => (
+        <section aria-labelledby={`year-${year}`}>
+          <SectionHeading id={`year-${year}`}>{year}</SectionHeading>
+          <PostList posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
+        </section>
+      ))
+    }
+    <section aria-labelledby="tags">
+      <SectionHeading id="tags">Tags</SectionHeading>
+      <TagList tags={tags} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    padding-block: var(--space-8);
+  }
+  section + section {
+    margin-top: var(--space-10);
+  }
+</style>

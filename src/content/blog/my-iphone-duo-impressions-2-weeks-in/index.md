@@ -8,7 +8,7 @@ showExcerpt: true
 featured: true
 tags: ["iphone","apple","review","tech"]
 category: "tech"
-views: 43
+views: 52
 notionId: "422f839e-95fa-8168-a60a-d241693881fa"
 ---
 

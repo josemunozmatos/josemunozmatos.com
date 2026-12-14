@@ -1,12 +1,24 @@
 {
   "defaults": {
     "standard": "WCAG2AA",
-    "runners": ["axe"],
-    "chromeLaunchConfig": { "args": ["--no-sandbox"] }
+    "runners": [
+      "axe"
+    ],
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox"
+      ]
+    }
   },
   "urls": [
     "http://localhost:4321/",
     "http://localhost:4321/about",
-    "http://localhost:4321/404"
+    "http://localhost:4321/404",
+    "http://localhost:4321/blog",
+    "http://localhost:4321/blog/my-iphone-duo-impressions-2-weeks-in",
+    "http://localhost:4321/blog/favorites-of-2023",
+    "http://localhost:4321/blog/creating-a-meeting-room-display-from-an-old-ipad-mini",
+    "http://localhost:4321/tags",
+    "http://localhost:4321/tags/apple"
   ]
 }

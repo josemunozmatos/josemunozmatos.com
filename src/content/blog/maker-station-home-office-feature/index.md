@@ -11,7 +11,7 @@ featured: true
 tags: ["lego","star-wars","smart-home","homekit","notion","design","personal","tech","apps","home-project","mac","apple","featured","automation"]
 category: "tech"
 series: "home-office"
-views: 567
+views: 569
 ---
 
 Last month, I posted pictures of my setup on Reddit, and it got decent upvotes and comments. After that, the folks at [Maker Stations](https://www.makerstations.io/) asked if they could showcase my setup on their site, and I agreed! You can read the article at [Maker Stations](https://www.makerstations.io/jose-product-designer-setup/). Still, I thought it would be a good idea to include it on my site for posterity and documentation purposes.

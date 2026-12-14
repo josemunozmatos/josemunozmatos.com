@@ -9,7 +9,7 @@ showImage: true
 featured: true
 tags: ["shortcuts","automation"]
 series: "automation-april"
-views: 426
+views: 431
 ---
 
 The [MacStories](https://www.macstories.net/) team is hosting this month their yearly event [Automation April](https://www.macstories.net/stories/enter-your-shortcuts-in-the-2023-automation-april-shortcuts-contest/). It's a Month-Long community event about automation and Shortcuts. One of the many activities for the month-long event is a Shortcuts Contest. They encourage the community to submit their favorite shortcuts for a panel of judges to select winners for one of the contest's many categories. I enjoy the event and seeing how creative people get with their shortcut submissions.

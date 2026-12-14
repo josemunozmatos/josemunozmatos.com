@@ -6,7 +6,7 @@ image: "./image.png"
 showImage: true
 featured: true
 tags: ["automation","smart-home","ipad","shortcuts","homekit"]
-views: 5397
+views: 5408
 ---
 
 Since I shifted to working remotely because of the pandemic, I've been looking for ways to improve my home office setup and daily workflows. One of the improvements was finding an easy way to let my wife know when I was in meetings and for how long. Sure, I could just share my calendar with her, but I wanted something more glanceable and always visible.

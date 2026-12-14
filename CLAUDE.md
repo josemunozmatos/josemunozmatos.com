@@ -24,6 +24,12 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 - Schemas are in `src/content.config.ts`. False booleans and empty fields are left out of files and default there.
 - Nothing only Claude knows: conventions belong in the schema or in this file.
 
+## Pages
+
+- Layout: `src/layouts/BaseLayout.astro` (head tags, nav, footer, Tinylytics). Shared settings and links: `src/lib/site.ts`. Post helpers: `src/lib/posts.ts`.
+- Pages not rebuilt yet use `src/components/ComingSoon.astro` so links work on previews. Replace each one with its real page.
+- Markdown images with a title (`![alt](./img.jpg "Caption")`) render as a figure with a caption.
+
 ## Writing
 
 Anything José writes as himself follows `voice.md` in this folder. For publishing posts, fix grammar and spelling only; never change structure, voice or tone.

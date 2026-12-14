@@ -9,7 +9,7 @@ showExcerpt: true
 featured: true
 tags: ["links"]
 category: "links"
-views: 279
+views: 283
 ---
 
 Some links only call for part of the blog post, but sometimes, I want to share some of the good stuff I encounter online. Each link was first saved to my [/bookmarks page](/bookmarks) using a Shortcut and Notion, learn check this post if you want to learn more about my process. Enjoy this month's bookmarks!

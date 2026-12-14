@@ -22,6 +22,12 @@ const API = 'https://api.webflow.com/v2';
 const SITE_HOST = /^https?:\/\/(www\.)?josemunozmatos\.com/i;
 const MAX_WIDTH = 2400;
 
+// Links in Webflow content that were already broken, mapped to where they should go.
+const LINK_FIXES = {
+  '/blog-post-test/apps-and-tech-i-use-to-help-me-finally-finish-video-games':
+    '/blog/apps-and-tech-im-using-to-help-me-finish-more-video-games',
+};
+
 const COLLECTIONS = {
   blog: '63dfff501693d1324908f722',
   tags: '640ccfacdb7cbcf9a2f002ac',
@@ -161,6 +167,7 @@ function localHref(href) {
   let out = href.replace(SITE_HOST, '');
   if (out === '') out = '/';
   if (out.startsWith('/') && out.length > 1) out = out.replace(/\/(?=$|[?#])/, '');
+  out = LINK_FIXES[out] ?? out;
   return out.replace(/ /g, '%20');
 }
 
