@@ -1,14 +1,11 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Page not found · José Muñoz Matos</title>
-  </head>
-  <body>
-    <h1>Page not found</h1>
-    <p><a href="/">Back home</a></p>
-  </body>
-</html>
+<BaseLayout title="Not Found">
+  <PageHeader title="Page Not Found">
+    <p>The page you are looking for doesn't exist or has been moved.</p>
+    <p><a href="/">Go Home</a></p>
+  </PageHeader>
+</BaseLayout>

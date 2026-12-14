@@ -1,0 +1,51 @@
+---
+import { formatDate, isoDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  shortDate?: boolean;
+}
+const { post, shortDate = false } = Astro.props;
+const { title, date, excerpt } = post.data;
+---
+
+<a class="card" href={`/blog/${post.id}`}>
+  <time datetime={isoDate(date)}>{formatDate(date, shortDate ? 'short' : 'long')}</time>
+  <span class="title">{title}</span>
+  {excerpt && <span class="excerpt">{excerpt}</span>}
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 100%;
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .card:hover {
+    background-color: var(--bg-hover);
+  }
+  time {
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .title {
+    color: var(--text-default);
+    font-weight: var(--weight-semibold);
+  }
+  .excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+</style>

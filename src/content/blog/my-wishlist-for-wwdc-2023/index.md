@@ -9,7 +9,7 @@ showImage: true
 featured: true
 tags: ["apple","apple-event","ios","ipad","iphone"]
 series: "wwdc"
-views: 29
+views: 31
 ---
 
 It's almost [WWDC](https://developer.apple.com/wwdc23/special-event/) time. As always, I've already blocked my work calendar so I can watch the keynote live. Also, for the first time, I will be making my wishlist public. For years I've made lists like this one in private on Apple Notes. This year I'm excited that I have my own place to post these and start a sort of series where I can look back each year.

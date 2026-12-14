@@ -11,7 +11,7 @@ featured: true
 tags: ["tech","rss"]
 category: "tech"
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111530255729727499"
-views: 1022
+views: 1025
 ---
 
 I’ve written before about my love for [RSS](https://en.wikipedia.org/wiki/RSS) before. My favorite time of day is when I go through my feeds with Reeder on my iPad mini every morning. While I've been extremely happy for years with [Reeder](https://reederapp.com/) as my RSS reading app, I've faced issues with their Reeder Feeds iCloud service.

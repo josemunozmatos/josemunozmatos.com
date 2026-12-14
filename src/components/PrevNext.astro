@@ -1,0 +1,55 @@
+---
+import type { Post } from '../lib/posts';
+
+interface Props {
+  older?: Post;
+  newer?: Post;
+}
+const { older, newer } = Astro.props;
+---
+
+<nav aria-label="More posts">
+  <div>
+    {
+      older && (
+        <>
+          <span>The one before</span>
+          <a href={`/blog/${older.id}`}>{older.data.title}</a>
+        </>
+      )
+    }
+  </div>
+  <div class="next">
+    <span>Up next</span>
+    {newer ? <a href={`/blog/${newer.id}`}>{newer.data.title}</a> : <a href="/blog">View all blogs</a>}
+  </div>
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 50%;
+  }
+  .next {
+    text-align: right;
+  }
+  span {
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+  }
+  a {
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+    text-decoration-color: currentColor;
+  }
+  a:hover {
+    color: var(--link-brand-hover);
+  }
+</style>

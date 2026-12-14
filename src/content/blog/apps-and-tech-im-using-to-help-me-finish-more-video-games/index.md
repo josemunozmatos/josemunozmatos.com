@@ -7,7 +7,7 @@ image: "./feature-image.png"
 showImage: true
 featured: true
 tags: ["gaming","ipad","uses","iphone"]
-views: 856
+views: 859
 ---
 
 I consider myself more of a casual gamer, but I still enjoy playing video games a lot. But lately, I've been having a problem - I start many games but never finish them. For example, I began Battlefront 2 in 2018 and finished it in 2023! While others may be trying to cut back on gaming time, I'm looking for ways to help me play more.

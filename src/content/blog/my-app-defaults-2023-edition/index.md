@@ -8,7 +8,7 @@ showExcerpt: true
 featured: true
 tags: ["apple","apps","tech","ios","mac","ipad"]
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111370148043936976"
-views: 445
+views: 450
 ---
 
 In a similar fashion to [uses.tech](https://uses.tech/) or the [nownownow.com](https://nownownow.com/about) Rob Knight created a [list](https://defaults.rknight.me/) of people's blog posts going over their default apps. I love this kind of repositories that encourages discovering other personal blog posts, so I figured I’d jump on the bandwagon.

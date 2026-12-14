@@ -1,0 +1,146 @@
+/*
+  Design tokens. Values copied from the live Webflow site (source of truth
+  until launch); names follow the Figma design system. Base tokens hold raw
+  values; purpose tokens only point at base tokens. See DESIGN.md.
+*/
+
+:root {
+  /* ---------- Base: blue ---------- */
+  --blue-10: #f6f9fd;
+  --blue-50: #e7f1ff;
+  --blue-75: #dee8f7;
+  --blue-100: #c0d5f2;
+  --blue-200: #9fbeea;
+  --blue-300: #74a2e2;
+  --blue-400: #578edb;
+  --blue-500: #2d72d2;
+  --blue-600: #2a69c0;
+  --blue-700: #215297;
+  --blue-800: #194076;
+  --blue-900: #133058;
+
+  /* ---------- Base: gray ---------- */
+  --gray-0: #ffffff;
+  --gray-100: #f6f7f8;
+  --gray-200: #f1f2f4;
+  --gray-300: #dcdfe4;
+  --gray-400: #b4bac5;
+  --gray-500: #8691a2;
+  --gray-600: #758195;
+  --gray-700: #606e85;
+  --gray-800: #44546f;
+  --gray-900: #2c3e5e;
+  --gray-1000: #172c4f;
+  --gray-1100: #091e43;
+  --gray-1200: #051329;
+
+  /* Alpha grays (gray-1100 at an opacity) */
+  --gray-a-100: rgb(9 30 67 / 3%);
+  --gray-a-200: rgb(9 30 67 / 6%);
+  --gray-a-300: rgb(9 30 67 / 14%);
+  --gray-a-400: rgb(9 30 67 / 31%);
+  --gray-a-500: rgb(9 30 67 / 50%);
+
+  /* ---------- Base: status and brands ---------- */
+  --green-500: #057f5f;
+  --red-500: #d92b0d;
+  --teal-400: #5dccda;
+  --kofi-50: #fff5f2;
+  --kofi-200: #ffccbc;
+  --code-900: #232c39;
+
+  /* ---------- Purpose: text ---------- */
+  --text-default: var(--gray-1000);
+  --text-secondary: var(--gray-800);
+  /* gray-600 on the live site; one step darker to pass WCAG AA contrast */
+  --text-subtle: var(--gray-700);
+  --text-disabled: var(--gray-500);
+  --text-bullets: var(--gray-400);
+  --text-on-brand: var(--gray-0);
+
+  /* ---------- Purpose: links ---------- */
+  --link-default: var(--gray-1000);
+  /* blue-500 on the live site; one step darker to pass WCAG AA contrast */
+  --link-brand: var(--blue-600);
+  --link-brand-hover: var(--blue-800);
+  --link-underline: var(--blue-100);
+
+  /* ---------- Purpose: buttons ---------- */
+  --button-default: var(--blue-500);
+  --button-hover: var(--blue-600);
+  --button-inverse: var(--blue-75);
+
+  /* ---------- Purpose: backgrounds ---------- */
+  --bg-page: var(--blue-10);
+  --bg-default: var(--gray-0);
+  --bg-brand-subtle: var(--blue-50);
+  --bg-subtle: var(--gray-a-100);
+  --bg-hover: var(--gray-a-200);
+  --bg-selection: var(--blue-200);
+  --bg-code: var(--code-900);
+  --bg-kofi: var(--kofi-50);
+
+  /* ---------- Purpose: borders ---------- */
+  --border-default: var(--gray-a-300);
+  --border-subtle: var(--gray-a-200);
+  --border-kofi: var(--kofi-200);
+  --focus-ring: var(--blue-500);
+
+  /* ---------- Type ---------- */
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  --text-md: 1rem; /* 16 */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.25rem; /* 20 */
+  --text-2xl: 1.5rem; /* 24 */
+  --text-3xl: 2rem; /* 32 */
+
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-md: 1.5rem;
+  --leading-prose: 1.75rem;
+  --leading-heading: 1.2;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Space ---------- */
+  --space-0: 0;
+  --space-1: 0.125rem; /* 2 */
+  --space-2: 0.25rem; /* 4 */
+  --space-3: 0.375rem; /* 6 */
+  --space-4: 0.5rem; /* 8 */
+  --space-5: 0.75rem; /* 12 */
+  --space-6: 1rem; /* 16 */
+  --space-7: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-9: 2.5rem; /* 40 */
+  --space-10: 4rem; /* 64 */
+  --space-11: 4.5rem; /* 72 */
+  --space-12: 3rem; /* 48, added for the port */
+
+  /* ---------- Radius, borders, shadows ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+  --border-width: 1px;
+  --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
+
+  /* ---------- Layout ---------- */
+  --width-content: 630px;
+  --width-wide: 45.2rem;
+  --gutter: 2.5rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+}

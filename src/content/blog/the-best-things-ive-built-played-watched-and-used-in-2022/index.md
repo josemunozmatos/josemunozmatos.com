@@ -6,7 +6,7 @@ excerpt: "It’s the end of the year, but before I turn the page (or mount a new
 featured: true
 tags: ["lego","gaming","journal","movies","tv-shows","apple"]
 series: "favorites-of-the-year"
-views: 50
+views: 51
 ---
 
 It's the end of the year, but before I turn the page (or mount a new calendar) and move on to 2023, I'd like to make a quick list of some of my favorite fun things from the year.

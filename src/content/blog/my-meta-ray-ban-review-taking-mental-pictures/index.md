@@ -9,7 +9,7 @@ showExcerpt: true
 featured: true
 tags: ["review","tech","uses"]
 category: "tech"
-views: 430
+views: 437
 ---
 
 I finally bought the [Meta RayBans](https://capitaloneshopping.com/p/ray-ban-meta-wayfarer-large-smar/KQ6GDSHQW7) after months of listening to the folks over at Mac Stories say that it's the best piece of tech they have bought in a while. It's now been a few months of testing, so I decided to share my overview and experience.

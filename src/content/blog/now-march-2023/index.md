@@ -28,7 +28,7 @@ views: 34
 
 -   [Habit](https://apps.apple.com/us/app/habit-tracker/id1438388363) — After years of looking for a habits app similar to the way of life but with widgets support that fit into my mental model, I found this app that, although its UI is unconventional, checks all the boxes.
 -   [Mona](https://mastodon.social/@MonaApp) & [Ivory](https://tapbots.com/ivory/) — I switched entirely from Twitter to mastodon. I like these two clients the most after trying out a few other betas for other apps.
--   [Sofa](https://www.sofahq.com/) — [Using this app to track my downtime, movies, tv shows, and video games.](/blog-post-test/apps-and-tech-i-use-to-help-me-finally-finish-video-games)
+-   [Sofa](https://www.sofahq.com/) — [Using this app to track my downtime, movies, tv shows, and video games.](/blog/apps-and-tech-im-using-to-help-me-finish-more-video-games)
 -   [Arc](https://thebrowser.company/) — Giving it a try specifically for [Webflow](https://webflow.grsm.io/josemunozmatos); the UI is minimal, making [webflow.com](https://webflow.grsm.io/josemunozmatos) feel like a native app. [Use my invite code.](https://arc.net/gift/b5373640)
 
 ### 📺 Watching

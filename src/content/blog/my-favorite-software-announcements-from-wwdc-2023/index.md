@@ -8,7 +8,7 @@ featured: true
 tags: ["apple","apple-event"]
 series: "wwdc"
 showSeriesCard: true
-views: 34
+views: 35
 ---
 
 I'm still digesting all the new things announced two days after Apple's WWDC. I was pleasantly surprised at how robust their section on software is this year, considering they had to dedicate time to VisionPro.

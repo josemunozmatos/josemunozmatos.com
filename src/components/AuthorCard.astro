@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/site/avatar-large.avif';
+import { site } from '../lib/site';
+import InfoCard from './InfoCard.astro';
+---
+
+<InfoCard>
+  <div class="author">
+    <Image src={avatar} alt="" width={180} />
+    <div class="text">
+      <h2>Hi, I'm <a href="/about">{site.name}</a></h2>
+      <p>
+        UX Manager at <a href="https://bold.com/">BOLD</a> from Puerto Rico. I write about Apple, smart home, desk setups,
+        and productivity. I also co-run <a href="https://shopcuevascloset.com/">Cuevas Closet</a> with my wife.
+      </p>
+      <p>Say hi via <a href={site.threads}>Threads</a> or <a href={`mailto:${site.email}`}>Email</a></p>
+    </div>
+  </div>
+</InfoCard>
+
+<style>
+  .author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-left: -0.75rem;
+  }
+  img {
+    width: 90px;
+    height: auto;
+    flex-shrink: 0;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-full);
+  }
+  .text {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+  .text :global(h2) {
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+  @media (max-width: 479px) {
+    .author {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-left: 0;
+    }
+    img {
+      width: 100px;
+    }
+  }
+</style>

@@ -1,0 +1,159 @@
+/* Base element styles, copied from the live site. Components style themselves. */
+
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  color: var(--text-default);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--bg-selection);
+  color: var(--text-secondary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  line-height: var(--leading-heading);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: 2.375rem;
+}
+h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+}
+h3 {
+  font-size: 1.1rem;
+  font-weight: var(--weight-semibold);
+}
+h4 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+h5 {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+h6 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-md);
+  color: var(--text-secondary);
+}
+
+/* Mobile headings get smaller (the live site made them bigger; fixed per DESIGN.md). */
+@media (max-width: 479px) {
+  h1 {
+    font-size: var(--text-2xl);
+    line-height: 2rem;
+  }
+  h2 {
+    font-size: var(--text-xl);
+    line-height: 1.8rem;
+  }
+  h3 {
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+strong {
+  font-weight: var(--weight-semibold);
+}
+
+a {
+  color: var(--link-brand);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.1em;
+}
+a:hover {
+  color: var(--link-brand-hover);
+  text-decoration-color: var(--link-brand-hover);
+  text-decoration-thickness: 0.09em;
+}
+
+:focus-visible {
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--border-default);
+  margin: var(--space-8) 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--text-default);
+  background: var(--bg-hover);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page width helpers */
+.container {
+  width: 100%;
+  max-width: var(--width-content);
+  margin-inline: auto;
+}
+.container-wide {
+  width: 100%;
+  max-width: var(--width-wide);
+  margin-inline: auto;
+}
+.gutter {
+  padding-inline: var(--gutter);
+}

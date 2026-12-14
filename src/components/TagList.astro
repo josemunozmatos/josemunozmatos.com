@@ -1,0 +1,44 @@
+---
+// Tag chips linking to /tags/[slug].
+interface Props {
+  tags: { id: string; title: string }[];
+  label?: string;
+}
+const { tags, label = 'Tags' } = Astro.props;
+---
+
+<ul aria-label={label}>
+  {
+    tags.map((t) => (
+      <li>
+        <a href={`/tags/${t.id}`}>{t.title}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: block;
+    padding: var(--space-1) 0.6rem;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    text-transform: lowercase;
+    text-decoration: none;
+  }
+  a:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-subtle);
+  }
+</style>

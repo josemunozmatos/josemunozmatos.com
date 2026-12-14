@@ -132,6 +132,6 @@ A few notes:
 -   80% of the time writing this was spent looking for URLs, which I stored in a Notion database in case I need to reuse them.
 -   I live in Puerto Rico, where it's never below 85℉, so even tho I own outerwear, I barely use it.
 -   Some of the links on this site are affiliate links. However, I have not been paid to review any of these products. I have used all of the products mentioned and determined they work best for me, independent of any affiliate program being available for them.
--   These are the first stores I check to see if I can stock up on discount season. Oh, and remember to use a cash-back service like [Rakuten](www.rakuten.com/r/JOSEMU200?eeid=28187)! It does work, and the percentages stack up quickly.
+-   These are the first stores I check to see if I can stock up on discount season. Oh, and remember to use a cash-back service like [Rakuten](https://www.rakuten.com/r/JOSEMU200?eeid=28187)! It does work, and the percentages stack up quickly.
 
 I hope this was interesting! I would love to learn about others' clothing and accessory essentials, so please [let me know](mailto:hello@josemunozmatos.com?subject=Clothing%20and%20Accesories) if you write something similar. Also, let me know if we have at least 1 item in common. I'm currently looking for recommendations on everyday T-shirts and workout shirts.

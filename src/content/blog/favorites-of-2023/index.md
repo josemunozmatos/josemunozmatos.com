@@ -13,7 +13,7 @@ series: "favorites-of-the-year"
 showSeriesCard: true
 mastodonUrl: "https://mastodon.social/@josemunozmatos/111586951027289947"
 threadsUrl: "https://www.threads.net/@josemunozmatos/post/C05EIFOrsu1/?igshid=ODhhZWM5NmIwOQ=="
-views: 165
+views: 166
 ---
 
 As I did [last year](/blog/the-best-things-ive-built-played-watched-and-used-in-2022), I thought it’d be fun to go through various media I most enjoyed this past year 2023. I might be a little bit early for this kind of post but I want to get it out of the way before others start popping off and I get too self-conscious of my choices.

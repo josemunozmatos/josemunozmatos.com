@@ -9,7 +9,7 @@ featured: true
 tags: ["lego","home-project","homekit","smart-home","tech"]
 category: "tech"
 series: "home-office"
-views: 394
+views: 396
 ---
 
 Right after publishing my updated home office setup earlier this year, we started looking for a new place. I'm happy we found one we love, but that meant that the office had to be completely redone. I took it as an opportunity to fix and add things I always wanted to change about my previous office. I want to better utilize the space to fit more Lego as my collection grows exponentially. I also wanted to give the room more uses other than just working and taking meetings. I want to be able to use the room to build Legos, have a proper workbench, and maybe even play games. Hopefully this will be the first of a series of post of projects I'm working on the new house.
