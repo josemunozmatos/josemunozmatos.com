@@ -164,3 +164,24 @@
 .prose .callout li {
   margin-bottom: var(--space-2);
 }
+
+/* Two images side by side (Webflow's floated left/right pairs). Stacks on phones. */
+.prose .image-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-6);
+  margin-block: var(--space-8);
+}
+.prose .image-pair > * {
+  margin: 0;
+}
+.prose .image-pair img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 479px) {
+  .prose .image-pair {
+    grid-template-columns: 1fr;
+  }
+}

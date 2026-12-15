@@ -1,5 +1,58 @@
 ---
-import ComingSoon from '../../components/ComingSoon.astro';
+import { Image } from 'astro:assets';
+import PageFooter from '../../components/PageFooter.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import display from '../../assets/site/lego-display.avif';
+import minifigures from '../../assets/site/lego-minifigures.avif';
+import { site } from '../../lib/site';
+import '../../styles/prose.css';
+
+const brickset = 'https://brickset.com/sets/ownedby-josemunozmatos';
+const notion = 'https://josemunoz.notion.site/6b7671b354664522985a108d789717c1?v=9461ac98844547369678ded89d7b36f8';
+const notify = encodeURIComponent('Notify me about Lego Collection page');
 ---
 
-<ComingSoon title="Lego Collection" />
+<BaseLayout title="Lego" description="My Lego collection: the sets and minifigures I own.">
+  <PageHeader title="Lego Collection">
+    <p>
+      This is a placeholder page for my lego collection. I'm currently designing the pages and working on syncing my
+      collection from Notion to display it on my site. In the meantime you can check out the collection over in <a
+        href={brickset}>Brickset</a
+      > or behind the scenes in <a href={notion}>Notion</a>. <a href={`mailto:${site.email}?subject=${notify}`}
+        >Let me know</a
+      > if you want to be notified when I launch the page.
+    </p>
+  </PageHeader>
+  <div class="container buttons">
+    <a class="button" href={brickset}>View collection in Brickset</a>
+    <a class="button secondary" href={notion}>View collection in Notion</a>
+  </div>
+  <div class="container prose photos">
+    <figure>
+      <Image src={display} alt="A corner of shelves full of Lego sets, with minifigure cases on the wall" widths={[630, 1260]} sizes="(max-width: 767px) 100vw, 630px" />
+      <figcaption>My collection display as of March 2023.</figcaption>
+    </figure>
+    <figure>
+      <Image
+        src={minifigures}
+        alt="A wall case full of Lego minifigures next to a shelf of books"
+        widths={[630, 1260]}
+        sizes="(max-width: 767px) 100vw, 630px"
+      />
+      <figcaption>A glimpse of my custom lego minifigure display.</figcaption>
+    </figure>
+  </div>
+  <PageFooter />
+</BaseLayout>
+
+<style>
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+  .photos {
+    padding-top: var(--space-4);
+  }
+</style>

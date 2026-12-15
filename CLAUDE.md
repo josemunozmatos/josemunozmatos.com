@@ -27,7 +27,7 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 ## Pages
 
 - Layout: `src/layouts/BaseLayout.astro` (head tags, nav, footer, Tinylytics). Shared settings and links: `src/lib/site.ts`. Post helpers: `src/lib/posts.ts`.
-- Pages not rebuilt yet use `src/components/ComingSoon.astro` so links work on previews. Replace each one with its real page.
+- `/styleguide` reads `src/styles/tokens.css` directly, so new tokens show up there on their own.
 - The body text of /about and /uses is in the `pages` collection (`src/content/pages/<slug>/index.md`). /now shows the newest post in the `now` series; /then lists them all.
 - Markdown images with a title (`![alt](./img.jpg "Caption")`) render as a figure with a caption.
 

@@ -1,5 +1,251 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+// The site's design system, read straight from tokens.css so it never goes out of date.
+import InfoCard from '../components/InfoCard.astro';
+import Kudos from '../components/Kudos.astro';
+import LinkList from '../components/LinkList.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PostCard from '../components/PostCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+import tokensCss from '../styles/tokens.css?raw';
+import '../styles/prose.css';
+
+// Only the first :root block: the mobile overrides come after it.
+const root = tokensCss.slice(tokensCss.indexOf(':root'), tokensCss.indexOf('}'));
+const tokens = [...root.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({ name, value: value.trim() }));
+const group = (test: (name: string) => boolean) => tokens.filter((t) => test(t.name));
+
+const palette = group((n) => /^(blue|gray|gray-a|green|red|teal|kofi|code)-/.test(n));
+const purpose = group((n) => /^(text|link|button|bg|border|focus)-/.test(n) && n !== 'border-width');
+const sizes = group((n) => /^text-(xs|sm|md|lg|xl|2xl|3xl)$/.test(n));
+const space = group((n) => /^space-\d+$/.test(n) && n !== 'space-0').sort(
+  (a, b) => parseFloat(a.value) - parseFloat(b.value),
+);
+const radius = group((n) => n.startsWith('radius-'));
+
+const [post] = await getPosts();
+const links = (await getPosts()).slice(0, 2).map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date }));
 ---
 
-<ComingSoon title="Styleguide" />
+<BaseLayout title="Styleguide" description="The colors, type, spacing and components this site is built with.">
+  <PageHeader title="Styleguide">
+    <p>
+      The colors, type, spacing and components this site is built with. Every value comes from <code
+        >src/styles/tokens.css</code
+      >, so this page always matches the site.
+    </p>
+  </PageHeader>
+
+  <div class="container">
+    <section aria-labelledby="sg-palette">
+      <SectionHeading id="sg-palette">Color palette</SectionHeading>
+      <ul class="swatches">
+        {
+          palette.map((t) => (
+            <li>
+              <span class="swatch" style={`background: var(--${t.name})`} />
+              <code>{t.name}</code>
+              <span class="value">{t.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-purpose">
+      <SectionHeading id="sg-purpose">Color by purpose</SectionHeading>
+      <p class="note">Components use these names, never the palette directly.</p>
+      <ul class="swatches">
+        {
+          purpose.map((t) => (
+            <li>
+              <span class="swatch" style={`background: var(--${t.name})`} />
+              <code>{t.name}</code>
+              <span class="value">{t.value.replace(/var\(--([\w-]+)\)/, '$1')}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-type">
+      <SectionHeading id="sg-type">Type</SectionHeading>
+      <div class="type">
+        <p class="h1-sample">Heading 1</p>
+        <p class="h2-sample">Heading 2</p>
+        <p class="h3-sample">Heading 3</p>
+        {
+          sizes.map((t) => (
+            <p style={`font-size: var(--${t.name})`}>
+              <code>{t.name}</code> {t.value} · The quick brown fox jumps over the lazy dog
+            </p>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-space">
+      <SectionHeading id="sg-space">Spacing and radius</SectionHeading>
+      <ul class="bars">
+        {
+          space.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="bar" style={`width: var(--${t.name})`} />
+              <span class="value">{t.value.replace(/\s*\/\*.*\*\//, '')}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="radii">
+        {
+          radius.map((t) => (
+            <li>
+              <span class="corner" style={`border-radius: var(--${t.name})`} />
+              <code>{t.name}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-components">
+      <SectionHeading id="sg-components">Components</SectionHeading>
+      <div class="components">
+        <div class="row">
+          <a class="button" href="#sg-components">Primary</a>
+          <a class="button secondary" href="#sg-components">Secondary</a>
+          <a class="button tertiary" href="#sg-components">Tertiary</a>
+          <Kudos />
+        </div>
+        <PostCard post={post} />
+        <LinkList items={links} />
+        <InfoCard>
+          <h2>Info card</h2>
+          <p>Used under posts for popular posts, the author card and the newsletter.</p>
+        </InfoCard>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-prose" class="prose">
+      <SectionHeading id="sg-prose">Post text</SectionHeading>
+      <p>
+        Body text in posts, with a <a href="#sg-prose">link</a>, <strong>bold</strong>, <em>italic</em> and <code
+          >inline code</code
+        >.
+      </p>
+      <ul>
+        <li>A bullet point</li>
+        <li>Another bullet point</li>
+      </ul>
+      <blockquote><p>A quote from somewhere else.</p></blockquote>
+      <div class="callout">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">A callout, for side notes and tables of contents.</div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  section {
+    margin-top: var(--space-9);
+  }
+  .note {
+    margin-bottom: var(--space-6);
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  code {
+    font-size: var(--text-xs);
+  }
+  .value {
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-6);
+  }
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .swatch {
+    height: 3rem;
+    margin-bottom: var(--space-2);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .type {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .type p {
+    color: var(--text-default);
+  }
+  .h1-sample,
+  .h2-sample,
+  .h3-sample {
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-heading);
+  }
+  .h1-sample {
+    font-size: var(--text-3xl);
+  }
+  .h2-sample {
+    font-size: var(--text-2xl);
+  }
+  .h3-sample {
+    font-size: var(--text-xl);
+  }
+  .bars {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: 6rem auto 1fr;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .bar {
+    height: var(--space-6);
+    border-radius: var(--radius-xs);
+    background: var(--button-default);
+  }
+  .radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-7);
+    margin-top: var(--space-8);
+  }
+  .radii li {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+  }
+  .corner {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--button-default);
+    background: var(--bg-brand-subtle);
+  }
+  .components {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+  }
+</style>

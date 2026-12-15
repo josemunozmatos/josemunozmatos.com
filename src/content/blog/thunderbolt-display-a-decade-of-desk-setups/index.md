@@ -15,9 +15,13 @@ Last week Apple released an [internal memo](https://www.macrumors.com/2023/05/02
 
 I got the display in 2013, and while it makes me feel a bit old, it still feels like it was yesterday! Back then, I was in college studying graphic design and doing freelance branding and web design work. I decided to splurge on buying the display at its full price of $999. That might be cheap for a monitor by today's standards, but it was a significant investment for an 18-year-old in college. Looking back, it was well worth it, and I never regretted my purchase.
 
+<div class="image-pair">
+
 ![](./thunderbolt-display-hero-1.jpg)
 
 ![](./thunderbolt-display-back-1.jpg)
+
+</div>
 
 By far, my favorite feature was that it allowed me to have a 1-cable connection to my Macbook via Thunderbolt. The 1 cable had a split at the end that offered both a [Thunderbolt](https://en.wikipedia.org/wiki/Thunderbolt_(interface)) for the connection and [Magsafe](https://en.m.wikipedia.org/wiki/MagSafe_(Mac)) for the power. As the years passed and cables evolved, the Thunderbolt display continued to work thanks to [adapters](https://support.apple.com/en-us/HT207443). Eventually, when thunderbolt technology evolved, the MagSafe part wasn't even necessary.
 
@@ -45,9 +49,13 @@ Although it got the display in 2013, This was the first pic I could find with th
 
 This is from my last year of college while working on my thesis project, a board game about Graphic Design history. The setup feels similar, except I spot new speakers behind the Thunderbolt display.
 
+<div class="image-pair">
+
 ![Phill was the best.](./img-5023-1.jpg "Phill was the best.")
 
 ![Designing a logo while watching Gilmore Girls.](./img-9021-1.jpg "Designing a logo while watching Gilmore Girls.")
+
+</div>
 
 ### April 2018: At the office
 
