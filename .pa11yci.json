@@ -19,6 +19,14 @@
     "http://localhost:4321/blog/favorites-of-2023",
     "http://localhost:4321/blog/creating-a-meeting-room-display-from-an-old-ipad-mini",
     "http://localhost:4321/tags",
-    "http://localhost:4321/tags/apple"
+    "http://localhost:4321/tags/apple",
+    "http://localhost:4321/uses",
+    "http://localhost:4321/now",
+    "http://localhost:4321/then",
+    "http://localhost:4321/feeds",
+    "http://localhost:4321/bookmarks",
+    "http://localhost:4321/bookmarks/12-months-with-the-ipad-mini",
+    "http://localhost:4321/changelog",
+    "http://localhost:4321/changelog/2023-03-21"
   ]
 }

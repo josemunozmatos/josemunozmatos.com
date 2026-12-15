@@ -1,0 +1,47 @@
+---
+// Kudos and "Reply via email" at the end of a page, with an optional message below.
+import Kudos from './Kudos.astro';
+import { site } from '../lib/site';
+
+const subject = encodeURIComponent('Re: Josemunozmatos.com');
+---
+
+<footer class="container">
+  <div class="row">
+    <Kudos />
+    <span aria-hidden="true">·</span>
+    <a href={`mailto:${site.email}?subject=${subject}`}>Reply via email</a>
+  </div>
+  {
+    Astro.slots.has('default') && (
+      <p>
+        <slot />
+      </p>
+    )
+  }
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    padding-top: var(--space-7);
+    border-top: var(--border-width) solid var(--border-default);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+  }
+  .row a {
+    color: var(--text-subtle);
+  }
+  p {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+</style>

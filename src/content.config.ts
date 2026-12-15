@@ -103,6 +103,12 @@ const products = defineCollection({
     }),
 });
 
+// Body text of standalone pages (/about, /uses). The file name is the page's URL.
+const pages = defineCollection({
+  loader: md('pages'),
+  schema: z.strictObject({ ...common, updated: z.coerce.date() }),
+});
+
 // Press mentions.
 const features = defineCollection({
   loader: md('features'),
@@ -134,4 +140,4 @@ const lego = defineCollection({
     }),
 });
 
-export const collections = { blog, tags, series, categories, bookmarks, changelog, products, features, lego };
+export const collections = { pages, blog, tags, series, categories, bookmarks, changelog, products, features, lego };

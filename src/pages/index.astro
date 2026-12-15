@@ -1,5 +1,295 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import HomeSection from '../components/HomeSection.astro';
+import Icon from '../components/Icon.astro';
+import LinkList from '../components/LinkList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+import { site } from '../lib/site';
+
+const posts = await getPosts();
+const toLink = (p: (typeof posts)[number]) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date });
+const design = posts.filter((p) => p.data.designPost).map(toLink);
+const notes = posts
+  .filter((p) => p.data.featured && !p.data.designPost)
+  .slice(0, 6)
+  .map(toLink);
+
+const features = (await getCollection('features', (f) => f.data.featured && !f.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((f) => ({ href: f.data.url ?? '#', title: f.data.title, date: f.data.date }));
+
+const products = (await getCollection('products', (p) => p.data.type === 'My Digital Product' && !p.data.draft)).sort(
+  (a, b) => b.data.title.localeCompare(a.data.title),
+);
+
+const pages = [
+  { href: '/uses', emoji: '📱', title: 'Uses', text: 'Hardware & software I use' },
+  {
+    href: '/blog/home-office-update-oct-2024-new-home-new-office-in-progress-b813f',
+    emoji: '🖥️',
+    title: 'Desk & Office Setup',
+    text: 'In depth tour of my home office',
+  },
+  { href: '/now', emoji: '🕙', title: 'Now', text: "What I'm up to now" },
+  { href: '/bookmarks', emoji: '🔗', title: 'Bookmarks & Highlights', text: 'Links I collect across the web' },
+  { href: '/collections/lego', emoji: '🧱', title: 'Lego collection', text: 'All sets and minifigures I own.' },
+  { href: 'https://www.craft.do/s/KNXQayAqhf7z16', emoji: '🌟', title: 'Wishlist', text: 'List of things and apps I want' },
+];
+
+const connect = [
+  { href: site.threads, label: 'Threads' },
+  { href: site.mastodon, label: 'Mastodon' },
+  { href: site.twitter, label: 'Twitter' },
+  { href: site.linkedin, label: 'LinkedIn' },
+  { href: `mailto:${site.email}?subject=Hello!`, label: 'Email' },
+  { href: '/blog/rss.xml', label: 'RSS Feed' },
+];
 ---
 
-<ComingSoon title="Jose Munoz" />
+<BaseLayout
+  title="Jose Munoz | Product Designer"
+  description="Product designer, UX leader and entrepreneur in Puerto Rico. I share my love of tech, design, Lego, and more."
+>
+  <section class="container hero" aria-labelledby="hello">
+    <h1 id="hello"><span aria-hidden="true">✌️</span> Hello there, I'm <a href="/about">Jose</a></h1>
+    <p>
+      I’m a Product Designer, UX Leader, and entrepreneur based in Puerto Rico. I lead a design team at <a
+        href="https://www.bold.com">BOLD</a
+      >, partner with companies on UX strategy and AI workflows, and co-own <a href="https://shopcuevascloset.com"
+        >Cuevas Closet</a
+      > with my wife. Welcome to my tiny home on the internet where I share my love of tech, design, Lego, and more.
+    </p>
+    <div class="buttons">
+      <a class="button" href={`mailto:${site.email}`}>Work with me</a>
+      <a class="button secondary" href="/blog">Read the blog</a>
+    </div>
+  </section>
+
+  <HomeSection id="features" emoji="📣" title="Features" description="Publications I've been featured on">
+    <LinkList items={features} external />
+  </HomeSection>
+
+  <HomeSection id="made-by-me" emoji="🛠️" title="Made by Me" description="Digital products I built and use myself">
+    <ul class="products">
+      {
+        products.map((p) => (
+          <li>
+            <a class="product" href={p.data.url} target="_blank" rel="noopener">
+              {p.data.image && (
+                <Image src={p.data.image} alt={p.data.imageAlt ?? ''} widths={[300, 600]} sizes="300px" />
+              )}
+              <span class="product-text">
+                <span class="product-title">{p.data.title}</span>
+                <span class="product-summary">{p.data.summary}</span>
+              </span>
+              <span class="button secondary">
+                {p.data.linkText ?? p.data.buttonText}
+                <Icon name="arrow-up-right" size="1rem" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+
+  <HomeSection id="design" emoji="🎨" title="Design" description="Thoughts on UX, product design, and leading design teams">
+    <LinkList items={design} />
+  </HomeSection>
+
+  <HomeSection id="notes" emoji="📓" title="Notes" description="Tech, Lego, travel, and whatever else I'm into">
+    <LinkList items={notes} />
+    <div class="more">
+      <a class="button tertiary" href="/blog">View all writing <Icon name="arrow-right" size="1rem" /></a>
+      <a class="button tertiary" href="/blog/rss.xml">RSS</a>
+    </div>
+  </HomeSection>
+
+  <HomeSection id="pages" emoji="🗄️" title="Pages & Collections" description="Collection of pages I update regularly">
+    <ul class="pages">
+      {
+        pages.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="page-icon" aria-hidden="true">
+                {p.emoji}
+              </span>
+              <span>
+                <span class="page-title">{p.title}</span>
+                <span class="page-text">{p.text}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+
+  <HomeSection
+    id="connect"
+    emoji="🌐"
+    title="Connect with me online"
+    description="I can usually be found online as @josemunozmatos."
+  >
+    <ul class="connect">
+      {
+        connect.map((c) => (
+          <li>
+            <a href={c.href}>
+              {c.label} <Icon name="arrow-up-right" size="0.875rem" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: var(--space-9);
+  }
+  .hero h1 {
+    margin-bottom: var(--space-5);
+    font-size: 1.75rem;
+    line-height: var(--space-8);
+  }
+  .hero p {
+    color: var(--text-secondary);
+    line-height: var(--leading-prose);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .product {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    height: 100%;
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .product:hover {
+    background-color: var(--bg-hover);
+  }
+  .product img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .product-text {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .product-title {
+    color: var(--text-default);
+    font-weight: var(--weight-medium);
+  }
+  .product-summary {
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .product .button {
+    margin-top: auto;
+  }
+
+  .more {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    margin-left: calc(-1 * var(--space-6));
+  }
+
+  .pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .pages a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 100%;
+    padding: 0.8rem;
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .pages a:hover {
+    background-color: var(--bg-hover);
+  }
+  .page-icon {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 20px;
+    background-color: var(--bg-hover);
+    font-size: 1.1rem;
+  }
+  .page-title {
+    display: block;
+    color: var(--text-default);
+    font-weight: var(--weight-medium);
+  }
+  .page-text {
+    display: block;
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .connect {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: var(--space-6) var(--space-7);
+  }
+  .connect a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-subtle);
+    text-decoration: none;
+  }
+  .connect a:hover {
+    color: var(--link-brand-hover);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 479px) {
+    .hero {
+      padding-block: var(--space-7);
+    }
+    .products,
+    .pages,
+    .connect {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+// One bookmark: the linked title, author and date, the highlighted passage and my comment.
+import { render, type CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { formatDate, isoDate } from '../lib/posts';
+
+interface Props {
+  bookmark: CollectionEntry<'bookmarks'>;
+  showDate?: boolean;
+  headingLevel?: 'h1' | 'h2';
+}
+const { bookmark, showDate = true, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, url, author, date, comment } = bookmark.data;
+const { Content } = await render(bookmark);
+---
+
+<article>
+  <div class="head">
+    <Heading class="title">
+      <a href={url} target="_blank" rel="noopener">{title}<Icon name="arrow-up-right" size="0.875rem" /></a>
+    </Heading>
+    <p class="meta">
+      {author && <span>{author}</span>}
+      {author && showDate && <span aria-hidden="true">·</span>}
+      {showDate && <time datetime={isoDate(date)}>{formatDate(date)}</time>}
+    </p>
+  </div>
+  {
+    bookmark.body?.trim() && (
+      <blockquote>
+        <Content />
+      </blockquote>
+    )
+  }
+  {comment && <p class="comment">{comment}</p>}
+  <slot />
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .title {
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-md);
+  }
+  .title a {
+    color: var(--text-default);
+    text-decoration-color: var(--link-underline);
+  }
+  .title a:hover {
+    color: var(--link-brand-hover);
+  }
+  .title :global(svg) {
+    margin-left: var(--space-2);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--text-subtle);
+  }
+  blockquote {
+    margin: 0;
+    padding: 0 var(--space-6) 0 0.6rem;
+    border-left: 2px solid var(--border-default);
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    font-style: italic;
+    line-height: var(--leading-sm);
+  }
+  blockquote :global(p),
+  blockquote :global(a) {
+    color: inherit;
+  }
+  .comment {
+    color: var(--text-secondary);
+  }
+</style>

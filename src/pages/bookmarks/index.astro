@@ -1,0 +1,40 @@
+---
+import Bookmark from '../../components/Bookmark.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBookmarks } from '../../lib/entries';
+
+const bookmarks = await getBookmarks();
+---
+
+<BaseLayout title="Bookmarks" description="Passages I've highlighted from articles across the web.">
+  <PageHeader title="Bookmarks, Links & Highlights">
+    <p>
+      Passages I've highlighted from articles across the web. They are captured using Shortcuts, stored in a <a
+        href="https://josemunoz.notion.site/019f25dbfb404253942015fd2dc7dbd5?v=97e165e63a4b4697a98607c7c9ae7633"
+        >Notion database</a
+      > and added to this site.
+    </p>
+    <p><a href="/bookmarks/rss.xml">Subscribe to new bookmarks via RSS</a></p>
+  </PageHeader>
+  <ul class="container">
+    {
+      bookmarks.map((b) => (
+        <li>
+          <Bookmark bookmark={b} />
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    margin-block: var(--space-8) 0;
+    padding-left: 0;
+    list-style: none;
+  }
+</style>

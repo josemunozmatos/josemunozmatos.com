@@ -157,3 +157,45 @@ code {
 .gutter {
   padding-inline: var(--gutter);
 }
+
+/* Buttons (live site's .button, .is-secondary, .is-tertiary). Use on <a> or <button>. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--button-default);
+  color: var(--text-on-brand);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-sm);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-button);
+  transition: background-color 0.3s;
+}
+.button:hover {
+  background-color: var(--button-hover);
+  color: var(--text-on-brand);
+}
+.button.secondary {
+  background-color: var(--bg-default);
+  color: var(--text-default);
+}
+.button.secondary:hover {
+  background-color: var(--gray-100);
+  color: var(--text-default);
+}
+.button.tertiary {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--text-default);
+  box-shadow: none;
+}
+.button.tertiary:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-default);
+}

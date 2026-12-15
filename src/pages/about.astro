@@ -1,5 +1,46 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import photo from '../assets/site/about-me.avif';
+import '../styles/prose.css';
+
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
 ---
 
-<ComingSoon title="About" />
+<BaseLayout
+  title="About"
+  description="Husband, dog dad, and product designer living and working remotely in San Juan, Puerto Rico."
+>
+  <PageHeader title="About me" />
+  <div class="container-wide">
+    <Image
+      class="photo"
+      src={photo}
+      alt="A collage of photos: José at the Golden Gate Bridge, his desk, with his wife, his Lego shelf and a tennis court"
+      widths={[724, 1448]}
+      sizes="(max-width: 767px) 100vw, 724px"
+      loading="eager"
+    />
+  </div>
+  <div class="container prose body">
+    <Content />
+    <p>Visits by countries: <span class="tinylytics_countries"></span></p>
+    <p>All time visits: <span class="tinylytics_hits"></span></p>
+  </div>
+  <PageFooter />
+</BaseLayout>
+
+<style>
+  .photo {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  .body {
+    padding-top: var(--space-8);
+  }
+</style>
