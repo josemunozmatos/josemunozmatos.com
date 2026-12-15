@@ -29,6 +29,7 @@ const LINK_FIXES = {
 };
 
 const COLLECTIONS = {
+  pages: '63dfff3ce4e25ff2150d50a5', // body text of /about and /uses
   blog: '63dfff501693d1324908f722',
   tags: '640ccfacdb7cbcf9a2f002ac',
   years: '6421c9ae5e00f7a1643c9e93', // read only to name Lego years
@@ -391,6 +392,19 @@ for (const item of wf.products.items) {
     { folder: true },
   );
   count('products');
+}
+
+for (const item of wf.pages.items) {
+  const f = item.fieldData;
+  const dir = await entryDir('pages', f.slug);
+  const body = await toMarkdown(f.content, dir, new Set());
+  // The page shows the month in the item's name ("Uses March 2023") as its last update.
+  const named = f.name.match(/([A-Z][a-z]+ \d{4})$/)?.[1];
+  const updated = named ? new DateOnly(new Date(`1 ${named} UTC`).toISOString()) : day(item.createdOn);
+  await writeEntry('pages', f.slug, { ...base(item), updated, ...draft(item) }, body, {
+    folder: true,
+  });
+  count('pages');
 }
 
 for (const item of wf.features.items) {

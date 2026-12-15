@@ -1,0 +1,49 @@
+---
+// A home page section: small heading with an emoji, a one-line description, then content.
+interface Props {
+  id: string;
+  emoji: string;
+  title: string;
+  description: string;
+}
+const { id, emoji, title, description } = Astro.props;
+---
+
+<section class="container" aria-labelledby={id}>
+  <div class="heading">
+    <h2 id={id}><span aria-hidden="true">{emoji}</span> {title}</h2>
+    <p>{description}</p>
+  </div>
+  <slot />
+</section>
+
+<style>
+  section {
+    padding-top: 4.25rem;
+  }
+  .heading {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-7);
+  }
+  h2 {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-md);
+  }
+  p {
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  @media (max-width: 767px) {
+    section {
+      padding-top: var(--space-10);
+    }
+  }
+  @media (max-width: 479px) {
+    section {
+      padding-top: 3.5rem;
+    }
+  }
+</style>

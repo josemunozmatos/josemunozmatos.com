@@ -6,6 +6,9 @@ export const site = {
   email: 'hello@josemunozmatos.com',
   mastodon: 'https://mastodon.social/@josemunozmatos',
   threads: 'https://www.threads.net/@josemunozmatos',
+  twitter: 'https://twitter.com/josemunozmatos',
+  linkedin: 'https://www.linkedin.com/in/josemunozmatos/',
+  newsletter: 'https://buttondown.email/josemunozmatos',
   kofi: 'https://ko-fi.com/josemunozmatos',
   kofiTip: 'https://ko-fi.com/josemunozmatos/tip',
   buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
@@ -20,5 +23,8 @@ export const navLinks = [
   { href: '/feeds', label: 'RSS' },
 ];
 
-// The bookmarks and changelog feeds are added here when their pages are built.
-export const feeds = [{ href: '/blog/rss.xml', title: "Jose Munoz's Blog" }];
+export const feeds = [
+  { href: '/blog/rss.xml', title: "Jose Munoz's Blog" },
+  { href: '/bookmarks/rss.xml', title: "Jose Munoz's Bookmarks" },
+  { href: '/changelog/rss.xml', title: 'Jose Munoz Changelog' },
+];

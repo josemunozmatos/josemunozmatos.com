@@ -1,0 +1,64 @@
+---
+// A plain list of links with a date under each (home page lists, /then).
+import Icon from './Icon.astro';
+import { formatDate, isoDate } from '../lib/posts';
+
+interface Props {
+  items: { href: string; title: string; date: Date }[];
+  external?: boolean;
+}
+const { items, external = false } = Astro.props;
+---
+
+<ul>
+  {
+    items.map(({ href, title, date }) => (
+      <li>
+        <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+          {title}
+          {external && <Icon name="arrow-up-right" size="0.75rem" />}
+        </a>
+        <time datetime={isoDate(date)}>{formatDate(date)}</time>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  a {
+    color: var(--text-default);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: color 0.2s ease-out;
+  }
+  a:hover {
+    color: var(--link-brand-hover);
+    text-decoration: underline;
+  }
+  a :global(svg) {
+    margin-left: var(--space-2);
+    color: var(--text-secondary);
+  }
+  time {
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  @media (max-width: 479px) {
+    ul {
+      gap: 1.25rem;
+    }
+  }
+</style>

@@ -1,5 +1,35 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import { getEntry, render } from 'astro:content';
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/prose.css';
+
+const page = (await getEntry('pages', 'uses'))!;
+const { Content } = await render(page);
+const updated = page.data.updated.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<ComingSoon title="Uses" />
+<BaseLayout title="Uses" description="Living list of the hardware and apps I use daily.">
+  <PageHeader title="Uses">
+    <p>
+      This is a living list of my setup of hardware and apps I use daily. The page follows a similar structure to others
+      that have contributed to <a href="https://uses.tech/">uses.tech</a>.
+    </p>
+    <p class="updated">Last updated: {updated}</p>
+  </PageHeader>
+  <div class="container prose body">
+    <Content />
+  </div>
+  <PageFooter />
+</BaseLayout>
+
+<style>
+  .body {
+    padding-top: var(--space-8);
+  }
+  .updated {
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+  }
+</style>

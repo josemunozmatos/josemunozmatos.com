@@ -1,5 +1,64 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+import '../styles/prose.css';
+
+const feed = (path: string) => `${site.url}${path}`;
 ---
 
-<ComingSoon title="Feeds" />
+<BaseLayout title="RSS Feeds" description="RSS feeds for my blog posts, bookmarks and website changelog.">
+  <PageHeader title="RSS Feeds">
+    <p>
+      These are <a href="https://en.wikipedia.org/wiki/RSS">RSS</a> or <a
+        href="https://en.wikipedia.org/wiki/Atom_(web_standard)">Atom</a
+      > feeds, you can use to keep up to date with my blog posts or other websites. To get started with RSS in general and
+      subscribing to feeds check out <a href="https://aboutfeeds.com">About Feeds</a> (It’s free!).
+    </p>
+  </PageHeader>
+  <div class="container prose body">
+    <ul>
+      <li>
+        <strong>Posts</strong> (<a href="/blog/rss.xml"><strong>RSS - {feed('/blog/rss.xml')}</strong></a>): All blog
+        posts from my site.
+      </li>
+      <li>
+        <strong>Bookmarks & Highlights</strong> (<a href="/bookmarks/rss.xml"
+          ><strong>RSS - {feed('/bookmarks/rss.xml')}</strong></a
+        >): links I've saved and highlighted from articles around the web. <a href="/bookmarks">Take a look</a>.
+      </li>
+      <li>
+        <strong>Changelog</strong> (<a href="/changelog/rss.xml"><strong>RSS - {feed('/changelog/rss.xml')}</strong></a
+        >): Stay updated on changes, updates and improvements I make to my website. <a href="/changelog">Take a look</a
+        >.
+      </li>
+    </ul>
+    <p>
+      If you don’t want to get another app or are not into RSS you can also get updates via email <a
+        href={site.newsletter}>here</a
+      >.
+    </p>
+    <h3>My RSS Setup</h3>
+    <p>
+      My favorite app for getting and reading RSS has always been <a href="https://reederapp.com">Reeder</a>. I use that
+      combined with <a href="/blog/from-reeder-s-icloud-feeds-to-feedbin-finding-the-perfect-rss-service"
+        >Feedbin as my RSS aggregator service to sync my feeds.</a
+      >
+    </p>
+    <div class="callout">
+      <p>
+        I wrote about how I <a href="/blog/adding-a-feeds-page-and-exposing-my-rss-feeds-in-webflow"
+          >added feeds to my page in webflow</a
+        > if you are interested.
+      </p>
+    </div>
+  </div>
+  <PageFooter>This page was inspired by Cory Dransfeldt.</PageFooter>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-top: var(--space-8);
+  }
+</style>

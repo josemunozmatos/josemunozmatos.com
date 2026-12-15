@@ -1,0 +1,52 @@
+---
+// One changelog entry: the date, then the list of changes.
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'changelog'>;
+  headingLevel?: 'h1' | 'h2';
+}
+const { entry, headingLevel: Heading = 'h2' } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<article>
+  <Heading class="date"><time datetime={entry.data.title}>{entry.data.title}</time></Heading>
+  <div class="changes">
+    <Content />
+  </div>
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .date {
+    color: var(--text-default);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-md);
+  }
+  .changes {
+    color: var(--text-secondary);
+    line-height: 1.3rem;
+  }
+  .changes :global(p) {
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-prose);
+  }
+  .changes :global(> :last-child) {
+    margin-bottom: 0;
+  }
+  .changes :global(ul) {
+    margin: 0;
+    padding-left: var(--space-7);
+  }
+  .changes :global(li) {
+    margin-bottom: 0.3rem;
+    padding-left: var(--space-2);
+    line-height: var(--leading-md);
+  }
+</style>

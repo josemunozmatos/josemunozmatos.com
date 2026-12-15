@@ -1,0 +1,35 @@
+---
+import ChangelogEntry from '../../components/ChangelogEntry.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getChangelog } from '../../lib/entries';
+
+const entries = await getChangelog();
+---
+
+<BaseLayout title="Changelog" description="A list of changes, updates and improvements I've made to my website.">
+  <PageHeader title="Changelog">
+    <p>I like to keep a record of all the updates, improvements, and new features I make on the website.</p>
+    <p><a href="/changelog/rss.xml">Subscribe to new updates via RSS feed</a></p>
+  </PageHeader>
+  <ul class="container">
+    {
+      entries.map((entry) => (
+        <li>
+          <ChangelogEntry entry={entry} />
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    margin-block: var(--space-8) 0;
+    padding-left: 0;
+    list-style: none;
+  }
+</style>

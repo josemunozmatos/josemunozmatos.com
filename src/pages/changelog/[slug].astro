@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ChangelogEntry from '../../components/ChangelogEntry.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getChangelog } from '../../lib/entries';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getChangelog()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'changelog'>;
+}
+const { entry } = Astro.props;
+const changes = (entry.body ?? '').replace(/^[-*]\s+/gm, '- ').replace(/\s+/g, ' ').trim();
+---
+
+<BaseLayout title={`Changelog: ${entry.data.title}`} description={`Date: ${entry.data.title} | Changes: ${changes}`}>
+  <PageHeader title="Changelog" back={{ href: '/changelog', label: 'Back to the changelog' }} />
+  <div class="container">
+    <ChangelogEntry entry={entry} />
+    <footer>
+      <p>
+        I write each update in a Notion database. Learn more about the <a href="/uses">apps I use</a> or <a
+          href={`mailto:${site.email}?subject=Hi!`}>reach out via email</a
+        > if you have any comments or questions!
+      </p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  footer {
+    margin-top: var(--space-9);
+    padding-top: var(--space-7);
+    border-top: var(--border-width) solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+</style>
