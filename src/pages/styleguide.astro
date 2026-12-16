@@ -7,6 +7,7 @@ import PageHeader from '../components/PageHeader.astro';
 import PostCard from '../components/PostCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-styleguide.png';
 import { getPosts } from '../lib/posts';
 import tokensCss from '../styles/tokens.css?raw';
 import '../styles/prose.css';
@@ -28,7 +29,7 @@ const [post] = await getPosts();
 const links = (await getPosts()).slice(0, 2).map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date }));
 ---
 
-<BaseLayout title="Styleguide" description="The colors, type, spacing and components this site is built with.">
+<BaseLayout image={ogImage} title="Styleguide" description="The colors, type, spacing and components this site is built with.">
   <PageHeader title="Styleguide">
     <p>
       The colors, type, spacing and components this site is built with. Every value comes from <code

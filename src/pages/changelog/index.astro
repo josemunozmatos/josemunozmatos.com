@@ -2,12 +2,13 @@
 import ChangelogEntry from '../../components/ChangelogEntry.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ogImage from '../../assets/site/og-changelog.png';
 import { getChangelog } from '../../lib/entries';
 
 const entries = await getChangelog();
 ---
 
-<BaseLayout title="Changelog" description="A list of changes, updates and improvements I've made to my website.">
+<BaseLayout image={ogImage} title="Changelog" description="A list of changes, updates and improvements I've made to my website.">
   <PageHeader title="Changelog">
     <p>I like to keep a record of all the updates, improvements, and new features I make on the website.</p>
     <p><a href="/changelog/rss.xml">Subscribe to new updates via RSS feed</a></p>

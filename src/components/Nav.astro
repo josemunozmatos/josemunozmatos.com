@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/site/avatar-small.avif';
-import { navLinks, site } from '../lib/site';
+import { navLinks, pagePath, site } from '../lib/site';
 
-const path = Astro.url.pathname;
+const path = pagePath(Astro.url.pathname);
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 

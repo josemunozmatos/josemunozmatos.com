@@ -4,7 +4,9 @@ import { getBookmarks, shortDate } from '../../lib/entries';
 import { site } from '../../lib/site';
 
 export async function GET(context: APIContext) {
-  const bookmarks = await getBookmarks();
+  // Webflow served the newest 100. Keep that cap so RSS readers never get
+  // a flood of old bookmarks as new.
+  const bookmarks = (await getBookmarks()).slice(0, 100);
   return rss({
     title: "Jose Munoz's Bookmarks",
     description: "A feed of passages I've highlighted from blog posts and articles across the web.",

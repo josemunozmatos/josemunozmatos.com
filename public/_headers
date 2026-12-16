@@ -1,0 +1,4 @@
+# Keep the Cloudflare test addresses (main and branch previews) out of search
+# results. The real site is www.josemunozmatos.com.
+https://*.workers.dev/*
+  X-Robots-Tag: noindex
