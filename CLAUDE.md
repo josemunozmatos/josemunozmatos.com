@@ -41,6 +41,7 @@ Anything José writes as himself follows `voice.md` in this folder. For publishi
 - Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
 - Before pushing, check `gh auth status`: the personal account `josemunozmatos` must be active, not the Bold work account.
+- Small issues found along the way go in `docs/fix-later.md`; bigger work goes in the brief's phases.
 - Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
 ## Commands

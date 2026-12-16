@@ -8,7 +8,7 @@ import { getTags } from '../../lib/posts';
 const tags = (await getTags()).map((t) => ({ id: t.id, title: t.data.title }));
 ---
 
-<BaseLayout image={ogImage} title="Tags" description="A list of topics from my blog posts sorted alphabetically.">
+<BaseLayout image={ogImage} title="Tags" description="A list of tags and topics from my blog posts.">
   <PageHeader title="Tags">
     <p>
       A list of topics from my blog posts sorted alphabetically. I'm working on adding a number for how many blog posts

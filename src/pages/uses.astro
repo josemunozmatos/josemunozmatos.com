@@ -11,7 +11,7 @@ const { Content } = await render(page);
 const updated = page.data.updated.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout image={ogImage} title="Uses" description="Living list of the hardware and apps I use daily.">
+<BaseLayout image={ogImage} title="Uses" description="Living list of the hardware and apps I use daily">
   <PageHeader title="Uses">
     <p>
       This is a living list of my setup of hardware and apps I use daily. The page follows a similar structure to others
