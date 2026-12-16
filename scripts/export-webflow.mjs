@@ -9,7 +9,7 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import GithubSlugger from 'github-slugger';
@@ -277,6 +277,13 @@ async function writeEntry(collection, slug, data, body, { folder = false } = {})
   }
 }
 
+// The body of an entry already on disk, unless it is missing or still the error.
+async function restoredBody(collection, slug) {
+  const text = await readFile(path.join(CONTENT, collection, slug, 'index.md'), 'utf8').catch(() => '');
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+  return body && !body.includes('"name":"ProbeError"') ? body : undefined;
+}
+
 async function entryDir(collection, slug) {
   const dir = path.join(CONTENT, collection, slug);
   await rm(dir, { recursive: true, force: true });
@@ -307,10 +314,19 @@ const count = (c) => (counts[c] = (counts[c] ?? 0) + 1);
 
 for (const item of wf.blog.items) {
   const f = item.fieldData;
-  const dir = await entryDir('blog', f.slug);
-  const used = new Set();
-  const image = f['main-image']?.url ? await saveImage(f['main-image'].url, dir, used) : undefined;
-  const body = fixOldAnchors(await toMarkdown(f['post-body'], dir, used), f.slug);
+  // A failed Notion sync left some Webflow bodies as an error message. Those
+  // posts were restored by hand from Notion: keep their folder and body.
+  const broken = /"name":"ProbeError"/.test(f['post-body'] ?? '');
+  const restored = broken ? await restoredBody('blog', f.slug) : undefined;
+  if (broken && !restored) console.warn(`! ${f.slug}: Webflow body is an error message; restore it from Notion`);
+  const dir = restored ? path.join(CONTENT, 'blog', f.slug) : await entryDir('blog', f.slug);
+  const used = new Set(restored ? ['feature-image.jpg'] : []);
+  const image = f['main-image']?.url
+    ? restored
+      ? `./${(await readdir(dir)).find((n) => n.startsWith('feature-image'))}`
+      : await saveImage(f['main-image'].url, dir, used)
+    : undefined;
+  const body = restored ?? fixOldAnchors(await toMarkdown(f['post-body'], dir, used), f.slug);
   await writeEntry(
     'blog',
     f.slug,
