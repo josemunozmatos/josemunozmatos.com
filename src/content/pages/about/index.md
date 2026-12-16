@@ -69,6 +69,8 @@ Learn more about my experience on my [Linkedin](https://www.linkedin.com/in/jose
 
 I was a guest in the design podcast [Command Z](https://commandzpodcast.com/podcast/episode-22/). Listen to my episode:
 
+<iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/04yyF5UgFs5toQQWArFZt3?utm_source=generator&amp;theme=0&amp;t=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
+
 ### About this website
 
 In this current iteration of my personal website, I'm trying to steer away from the traditional portfolio-focused website. I want it to be a personal playground where I can learn new skills and freely share my thoughts. You can keep track of the changes & improvements over in my [Changelog](/changelog) page.
