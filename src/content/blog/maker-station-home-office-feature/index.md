@@ -28,14 +28,14 @@ Here is the full interview, hope you like it!
 
 Table of contents:
 
--   [Tell us a bit about yourself](/blog/maker-station-home-office-feature#5e70b33fde224fb9af16a1567ca72930)
--   [Take us through your setup](/blog/maker-station-home-office-feature#0224233aefaa4e2aad186f26f0706964)
--   [What's your favorite item on your desk?](/blog/maker-station-home-office-feature#60cb7366431e4efebcc76f9ef6ebfab8)
--   [What apps or tools do you use to get things done?](/blog/maker-station-home-office-feature#9e0fec1857b647aabdc9e7ceb7555487)
--   [What books, blogs, or podcasts recently caught your attention?](/blog/maker-station-home-office-feature#8dcf5fc8d61a4948af7dd1286922b6b8)
--   [Any tips for other makers who want to improve their home office setups?](/blog/maker-station-home-office-feature#ca70385e60ad4b929f78af29199c4272)
--   [What does your typical day look like?](/blog/maker-station-home-office-feature#eb3106334faf4cc88368164e38862fec)
--   [What are your tips for working from home?](/blog/maker-station-home-office-feature#017318519a5e4a31bae6c1a65dedde80)
+-   [Tell us a bit about yourself](#tell-us-a-bit-about-yourself)
+-   [Take us through your setup](#take-us-through-your-setup)
+-   [What's your favorite item on your desk?](#whats-your-favorite-item-on-your-desk)
+-   [What apps or tools do you use to get things done?](#what-apps-or-tools-do-you-use-to-get-things-done)
+-   [What books, blogs, or podcasts recently caught your attention?](#what-books-blogs-or-podcasts-recently-caught-your-attention)
+-   [Any tips for other makers who want to improve their home office setups?](#any-tips-for-other-makers-who-want-to-improve-their-home-office-setups)
+-   [What does your typical day look like?](#what-does-your-typical-day-look-like)
+-   [What are your tips for working from home?](#what-are-your-tips-for-working-from-home)
 
 ## Tell us a bit about yourself
 

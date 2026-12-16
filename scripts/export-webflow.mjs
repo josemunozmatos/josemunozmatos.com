@@ -9,9 +9,10 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import GithubSlugger from 'github-slugger';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 
@@ -173,6 +174,20 @@ function localHref(href) {
   return out.replace(/ /g, '%20');
 }
 
+// Tables of contents in two posts link to Webflow's random heading IDs
+// (/blog/slug#5e70b3…). They follow the order of the post's ## headings, so point
+// each one, in order, at that heading's new ID (the one rehype-slug gives it).
+function fixOldAnchors(md, slug) {
+  const slugger = new GithubSlugger();
+  const ids = [...md.matchAll(/^## (.+)$/gm)].map((m) => slugger.slug(m[1].replace(/[*_`]/g, '')));
+  const old = [...new Set([...md.matchAll(new RegExp(`/blog/${slug}#([0-9a-f]{32})`, 'g'))].map((m) => m[1]))];
+  if (!old.length) return md;
+  old.forEach((hex, i) => {
+    if (ids[i]) md = md.replaceAll(`/blog/${slug}#${hex}`, `#${ids[i]}`);
+  });
+  return md.replace(/(<a href="#[^"]+") target="_blank"/g, '$1');
+}
+
 // Convert one rich-text field. Images are downloaded into `dir`.
 async function toMarkdown(html, dir, used) {
   if (!html) return '';
@@ -208,7 +223,13 @@ async function toMarkdown(html, dir, used) {
       const img = node.querySelector('img');
       if (!img) return _content;
       const caption = node.querySelector('figcaption')?.textContent.trim();
-      return `\n\n${image(img, caption)}\n\n`;
+      const md = image(img, caption);
+      // Webflow floated pairs of images left and right; they show side by side.
+      const floats = (el, side) => el?.nodeName === 'FIGURE' && el.className.includes(`w-richtext-align-float${side}`);
+      if (floats(node, 'left') && floats(node.nextElementSibling, 'right'))
+        return `\n\n<div class="image-pair">\n\n${md}\n\n`;
+      if (floats(node, 'right') && floats(node.previousElementSibling, 'left')) return `\n\n${md}\n\n</div>\n\n`;
+      return `\n\n${md}\n\n`;
     },
   });
   td.addRule('image', { filter: 'img', replacement: (_c, node) => image(node) });
@@ -256,6 +277,13 @@ async function writeEntry(collection, slug, data, body, { folder = false } = {})
   }
 }
 
+// The body of an entry already on disk, unless it is missing or still the error.
+async function restoredBody(collection, slug) {
+  const text = await readFile(path.join(CONTENT, collection, slug, 'index.md'), 'utf8').catch(() => '');
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+  return body && !body.includes('"name":"ProbeError"') ? body : undefined;
+}
+
 async function entryDir(collection, slug) {
   const dir = path.join(CONTENT, collection, slug);
   await rm(dir, { recursive: true, force: true });
@@ -286,10 +314,19 @@ const count = (c) => (counts[c] = (counts[c] ?? 0) + 1);
 
 for (const item of wf.blog.items) {
   const f = item.fieldData;
-  const dir = await entryDir('blog', f.slug);
-  const used = new Set();
-  const image = f['main-image']?.url ? await saveImage(f['main-image'].url, dir, used) : undefined;
-  const body = await toMarkdown(f['post-body'], dir, used);
+  // A failed Notion sync left some Webflow bodies as an error message. Those
+  // posts were restored by hand from Notion: keep their folder and body.
+  const broken = /"name":"ProbeError"/.test(f['post-body'] ?? '');
+  const restored = broken ? await restoredBody('blog', f.slug) : undefined;
+  if (broken && !restored) console.warn(`! ${f.slug}: Webflow body is an error message; restore it from Notion`);
+  const dir = restored ? path.join(CONTENT, 'blog', f.slug) : await entryDir('blog', f.slug);
+  const used = new Set(restored ? ['feature-image.jpg'] : []);
+  const image = f['main-image']?.url
+    ? restored
+      ? `./${(await readdir(dir)).find((n) => n.startsWith('feature-image'))}`
+      : await saveImage(f['main-image'].url, dir, used)
+    : undefined;
+  const body = restored ?? fixOldAnchors(await toMarkdown(f['post-body'], dir, used), f.slug);
   await writeEntry(
     'blog',
     f.slug,

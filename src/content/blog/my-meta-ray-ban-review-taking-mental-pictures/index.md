@@ -48,25 +48,41 @@ One thing about the pictures that is a blessing and a curse is that by default t
 
 Here are some moments I've captured with the Metas so far:
 
+<div class="image-pair">
+
 ![](./resized-images-10.jpg)
 
 ![](./resized-images-3.jpg)
+
+</div>
 
 ![](./resized-images-6.jpg)
 
 ![](./resized-images-5.jpg)
 
+<div class="image-pair">
+
 ![](./resized-images-11.jpg)
 
 ![](./resized-images-8.jpg)
+
+</div>
+
+<div class="image-pair">
 
 ![](./resized-images-2.jpg)
 
 ![](./resized-images-4.jpg)
 
+</div>
+
+<div class="image-pair">
+
 ![](./resized-images-9.jpg)
 
 ![](./resized-images-7.jpg)
+
+</div>
 
 ### **Goodbye AirPods**
 

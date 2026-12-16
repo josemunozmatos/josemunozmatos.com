@@ -1,2 +1,5 @@
 # Old Webflow test collection: send to the blog.
 /blog-post-test/* /blog 301
+
+# Pokémon card page was an empty template on Webflow; About mentions the collection.
+/collections/pokemon-card-collection /about 302
