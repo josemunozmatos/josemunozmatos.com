@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-now.png';
 import { getPosts } from '../lib/posts';
 import '../styles/prose.css';
 
@@ -12,7 +13,7 @@ const { Content } = await render(now);
 const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout title="Now" description="Summary of what I'm currently doing or enjoying.">
+<BaseLayout image={ogImage} title="Now" description="Summary of what I'm currently doing or enjoying.">
   <PageHeader title="Now (or Recently)">
     <p>
       This is a <a href="https://nownownow.com/about">/now page</a>, a summary of what’s going on in my life, from work

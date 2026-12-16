@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-about.png';
 import photo from '../assets/site/about-me.avif';
 import '../styles/prose.css';
 
@@ -11,7 +12,7 @@ const page = (await getEntry('pages', 'about'))!;
 const { Content } = await render(page);
 ---
 
-<BaseLayout
+<BaseLayout image={ogImage}
   title="About"
   description="Husband, dog dad, and product designer living and working remotely in San Juan, Puerto Rico."
 >

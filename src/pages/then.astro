@@ -2,6 +2,7 @@
 import LinkList from '../components/LinkList.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-then.png';
 import { getPosts } from '../lib/posts';
 
 const entries = (await getPosts())
@@ -9,7 +10,7 @@ const entries = (await getPosts())
   .map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date }));
 ---
 
-<BaseLayout title="Then" description="Archive of all of my “Now” pages to reflect on later.">
+<BaseLayout image={ogImage} title="Then" description="Archive of all of my “Now” pages to reflect on later.">
   <PageHeader title="Once now, is now then">
     <p>
       This is an archive of all of my “Now” pages. This is mostly for myself as I suspect it’ll be nice to reflect on

@@ -28,3 +28,12 @@ export const feeds = [
   { href: '/bookmarks/rss.xml', title: "Jose Munoz's Bookmarks" },
   { href: '/changelog/rss.xml', title: 'Jose Munoz Changelog' },
 ];
+
+/**
+ * The public path of a page. Astro builds `/about` as `about.html`, so at build
+ * time `Astro.url.pathname` ends in `.html` (`/index.html` for the home page).
+ */
+export function pagePath(pathname: string): string {
+  const path = pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+  return path === '/' ? path : path.replace(/\/$/, '');
+}
