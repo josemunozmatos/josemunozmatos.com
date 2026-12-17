@@ -12,7 +12,12 @@
   },
   "urls": [
     "http://localhost:4321/",
-    "http://localhost:4321/about",
+    {
+      "url": "http://localhost:4321/about",
+      "ignore": [
+        "frame-tested"
+      ]
+    },
     "http://localhost:4321/404",
     "http://localhost:4321/blog",
     "http://localhost:4321/blog/my-iphone-duo-impressions-2-weeks-in",
@@ -31,6 +36,7 @@
     "http://localhost:4321/styleguide",
     "http://localhost:4321/collections/lego",
     "http://localhost:4321/blog/thunderbolt-display-a-decade-of-desk-setups",
-    "http://localhost:4321/blog/holiday-break-nerdy-projects"
+    "http://localhost:4321/blog/holiday-break-nerdy-projects",
+    "http://localhost:4321/blog/added-a-uses-page"
   ]
 }

@@ -155,6 +155,8 @@ function uniqueName(name, used) {
 
 // ---------- Rich text → Markdown ----------
 
+const EMBED_TITLES = { 'open.spotify.com': 'Spotify player' };
+
 function cleanHtml(html) {
   return html
     .replace(/<!DOCTYPE html>/gi, '')
@@ -233,6 +235,15 @@ async function toMarkdown(html, dir, used) {
     },
   });
   td.addRule('image', { filter: 'img', replacement: (_c, node) => image(node) });
+  // Embeds (a Spotify player on /about) stay as HTML, with a title for screen readers.
+  td.addRule('iframe', {
+    filter: 'iframe',
+    replacement: (_c, node) => {
+      const host = new URL(node.getAttribute('src')).hostname;
+      if (!node.getAttribute('title')) node.setAttribute('title', EMBED_TITLES[host] ?? `Embedded content from ${host}`);
+      return `\n\n${node.outerHTML}\n\n`;
+    },
+  });
   td.addRule('link', {
     filter: (node) =>
       node.nodeName === 'A' && node.getAttribute('href'),
@@ -381,7 +392,8 @@ for (const item of wf.bookmarks.items) {
     {
       ...base(item),
       date: item.createdOn,
-      url: f.url,
+      // Links to this site's old webflow.io address stop working when Webflow is cancelled.
+      url: f.url?.replace(/^https:\/\/josemunozmatos\.webflow\.io/, 'https://www.josemunozmatos.com'),
       author: f.author,
       highlight: f.highlight,
       comment,

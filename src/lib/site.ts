@@ -26,7 +26,7 @@ export const navLinks = [
 export const feeds = [
   { href: '/blog/rss.xml', title: "Jose Munoz's Blog" },
   { href: '/bookmarks/rss.xml', title: "Jose Munoz's Bookmarks" },
-  { href: '/changelog/rss.xml', title: 'Jose Munoz Changelog' },
+  { href: '/changelog/rss.xml', title: "Jose Munoz's Changelog" },
 ];
 
 /**

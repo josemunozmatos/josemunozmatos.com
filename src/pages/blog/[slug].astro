@@ -28,7 +28,7 @@ interface Props {
   older?: Post;
 }
 const { post, newer, older } = Astro.props;
-const { title, date, excerpt, rssDescription, image, imageAlt, showImage, showExcerpt } = post.data;
+const { title, date, excerpt, rssDescription, image, imageAlt, showImage, showExcerpt, featured, threadsUrl, mastodonUrl } = post.data;
 const { Content } = await render(post);
 const tags = (await getEntries(post.data.tags)).filter((t) => !t.data.draft).map((t) => ({ id: t.id, title: t.data.title }));
 const minutes = readingTime(post.body);
@@ -49,7 +49,8 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
     </div>
 
     {
-      showImage && image && (
+      // Webflow showed the top image when "show image" was on and also on every featured post.
+      (showImage || featured) && image && (
         <div class="container-wide">
           <Image class="featured" src={image} alt={imageAlt ?? ''} widths={[724, 1448]} sizes="(max-width: 767px) 100vw, 724px" />
         </div>
@@ -65,7 +66,11 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
         <div class="reply-left">
           <Kudos />
           <span aria-hidden="true">•</span>
-          <span>Reply via <a href={`mailto:${site.email}?subject=${replySubject}`}>Email</a></span>
+          <span>
+            Reply via <a href={`mailto:${site.email}?subject=${replySubject}`}>Email</a>
+            {threadsUrl && <>, <a href={threadsUrl}>Threads</a></>}
+            {mastodonUrl && <>, <a href={mastodonUrl}>Mastodon</a></>}
+          </span>
         </div>
         {tags.length > 0 && <TagList tags={tags} label="Post tags" />}
       </div>
