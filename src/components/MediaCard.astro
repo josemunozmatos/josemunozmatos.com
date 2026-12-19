@@ -1,0 +1,126 @@
+---
+// A card for a thing: a product, an app, a shortcut or a Lego set.
+// Replaces Webflow's media cards (vertical, horizontal, Lego, app/shortcut and product).
+// layout "stacked": picture on top (homepage "Made by Me"). layout "row": picture on the left.
+// icon: show the picture small and square, like an app icon.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  eyebrow?: string; // small line above the title, like a Lego set number
+  meta?: string; // small line under the title, like "2020 · Star Wars / Episode V"
+  summary?: string;
+  action?: string; // button text
+  layout?: 'stacked' | 'row';
+  icon?: boolean;
+}
+
+const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layout = 'row', icon = false } = Astro.props;
+const external = /^https?:/.test(href);
+---
+
+<a class:list={['media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }}>
+  {
+    image && (
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={icon ? [96, 192] : [300, 600]}
+        sizes={icon ? '3rem' : layout === 'stacked' ? '300px' : '6rem'}
+      />
+    )
+  }
+  <span class="text">
+    {eyebrow && <span class="small">{eyebrow}</span>}
+    <span class="title">{title}</span>
+    {meta && <span class="small">{meta}</span>}
+    {summary && <span class="small">{summary}</span>}
+  </span>
+  {
+    action && (
+      <span class:list={layout === 'stacked' ? 'button secondary' : 'action'}>
+        {action}
+        <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={layout === 'stacked' ? 'var(--text-md)' : 'var(--text-sm)'} />
+      </span>
+    )
+  }
+</a>
+
+<style>
+  .media-card {
+    display: flex;
+    gap: var(--space-6);
+    height: 100%;
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: background-color var(--duration-fast);
+  }
+  .media-card:hover {
+    background-color: var(--bg-hover);
+  }
+  .stacked {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .row {
+    align-items: center;
+  }
+  img {
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+  }
+  .stacked img {
+    width: 100%;
+    height: auto;
+  }
+  .row img {
+    width: 6rem;
+    height: auto;
+  }
+  .row.icon img {
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+  }
+  .text {
+    display: grid;
+    flex: 1;
+    gap: var(--space-1);
+  }
+  .title {
+    color: var(--text-default);
+    font-weight: var(--weight-medium);
+  }
+  .small {
+    color: var(--text-subtle);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .stacked .button {
+    margin-top: auto;
+  }
+  .action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-default);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+  }
+  @media (max-width: 479px) {
+    .row {
+      flex-wrap: wrap;
+    }
+  }
+</style>

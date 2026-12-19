@@ -1,0 +1,44 @@
+---
+// "More in the series" box for a post that belongs to a series.
+// Webflow had this block but kept it hidden on every post, so posts don't show it yet.
+import InfoCard from './InfoCard.astro';
+
+interface Props {
+  posts: { href: string; title: string }[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <InfoCard>
+      <h2>More in the series:</h2>
+      <ul>
+        {posts.map((p) => (
+          <li>
+            <a href={p.href}>{p.title}</a>
+          </li>
+        ))}
+      </ul>
+    </InfoCard>
+  )
+}
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+    text-decoration-color: currentColor;
+  }
+  li a:hover {
+    color: var(--link-brand-hover);
+  }
+</style>
