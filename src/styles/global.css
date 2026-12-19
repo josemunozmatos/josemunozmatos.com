@@ -1,6 +1,5 @@
 /* Base element styles, copied from the live site. Components style themselves. */
 
-@import '@fontsource-variable/inter';
 @import './tokens.css';
 
 *,

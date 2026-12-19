@@ -24,3 +24,8 @@ Small things noticed during the rebuild that were left as they are on the live s
 
 - Two imported posts have callout links that open in a new tab while every other post link opens in the same tab: "My subscriptions and how I track them with Notion" and "My impressions on the Aqara HomeKit Doorbell G4". Decide whether to drop `target="_blank"` there.
 - Two tag pages have no posts: `travel` (published) and `rss-only`. Decide whether to keep, hide or redirect them to /tags.
+
+## Found in the speed pass
+
+- Italics are slanted by the browser, not real Inter italics, same as the live site (only the upright font file was ever loaded). Real italics would look a bit nicer but cost a second font file (~50 KB) on pages that use them. Want them?
+- Only Inter's Latin characters are loaded. The one character outside it on the whole site, the "ć" in Dragan Babić's name on a bookmark, shows in the system font.
