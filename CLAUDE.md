@@ -28,6 +28,7 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 
 - Layout: `src/layouts/BaseLayout.astro` (head tags, nav, footer, Tinylytics). Shared settings and links: `src/lib/site.ts`. Post helpers: `src/lib/posts.ts`.
 - `/styleguide` reads `src/styles/tokens.css` directly, so new tokens show up there on their own.
+- Styles take every color, size, space, radius, line height and duration from a token in `tokens.css`. Only fixed component dimensions (like an avatar's width) and em-based text details (underline offset) are written as raw values.
 - The body text of /about and /uses is in the `pages` collection (`src/content/pages/<slug>/index.md`). /now shows the newest post in the `now` series; /then lists them all.
 - Markdown images with a title (`![alt](./img.jpg "Caption")`) render as a figure with a caption.
 

@@ -41,7 +41,7 @@ const { items, external = false } = Astro.props;
     color: var(--text-default);
     font-weight: var(--weight-medium);
     text-decoration: none;
-    transition: color 0.2s ease-out;
+    transition: color var(--duration-fast) ease-out;
   }
   a:hover {
     color: var(--link-brand-hover);
@@ -58,7 +58,7 @@ const { items, external = false } = Astro.props;
   }
   @media (max-width: 479px) {
     ul {
-      gap: 1.25rem;
+      gap: var(--space-flow);
     }
   }
 </style>
