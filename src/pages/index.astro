@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import HomeSection from '../components/HomeSection.astro';
 import Icon from '../components/Icon.astro';
 import LinkList from '../components/LinkList.astro';
+import MediaCard from '../components/MediaCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPosts } from '../lib/posts';
 import { site } from '../lib/site';
@@ -76,19 +76,15 @@ const connect = [
       {
         products.map((p) => (
           <li>
-            <a class="product" href={p.data.url} target="_blank" rel="noopener">
-              {p.data.image && (
-                <Image src={p.data.image} alt={p.data.imageAlt ?? ''} widths={[300, 600]} sizes="300px" />
-              )}
-              <span class="product-text">
-                <span class="product-title">{p.data.title}</span>
-                <span class="product-summary">{p.data.summary}</span>
-              </span>
-              <span class="button secondary">
-                {p.data.linkText ?? p.data.buttonText}
-                <Icon name="arrow-up-right" size="1rem" />
-              </span>
-            </a>
+            <MediaCard
+              layout="stacked"
+              href={p.data.url ?? '#'}
+              title={p.data.title}
+              image={p.data.image}
+              imageAlt={p.data.imageAlt}
+              summary={p.data.summary}
+              action={p.data.linkText ?? p.data.buttonText}
+            />
           </li>
         ))
       }
@@ -178,43 +174,6 @@ const connect = [
     grid-template-columns: 1fr 1fr;
     gap: var(--space-6);
   }
-  .product {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-6);
-    height: 100%;
-    padding: var(--space-6);
-    border: var(--border-width) solid var(--border-default);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    transition: background-color var(--duration-fast);
-  }
-  .product:hover {
-    background-color: var(--bg-hover);
-  }
-  .product img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-md);
-  }
-  .product-text {
-    display: grid;
-    gap: var(--space-1);
-  }
-  .product-title {
-    color: var(--text-default);
-    font-weight: var(--weight-medium);
-  }
-  .product-summary {
-    color: var(--text-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-  .product .button {
-    margin-top: auto;
-  }
-
   .more {
     display: flex;
     gap: var(--space-4);

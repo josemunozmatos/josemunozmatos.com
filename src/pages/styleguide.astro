@@ -1,11 +1,23 @@
 ---
 // The site's design system, read straight from tokens.css so it never goes out of date.
+import { getCollection, getEntry } from 'astro:content';
+import AuthorCard from '../components/AuthorCard.astro';
+import Bookmark from '../components/Bookmark.astro';
+import ChangelogEntry from '../components/ChangelogEntry.astro';
 import InfoCard from '../components/InfoCard.astro';
+import KofiCard from '../components/KofiCard.astro';
 import Kudos from '../components/Kudos.astro';
 import LinkList from '../components/LinkList.astro';
+import MediaCard from '../components/MediaCard.astro';
+import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PopularPosts from '../components/PopularPosts.astro';
 import PostCard from '../components/PostCard.astro';
+import PrevNext from '../components/PrevNext.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import SeriesCard from '../components/SeriesCard.astro';
+import Subscribe from '../components/Subscribe.astro';
+import TagList from '../components/TagList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ogImage from '../assets/site/og-styleguide.png';
 import { getPosts } from '../lib/posts';
@@ -25,8 +37,23 @@ const space = group((n) => /^space-\d+$/.test(n) && n !== 'space-0').sort(
 );
 const radius = group((n) => n.startsWith('radius-'));
 
-const [post] = await getPosts();
-const links = (await getPosts()).slice(0, 2).map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date }));
+const posts = await getPosts();
+const [post, newer, older] = posts;
+const links = posts.slice(0, 2).map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, date: p.data.date }));
+const series = posts
+  .filter((p) => p.data.series?.id === 'now')
+  .slice(0, 3)
+  .map((p) => ({ href: `/blog/${p.id}`, title: p.data.title }));
+const tags = (await getCollection('tags', (t) => !t.data.draft)).slice(0, 3).map((t) => ({ id: t.id, title: t.data.title }));
+const products = await getCollection('products');
+const product = (test: (p: (typeof products)[number]) => boolean) => products.find(test)!.data;
+const made = product((p) => p.data.type === 'My Digital Product');
+const app = product((p) => p.id === 'reeder');
+const shortcut = product((p) => p.id === 'find-rss-feeds');
+const thing = product((p) => p.id === 'aqara-video-doorbell-g4');
+const lego = (await getEntry('lego', 'at-at'))!.data;
+const [bookmark] = (await getCollection('bookmarks', (b) => !!b.data.highlight && !!b.body?.trim())).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout image={ogImage} title="Styleguide" description="The colors, type, spacing and components this site is built with.">
@@ -113,19 +140,106 @@ const links = (await getPosts()).slice(0, 2).map((p) => ({ href: `/blog/${p.id}`
 
     <section aria-labelledby="sg-components">
       <SectionHeading id="sg-components">Components</SectionHeading>
+      <p class="note">Each one is a file in <code>src/components</code>, shown here with real content from the site.</p>
       <div class="components">
-        <div class="row">
-          <a class="button" href="#sg-components">Primary</a>
-          <a class="button secondary" href="#sg-components">Secondary</a>
-          <a class="button tertiary" href="#sg-components">Tertiary</a>
-          <Kudos />
+        <div class="sample">
+          <h3>Buttons and kudos</h3>
+          <div class="row">
+            <a class="button" href="#sg-components">Primary</a>
+            <a class="button secondary" href="#sg-components">Secondary</a>
+            <a class="button tertiary" href="#sg-components">Tertiary</a>
+            <Kudos />
+            <Kudos size="tiny" />
+          </div>
         </div>
-        <PostCard post={post} />
-        <LinkList items={links} />
-        <InfoCard>
-          <h2>Info card</h2>
-          <p>Used under posts for popular posts, the author card and the newsletter.</p>
-        </InfoCard>
+        <div class="sample">
+          <h3>Tags</h3>
+          <TagList tags={tags} label="Sample tags" />
+        </div>
+        <div class="sample">
+          <h3>Post card</h3>
+          <p class="note">Blog list and tag pages.</p>
+          <PostCard post={post} />
+        </div>
+        <div class="sample">
+          <h3>Link list</h3>
+          <p class="note">Homepage sections and features.</p>
+          <LinkList items={links} />
+        </div>
+        <div class="sample">
+          <h3>Info card</h3>
+          <p class="note">The base for the cards under posts.</p>
+          <InfoCard>
+            <h2>Info card</h2>
+            <p>A light blue box for side content.</p>
+          </InfoCard>
+        </div>
+        <div class="sample">
+          <h3>Popular posts</h3>
+          <p class="note">Under every post. Webflow's "Related Posts".</p>
+          <PopularPosts />
+        </div>
+        <div class="sample">
+          <h3>Series card</h3>
+          <p class="note">For posts in a series. Ready, but not shown on posts yet (Webflow kept it hidden).</p>
+          <SeriesCard posts={series} />
+        </div>
+        <div class="sample">
+          <h3>Author card</h3>
+          <p class="note">Under every post. Webflow's "Social Card".</p>
+          <AuthorCard />
+        </div>
+        <div class="sample">
+          <h3>Subscribe card</h3>
+          <Subscribe />
+        </div>
+        <div class="sample">
+          <h3>Ko-fi card</h3>
+          <KofiCard />
+        </div>
+        <div class="sample">
+          <h3>Previous and next post</h3>
+          <PrevNext newer={newer} older={older} />
+        </div>
+        <div class="sample">
+          <h3>Media cards</h3>
+          <p class="note">One component with two layouts, for my products, Lego sets, apps, shortcuts and products I use.</p>
+          <div class="media">
+            <MediaCard
+              layout="stacked"
+              href={made.url ?? '#'}
+              title={made.title}
+              image={made.image}
+              imageAlt={made.imageAlt}
+              summary={made.summary}
+              action={made.linkText ?? made.buttonText}
+            />
+          </div>
+          <MediaCard
+            href={lego.setUrl ?? '#'}
+            title={lego.title}
+            image={lego.image}
+            imageAlt={lego.imageAlt ?? lego.title}
+            eyebrow={lego.setNumber}
+            meta={[lego.year, [lego.theme, lego.subTheme].filter(Boolean).join(' / ')].filter(Boolean).join(' · ')}
+            action="View set"
+          />
+          <MediaCard icon href={app.url ?? '#'} title={app.title} image={app.image} summary={app.summary} action={app.linkText} />
+          <MediaCard icon href={shortcut.url ?? '#'} title={shortcut.title} image={shortcut.image} summary={shortcut.summary} action={shortcut.linkText} />
+          <MediaCard href={thing.url ?? '#'} title={thing.title} image={thing.image} imageAlt={thing.imageAlt} summary={thing.summary} action={`Buy on ${thing.linkText}`} />
+        </div>
+        <div class="sample">
+          <h3>Bookmark</h3>
+          <Bookmark bookmark={bookmark} headingLevel="h2" />
+        </div>
+        <div class="sample">
+          <h3>Changelog entry</h3>
+          <ChangelogEntry entry={change} />
+        </div>
+        <div class="sample">
+          <h3>Page footer</h3>
+          <PageFooter />
+        </div>
       </div>
     </section>
 
@@ -242,6 +356,21 @@ const links = (await getPosts()).slice(0, 2).map((p) => ({ href: `/blog/${p.id}`
   .components {
     display: grid;
     gap: var(--space-8);
+  }
+  .sample {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--space-8);
+    border-top: var(--border-width) solid var(--border-default);
+  }
+  .sample h3 {
+    font-size: var(--text-md);
+  }
+  .sample > .note {
+    margin: calc(-1 * var(--space-4)) 0 0;
+  }
+  .media {
+    max-width: 18rem;
   }
   .row {
     display: flex;
