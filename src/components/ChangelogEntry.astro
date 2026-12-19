@@ -31,7 +31,7 @@ const { Content } = await render(entry);
   }
   .changes {
     color: var(--text-secondary);
-    line-height: 1.3rem;
+    line-height: var(--leading-sm);
   }
   .changes :global(p) {
     margin-bottom: var(--space-4);
@@ -45,7 +45,7 @@ const { Content } = await render(entry);
     padding-left: var(--space-7);
   }
   .changes :global(li) {
-    margin-bottom: 0.3rem;
+    margin-bottom: var(--space-2);
     padding-left: var(--space-2);
     line-height: var(--leading-md);
   }

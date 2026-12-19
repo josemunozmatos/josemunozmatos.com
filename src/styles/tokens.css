@@ -96,12 +96,16 @@
   --text-lg: 1.125rem; /* 18 */
   --text-xl: 1.25rem; /* 20 */
   --text-2xl: 1.5rem; /* 24 */
+  --text-2xl-plus: 1.75rem; /* 28, home intro title */
   --text-3xl: 2rem; /* 32 */
 
   --leading-xs: 1rem;
   --leading-sm: 1.25rem;
   --leading-md: 1.5rem;
-  --leading-prose: 1.75rem;
+  --leading-lg: 1.625rem; /* 26 */
+  --leading-prose: 1.75rem; /* 28 */
+  --leading-2xl: 2rem; /* 32 */
+  --leading-3xl: 2.375rem; /* 38 */
   --leading-heading: 1.2;
 
   --weight-regular: 400;
@@ -123,6 +127,7 @@
   --space-10: 4rem; /* 64 */
   --space-11: 4.5rem; /* 72 */
   --space-12: 3rem; /* 48, added for the port */
+  --space-flow: 1.25rem; /* 20, space between paragraphs, lists and quotes in posts */
 
   /* ---------- Radius, borders, shadows ---------- */
   --radius-xs: 2px;
@@ -131,6 +136,9 @@
   --radius-lg: 8px;
   --radius-full: 999px;
   --border-width: 1px;
+  --size-control: 2.375rem; /* 38, inputs, buttons and icon tiles */
+  --duration-fast: 0.2s;
+  --duration-slow: 0.3s;
   --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
 
   /* ---------- Layout ---------- */

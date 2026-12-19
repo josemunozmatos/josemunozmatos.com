@@ -42,12 +42,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     gap: var(--space-4);
     color: var(--text-default);
     font-weight: var(--weight-semibold);
-    letter-spacing: 0.01rem;
     text-decoration: none;
   }
   .logo img {
-    width: 2rem;
-    height: 2rem;
+    width: var(--space-8);
+    height: var(--space-8);
     border-radius: var(--radius-full);
   }
   ul {
@@ -60,9 +59,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   ul a {
     color: var(--text-subtle);
     font-weight: var(--weight-medium);
-    letter-spacing: 0.01rem;
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-slow);
   }
   ul a:hover {
     color: var(--button-hover);
@@ -73,7 +71,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   }
   @media (max-width: 479px) {
     .logo {
-      gap: 0.3rem;
+      gap: var(--space-3);
     }
     .logo,
     ul a {
@@ -81,11 +79,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       line-height: var(--leading-xs);
     }
     .logo img {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: var(--space-7);
+      height: var(--space-7);
     }
     ul {
-      gap: 0.6rem;
+      gap: var(--space-4);
     }
   }
 </style>

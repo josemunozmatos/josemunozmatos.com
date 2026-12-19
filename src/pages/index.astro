@@ -153,8 +153,8 @@ const connect = [
   }
   .hero h1 {
     margin-bottom: var(--space-5);
-    font-size: 1.75rem;
-    line-height: var(--space-8);
+    font-size: var(--text-2xl-plus);
+    line-height: var(--leading-2xl);
   }
   .hero p {
     color: var(--text-secondary);
@@ -188,7 +188,7 @@ const connect = [
     border: var(--border-width) solid var(--border-default);
     border-radius: var(--radius-lg);
     text-decoration: none;
-    transition: background-color 0.2s;
+    transition: background-color var(--duration-fast);
   }
   .product:hover {
     background-color: var(--bg-hover);
@@ -232,11 +232,11 @@ const connect = [
     align-items: center;
     gap: var(--space-5);
     height: 100%;
-    padding: 0.8rem;
+    padding: var(--space-5);
     border: var(--border-width) solid var(--border-default);
     border-radius: var(--radius-md);
     text-decoration: none;
-    transition: background-color 0.2s;
+    transition: background-color var(--duration-fast);
   }
   .pages a:hover {
     background-color: var(--bg-hover);
@@ -246,11 +246,11 @@ const connect = [
     flex-shrink: 0;
     justify-content: center;
     align-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 20px;
+    width: var(--size-control);
+    height: var(--size-control);
+    border-radius: var(--radius-full);
     background-color: var(--bg-hover);
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
   }
   .page-title {
     display: block;
