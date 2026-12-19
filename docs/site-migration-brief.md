@@ -138,7 +138,7 @@ Clean the system in code first, so Figma copies something finished. One pull req
 6. **Design review:** an outside-eyes audit of the whole site (layout, rhythm, contrast, motion) against the styleguide; fixes as their own PRs.
 7. **Then Figma:** push the variables and components into the Figma file, capture the pages, and from then on design changes start in Figma.
 
-Open question for José: add dark mode? With purpose tokens and `light-dark()` it's mostly a second set of color values. Decide before step 2.
+**Dark mode: yes (José, Dec 19).** Build it in step 2: once colors are purpose tokens, dark mode is a second set of values with `light-dark()`, following the visitor's system setting. Check contrast (WCAG AA) in both modes and add a dark pass to the pa11y check.
 
 **After launch, Figma becomes the source of truth.** Capture the new site's pages into Figma, update Figma's variables and text styles to match the code, clean up the Figma file, and from then on design changes start in Figma and sync to code.
 
