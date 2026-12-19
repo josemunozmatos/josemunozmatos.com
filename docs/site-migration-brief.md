@@ -126,6 +126,20 @@ Intro (points to Work with me) → Writing (6 featured posts) → Pages & Collec
 
 **For the rebuild, the live site is the source of truth.** Figma stopped being updated, so building from it would change how the site looks. Tokens and components are copied from the live site's values, but use the cleaner naming from the Figma design system (purpose colors linked to base colors). See `design-system-audit.md`.
 
+### Design system cleanup (Phase 5, before Figma)
+
+Clean the system in code first, so Figma copies something finished. One pull request per step, one fresh chat per step. Done so far: values from tokens (#10), every component on /styleguide (#11), accessibility pass (#12).
+
+1. **Speed:** subset and preload the Inter font, long cache headers for `/_astro/*` in `public/_headers`, check image formats and sizes. Measure before and after with Lighthouse.
+2. **Token structure:** three layers (base colors and sizes → purpose tokens like `--text-subtle` → component tokens only where a component needs its own). Fluid type and spacing with `clamp()` where it removes breakpoints. Remove tokens nothing uses.
+3. **Modern CSS:** cascade layers (`@layer reset, tokens, base, components, utilities`), native nesting, logical properties (`margin-inline`, `padding-block`), container queries for cards and lists instead of the 479px and 767px page breakpoints, `text-wrap: balance` on headings and `pretty` on body text.
+4. **Component pass:** each component gets typed props, its variants and states (hover, focus, disabled), and a styleguide sample showing all of them. Merge near-duplicates. Write each component's purpose in one line at the top of its file.
+5. **Tokens as data:** export `tokens.css` to a W3C Design Tokens JSON file (`tokens.json`), generated from the CSS so there's only one source. That file is what Figma's variables sync from.
+6. **Design review:** an outside-eyes audit of the whole site (layout, rhythm, contrast, motion) against the styleguide; fixes as their own PRs.
+7. **Then Figma:** push the variables and components into the Figma file, capture the pages, and from then on design changes start in Figma.
+
+**Dark mode: yes (José, Dec 19).** Build it in step 2: once colors are purpose tokens, dark mode is a second set of values with `light-dark()`, following the visitor's system setting. Check contrast (WCAG AA) in both modes and add a dark pass to the pa11y check.
+
 **After launch, Figma becomes the source of truth.** Capture the new site's pages into Figma, update Figma's variables and text styles to match the code, clean up the Figma file, and from then on design changes start in Figma and sync to code.
 
 ## 1:1 comparison before Webflow is turned off
