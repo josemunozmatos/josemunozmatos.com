@@ -134,6 +134,18 @@ code {
   border-radius: var(--radius-md);
 }
 
+/* Turn off movement for people who ask their system for less of it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

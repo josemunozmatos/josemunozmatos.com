@@ -6,6 +6,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
+import NewTab from './NewTab.astro';
 
 interface Props {
   href: string;
@@ -49,6 +50,7 @@ const external = /^https?:/.test(href);
       </span>
     )
   }
+  {external && <NewTab />}
 </a>
 
 <style>

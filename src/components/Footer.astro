@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import charizard from '../assets/site/charizard.gif';
 import { site } from '../lib/site';
 import Icon from './Icon.astro';
+import NewTab from './NewTab.astro';
 
 const year = new Date().getFullYear();
 const webring = 'https://webri.ng/webring/cssjoy';
@@ -27,10 +28,10 @@ const via = `?via=${site.url}`;
           <li><a href="/bookmarks">Bookmarks</a></li>
           <li><a href="/collections/lego">Lego Collection</a></li>
           <li>
-            <a href="https://cs.sjoy.lol" target="_blank" rel="noopener">Webring:</a>
-            <a href={`${webring}/previous${via}`} target="_blank" rel="noopener" aria-label="Previous site in the webring"><Icon name="arrow-left" size="0.875rem" /></a>
-            <a href={`${webring}/random${via}`} target="_blank" rel="noopener" aria-label="Random site in the webring">⁙</a>
-            <a href={`${webring}/next${via}`} target="_blank" rel="noopener" aria-label="Next site in the webring"><Icon name="arrow-right" size="0.875rem" /></a>
+            <a href="https://cs.sjoy.lol" target="_blank" rel="noopener">Webring:<NewTab /></a>
+            <a class="webring" href={`${webring}/previous${via}`} target="_blank" rel="noopener" aria-label="Previous site in the webring (opens in a new tab)"><Icon name="arrow-left" size="0.875rem" /></a>
+            <a class="webring" href={`${webring}/random${via}`} target="_blank" rel="noopener" aria-label="Random site in the webring (opens in a new tab)">⁙</a>
+            <a class="webring" href={`${webring}/next${via}`} target="_blank" rel="noopener" aria-label="Next site in the webring (opens in a new tab)"><Icon name="arrow-right" size="0.875rem" /></a>
           </li>
         </ul>
       </section>
@@ -38,9 +39,9 @@ const via = `?via=${site.url}`;
         <h2 id="footer-connect">Connect</h2>
         <ul>
           <li><a href="/feeds">RSS Feeds</a></li>
-          <li><a href={site.mastodon} target="_blank" rel="me noopener">Mastodon</a></li>
+          <li><a href={site.mastodon} target="_blank" rel="me noopener">Mastodon<NewTab /></a></li>
           <li><a href={`mailto:${site.email}?subject=Hello!`}>Email</a></li>
-          <li><a href={site.kofi} target="_blank" rel="noopener">Donate via Ko-fi</a></li>
+          <li><a href={site.kofi} target="_blank" rel="noopener">Donate via Ko-fi<NewTab /></a></li>
         </ul>
       </section>
     </div>
@@ -83,6 +84,14 @@ const via = `?via=${site.url}`;
   ul a {
     color: var(--text-subtle);
     text-decoration: none;
+  }
+  .webring {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--space-7);
+    min-height: var(--space-7);
+    margin-block: calc((var(--text-sm) - var(--space-7)) / 2);
+    vertical-align: middle;
   }
   ul a:hover {
     color: var(--link-brand-hover);
