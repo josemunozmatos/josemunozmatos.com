@@ -4,14 +4,9 @@ Small things noticed during the rebuild that were left as they are on the live s
 
 ## Needs José
 
-- [ ] **/about share description says Guaynabo, the page text says San Juan.** Both are copied from Webflow. Which one is right?
 - [ ] **/feeds and /styleguide descriptions.** On Webflow both used the Uses text ("Living list of the hardware and apps I use daily"). The new site gives each its own description. Keep them, or write your own?
-- [ ] **Home description** ("…creating tools for job seekers at BOLD") is copied from Webflow. Still current?
-- [ ] **Holiday Break post, blinds section:** a few sentences end mid-thought in the original text (`holiday-break-nerdy-projects`).
-- [ ] **Holiday Break alt text:** Claude wrote the alt text for 3 uncaptioned photos (PlayStation Portal, motorized blind, Hue Dimmer labels). Review it.
 
 - [ ] **Styleguide page is different on purpose.** Webflow's showed sample components with demo content; the new one shows the real colors, type and spacing from the code. Happy with that, or do you want the component samples back?
-- [ ] **Changelog entries** no longer end with "…sync them to Webflow daily using Make" (with your Webflow affiliate link), since the site isn't on Webflow anymore. Want a new line about how the site is built?
 
 ## Content
 

@@ -64,7 +64,7 @@ On the gaming in bed note, I got a cheap [wireless audio transmitter](https://ww
 
 ## Homekit blinds for the bedroom
 
-Another upgrade to the bedroom was the new [Homekit Blinds by Blindsmart](https://www.amazon.com/Blindsmart-Rechargeable-Motorized-Control-9-Channel/dp/B0B8H8SQW8/ref=sr_1_25?crid=2QCXYYH42BPOJ&keywords=homekit+roller+blind+motor&qid=1704817411&sprefix=homekit+roller+blind+motor%2Caps%2C124&sr=8-25). It is a simple roller tube motor that goes inside the blinds tube. It is battery powered but comes with a They were a pain to install and set up, but the result was worth it! We have daily automation to close the blinds a few minutes after sunset. We don't always wake up at the same time, so we open them via Siri. Of course, the Lutron and Eve blind remotes
+Another upgrade to the bedroom was the new [Homekit Blinds by Blindsmart](https://www.amazon.com/Blindsmart-Rechargeable-Motorized-Control-9-Channel/dp/B0B8H8SQW8/ref=sr_1_25?crid=2QCXYYH42BPOJ&keywords=homekit+roller+blind+motor&qid=1704817411&sprefix=homekit+roller+blind+motor%2Caps%2C124&sr=8-25). It is a simple roller tube motor that goes inside the blinds tube. It is battery powered. They were a pain to install and set up, but the result was worth it! We have daily automation to close the blinds a few minutes after sunset. We don't always wake up at the same time, so we open them via Siri.
 
 ![The motorized blind installed above the bedroom window, with its battery pack tucked beside the frame.](./homekit-blinds.jpg)
 
