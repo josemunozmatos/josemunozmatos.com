@@ -2,6 +2,7 @@
 // One bookmark: the linked title, author and date, the highlighted passage and my comment.
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
+import NewTab from './NewTab.astro';
 import { formatDate, isoDate } from '../lib/posts';
 
 interface Props {
@@ -17,7 +18,7 @@ const { Content } = await render(bookmark);
 <article>
   <div class="head">
     <Heading class="title">
-      <a href={url} target="_blank" rel="noopener">{title}<Icon name="arrow-up-right" size="0.875rem" /></a>
+      <a href={url} target="_blank" rel="noopener">{title}<Icon name="arrow-up-right" size="0.875rem" /><NewTab /></a>
     </Heading>
     <p class="meta">
       {author && <span>{author}</span>}

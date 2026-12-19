@@ -19,3 +19,8 @@ Small things noticed during the rebuild that were left as they are on the live s
 - [ ] Cloudflare's trailing-slash redirects (`/about/` → `/about`) are 307s; Webflow's were 301s. Harmless because the canonical tags point to the clean address, but a 301 rule would be cleaner.
 - [ ] Bookmarks RSS keeps the newest 100, like Webflow. The 2 oldest items differ from Webflow's, which sorted by another date. Harmless.
 - [ ] A Letterboxd "recently watched" embed in Webflow's site-wide code was broken on the live site (it sat inside a style block, so it never showed). Not carried over. Add a working one if you want it.
+
+## Found in the accessibility pass
+
+- Two imported posts have callout links that open in a new tab while every other post link opens in the same tab: "My subscriptions and how I track them with Notion" and "My impressions on the Aqara HomeKit Doorbell G4". Decide whether to drop `target="_blank"` there.
+- Two tag pages have no posts: `travel` (published) and `rss-only`. Decide whether to keep, hide or redirect them to /tags.

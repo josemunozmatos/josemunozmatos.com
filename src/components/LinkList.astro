@@ -1,6 +1,7 @@
 ---
 // A plain list of links with a date under each (home page lists, /then).
 import Icon from './Icon.astro';
+import NewTab from './NewTab.astro';
 import { formatDate, isoDate } from '../lib/posts';
 
 interface Props {
@@ -17,6 +18,7 @@ const { items, external = false } = Astro.props;
         <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
           {title}
           {external && <Icon name="arrow-up-right" size="0.75rem" />}
+          {external && <NewTab />}
         </a>
         <time datetime={isoDate(date)}>{formatDate(date)}</time>
       </li>
