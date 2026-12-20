@@ -25,6 +25,13 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Testing only (PR #15): apply a saved light/dark choice before the page paints -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <Font cssVariable="--font-inter" preload />
     <title>{title.replace(/\s+/g, " ").trim()}</title>
     {description && <meta name="description" content={description} />}

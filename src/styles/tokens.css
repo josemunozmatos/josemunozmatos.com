@@ -191,3 +191,11 @@
   /* Footer: more room under the copyright line on phones */
   --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
 }
+
+/* Testing only (PR #15): the footer's theme button sets data-theme to override the system setting */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
