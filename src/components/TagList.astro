@@ -1,5 +1,5 @@
 ---
-// Tag chips linking to /tags/[slug].
+// Tag list: tag chips linking to /tags/[slug].
 interface Props {
   tags: { id: string; title: string }[];
   label?: string;
@@ -40,7 +40,6 @@ const { tags, label = 'Tags' } = Astro.props;
 
       &:hover {
         background-color: var(--bg-subtle);
-        color: var(--text-subtle);
       }
     }
   }

@@ -42,3 +42,9 @@ Small things noticed during the rebuild that were left as they are on the live s
 - **Container queries measure the page's content column,** not each card. Making every `.container` a container stopped some bottom margins from collapsing (extra space on /feeds and /styleguide), so `main` and the footer are the containers instead. Per-card containers would need a wrapper element in each component; worth looking at in step 4 (component pass).
 - **The home intro's padding** still changes at the narrow size (more space below it on phones). It's now a container query like the rest; a fluid token could replace it if the extra space isn't wanted.
 
+## Found in the component pass
+
+- Nav, Footer, Page header and Home section aren't on /styleguide: they're on every page, and a second h1 on /styleguide would break the heading order.
+- The Subscribe form's button is its own style, not `.button`, because it joins the email field. Fine for now; revisit if more forms come.
+- The "given" kudos look only shows after clicking, since Tinylytics controls that button.
+

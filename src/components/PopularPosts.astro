@@ -1,43 +1,18 @@
 ---
+// Popular posts: the five most-viewed posts (the `views` field imported from Webflow), under every post.
 import { getPosts } from '../lib/posts';
-import InfoCard from './InfoCard.astro';
+import LinkCard from './LinkCard.astro';
 
-// Top 5 by views (the `views` field imported from Webflow).
 const popular = (await getPosts()).sort((a, b) => (b.data.views ?? 0) - (a.data.views ?? 0)).slice(0, 5);
+const links = popular.map((p) => ({ href: `/blog/${p.id}`, title: p.data.title }));
 ---
 
-<InfoCard>
-  <h2>Popular Posts</h2>
-  <ul>
-    {
-      popular.map((p) => (
-        <li>
-          <a href={`/blog/${p.id}`}>{p.data.title}</a>
-        </li>
-      ))
-    }
-  </ul>
+<LinkCard title="Popular Posts" links={links}>
   <p class="note">Analytics powered by <a href="https://tinylytics.app">Tinylytics</a></p>
-</InfoCard>
+</LinkCard>
 
 <style>
   @layer components {
-    ul {
-      display: grid;
-      gap: var(--space-4);
-      margin: var(--space-6) 0 var(--space-7);
-      padding: 0;
-      list-style: none;
-    }
-    li a {
-      color: var(--text-secondary);
-      font-weight: var(--weight-medium);
-      text-decoration-color: currentColor;
-
-      &:hover {
-        color: var(--link-brand-hover);
-      }
-    }
     .note {
       color: var(--text-subtle);
       font-size: var(--text-xs);

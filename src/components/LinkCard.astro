@@ -1,26 +1,27 @@
 ---
-// "More in the series" box for a post that belongs to a series.
-// Webflow had this block but kept it hidden on every post, so posts don't show it yet.
+// Link card: an info card with a heading and a short list of links (popular posts, more in a series).
+// Anything in the slot goes under the list, like a small note.
 import InfoCard from './InfoCard.astro';
 
 interface Props {
-  posts: { href: string; title: string }[];
+  title: string;
+  links: { href: string; title: string }[];
 }
-
-const { posts } = Astro.props;
+const { title, links } = Astro.props;
 ---
 
 {
-  posts.length > 0 && (
+  links.length > 0 && (
     <InfoCard>
-      <h2>More in the series:</h2>
+      <h2>{title}</h2>
       <ul>
-        {posts.map((p) => (
+        {links.map((l) => (
           <li>
-            <a href={p.href}>{p.title}</a>
+            <a href={l.href}>{l.title}</a>
           </li>
         ))}
       </ul>
+      <slot />
     </InfoCard>
   )
 }
@@ -30,9 +31,12 @@ const { posts } = Astro.props;
     ul {
       display: grid;
       gap: var(--space-4);
-      margin: var(--space-4) 0 0;
+      margin: var(--space-6) 0 0;
       padding: 0;
       list-style: none;
+    }
+    ul:not(:last-child) {
+      margin-block-end: var(--space-7);
     }
     li a {
       color: var(--text-secondary);

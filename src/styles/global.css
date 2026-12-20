@@ -137,7 +137,9 @@
     }
   }
 
-  :focus-visible {
+  /* [data-state] forces a state so /styleguide can show it without hovering or tabbing */
+  :focus-visible,
+  [data-state='focus'] {
     outline: var(--space-1) solid var(--focus-ring);
     outline-offset: var(--space-1);
   }
@@ -159,7 +161,7 @@
 }
 
 @layer components {
-  /* Buttons (live site's .button, .is-secondary, .is-tertiary). Use on <a> or <button>. */
+  /* Button: the main call to action. Variants: primary (default), .secondary, .tertiary. Use on <a> or <button>. */
   .button {
     display: inline-flex;
     align-items: center;
@@ -170,15 +172,18 @@
     border-radius: var(--radius-md);
     background-color: var(--button-default);
     color: var(--text-on-brand);
+    font-family: inherit;
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
     line-height: var(--leading-sm);
     text-align: center;
     text-decoration: none;
     box-shadow: var(--shadow-button);
+    cursor: pointer;
     transition: background-color var(--duration-slow);
 
-    &:hover {
+    &:hover,
+    &[data-state='hover'] {
       background-color: var(--button-hover);
       color: var(--text-on-brand);
     }
@@ -187,7 +192,8 @@
       background-color: var(--bg-default);
       color: var(--text-default);
 
-      &:hover {
+      &:hover,
+      &[data-state='hover'] {
         background-color: var(--bg-muted);
         color: var(--text-default);
       }
@@ -199,10 +205,69 @@
       color: var(--text-default);
       box-shadow: none;
 
-      &:hover {
+      &:hover,
+      &[data-state='hover'] {
         background-color: var(--bg-hover);
         color: var(--text-default);
       }
+    }
+
+    /* Disabled looks the same for every variant, hovered or not */
+    &:disabled,
+    &[aria-disabled='true'],
+    &[data-state='disabled'] {
+      &,
+      &:hover {
+        border-color: var(--border-subtle);
+        background-color: var(--bg-subtle);
+        color: var(--text-subtle);
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Pill: a small round button for quiet actions (kudos, the theme switch). */
+  .pill {
+    min-height: var(--space-7);
+    padding: 0 var(--space-4);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-subtle);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &[data-state='hover'] {
+      background: var(--bg-hover);
+      color: var(--text-default);
+    }
+
+    &:disabled,
+    &[data-state='disabled'] {
+      &,
+      &:hover {
+        background: var(--bg-muted);
+        color: var(--text-subtle);
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Card: a bordered box that is one big link (post cards, media cards). */
+  .card {
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: background-color var(--duration-fast);
+
+    &:hover,
+    &[data-state='hover'] {
+      background-color: var(--bg-hover);
     }
   }
 }

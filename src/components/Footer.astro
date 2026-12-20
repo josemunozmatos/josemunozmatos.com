@@ -1,4 +1,5 @@
 ---
+// Site footer: three link columns, then copyright, the theme switch and Charizard. On every page.
 import { Image } from 'astro:assets';
 import charizard from '../assets/site/charizard.gif';
 import { site } from '../lib/site';
@@ -50,7 +51,7 @@ const via = `?via=${site.url}`;
         © {`${site.name} ${year}`} – <a href="/changelog">Changelog</a> – <a href="/styleguide">Styleguide</a>
       </p>
       <div class="end">
-        <button class="theme" type="button" data-theme-toggle>Theme: System</button>
+        <button class="pill" type="button" data-theme-toggle>Theme: System</button>
         <Image src={charizard} alt="" height={27} />
       </div>
     </div>
@@ -134,23 +135,6 @@ const via = `?via=${site.url}`;
       display: flex;
       align-items: center;
       gap: var(--space-5);
-    }
-    .theme {
-      min-height: var(--space-7);
-      padding: 0 var(--space-4);
-      border: var(--border-width) solid var(--border-default);
-      border-radius: var(--radius-full);
-      background: none;
-      color: var(--text-subtle);
-      font-family: inherit;
-      font-size: var(--text-xs);
-      white-space: nowrap;
-      cursor: pointer;
-
-      &:hover {
-        background: var(--bg-hover);
-        color: var(--text-default);
-      }
     }
     .bottom p {
       color: var(--text-subtle);
