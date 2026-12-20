@@ -58,7 +58,7 @@ const via = `?via=${site.url}`;
 </footer>
 
 <script>
-  // Testing only (PR #15): cycles System → Light → Dark and remembers the choice.
+  // Theme button: cycles System → Light → Dark and remembers the choice. System follows the device.
   const modes = ['system', 'light', 'dark'] as const;
   const names = { system: 'System', light: 'Light', dark: 'Dark' };
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');

@@ -25,7 +25,7 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Testing only (PR #15): apply a saved light/dark choice before the page paints -->
+    <!-- Apply a saved light/dark choice (footer theme button) before the page paints, so it never flashes -->
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme');

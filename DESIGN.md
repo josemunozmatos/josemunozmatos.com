@@ -17,7 +17,7 @@ Full background: `docs/design-system-audit.md`.
 - Components use purpose or component tokens, never the base colors. No hex values outside the base layer.
 - Don't carry over Webflow's duplicates, typos or misnamed values (see the audit). Figma's Utility colors are for annotating Figma, not site tokens.
 - Two values are one step darker than the live site so text passes WCAG AA contrast: `--text-subtle` (gray-700, was gray-600) and `--link-brand` (blue-600, was blue-500).
-- **Dark mode** follows the visitor's system setting. Every purpose color is `light-dark(light value, dark value)`; `color-scheme: light dark` on `:root` turns it on. New colors need both values, and both must pass WCAG AA (CI checks each page in light and dark).
+- **Dark mode** follows the visitor's system setting. Every purpose color is `light-dark(light value, dark value)`; `color-scheme: light dark` on `:root` turns it on. New colors need both values, and both must pass WCAG AA (CI checks each page in light and dark). The footer's theme button lets a visitor override it (System, Light, Dark): it sets `data-theme` on `<html>`, saved in localStorage.
 - **Fluid sizes** instead of breakpoints for sizes and spacing: `clamp()` grows a value from its phone size at a 480px-wide window to its desktop size at 768px. Breakpoints stay only for layout changes (a row becoming a column).
 
 ## Type
