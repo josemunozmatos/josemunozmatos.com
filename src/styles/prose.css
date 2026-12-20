@@ -11,7 +11,7 @@
   margin: var(--space-7) 0 var(--space-6);
 }
 .prose h2 {
-  margin: var(--space-12) 0 var(--space-flow);
+  margin: var(--space-10) 0 var(--space-flow);
 }
 .prose h3 {
   margin: var(--space-9) 0 var(--space-flow);
@@ -102,7 +102,7 @@
   overflow-x: auto;
   border: var(--border-width) solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  background-color: var(--bg-code) !important;
+  background-color: var(--code-bg) !important;
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }

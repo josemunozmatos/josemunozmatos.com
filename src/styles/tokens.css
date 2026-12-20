@@ -1,11 +1,23 @@
 /*
-  Design tokens. Values copied from the live Webflow site (source of truth
-  until launch); names follow the Figma design system. Base tokens hold raw
-  values; purpose tokens only point at base tokens. See DESIGN.md.
+  Design tokens, in three layers. See DESIGN.md.
+
+  1. Base: raw values (the color palette, type, space, radius). Nothing outside
+     this file uses the base colors directly.
+  2. Purpose: what a value is for (--text-subtle, --bg-page, --heading-1-size).
+     Purpose tokens only point at base tokens. Colors have a light and a dark
+     value, picked by the visitor's system setting with light-dark().
+  3. Component: only for a component that needs a value of its own.
+
+  Fluid values grow from their mobile size at a 480px-wide window to their
+  desktop size at 768px, with clamp(), instead of jumping at a breakpoint.
 */
 
 :root {
-  /* ---------- Base: blue ---------- */
+  color-scheme: light dark;
+
+  /* ================= 1. Base ================= */
+
+  /* ---------- Blue ---------- */
   --blue-10: #f6f9fd;
   --blue-50: #e7f1ff;
   --blue-75: #dee8f7;
@@ -19,7 +31,7 @@
   --blue-800: #194076;
   --blue-900: #133058;
 
-  /* ---------- Base: gray ---------- */
+  /* ---------- Gray ---------- */
   --gray-0: #ffffff;
   --gray-100: #f6f7f8;
   --gray-200: #f1f2f4;
@@ -34,57 +46,24 @@
   --gray-1100: #091e43;
   --gray-1200: #051329;
 
-  /* Alpha grays (gray-1100 at an opacity) */
+  /* Alpha grays: gray-1100 at an opacity, for light backgrounds */
   --gray-a-100: rgb(9 30 67 / 3%);
   --gray-a-200: rgb(9 30 67 / 6%);
   --gray-a-300: rgb(9 30 67 / 14%);
   --gray-a-400: rgb(9 30 67 / 31%);
   --gray-a-500: rgb(9 30 67 / 50%);
 
-  /* ---------- Base: status and brands ---------- */
-  --green-500: #057f5f;
-  --red-500: #d92b0d;
-  --teal-400: #5dccda;
+  /* Alpha whites: white at an opacity, for dark backgrounds */
+  --white-a-100: rgb(255 255 255 / 4%);
+  --white-a-200: rgb(255 255 255 / 8%);
+  --white-a-300: rgb(255 255 255 / 14%);
+
+  /* ---------- Brands ---------- */
   --kofi-50: #fff5f2;
   --kofi-200: #ffccbc;
+  --kofi-700: #6e3626;
+  --kofi-900: #2d1a17;
   --code-900: #232c39;
-
-  /* ---------- Purpose: text ---------- */
-  --text-default: var(--gray-1000);
-  --text-secondary: var(--gray-800);
-  /* gray-600 on the live site; one step darker to pass WCAG AA contrast */
-  --text-subtle: var(--gray-700);
-  --text-disabled: var(--gray-500);
-  --text-bullets: var(--gray-400);
-  --text-on-brand: var(--gray-0);
-
-  /* ---------- Purpose: links ---------- */
-  --link-default: var(--gray-1000);
-  /* blue-500 on the live site; one step darker to pass WCAG AA contrast */
-  --link-brand: var(--blue-600);
-  --link-brand-hover: var(--blue-800);
-  --link-underline: var(--blue-100);
-
-  /* ---------- Purpose: buttons ---------- */
-  --button-default: var(--blue-500);
-  --button-hover: var(--blue-600);
-  --button-inverse: var(--blue-75);
-
-  /* ---------- Purpose: backgrounds ---------- */
-  --bg-page: var(--blue-10);
-  --bg-default: var(--gray-0);
-  --bg-brand-subtle: var(--blue-50);
-  --bg-subtle: var(--gray-a-100);
-  --bg-hover: var(--gray-a-200);
-  --bg-selection: var(--blue-200);
-  --bg-code: var(--code-900);
-  --bg-kofi: var(--kofi-50);
-
-  /* ---------- Purpose: borders ---------- */
-  --border-default: var(--gray-a-300);
-  --border-subtle: var(--gray-a-200);
-  --border-kofi: var(--kofi-200);
-  --focus-ring: var(--blue-500);
 
   /* ---------- Type ---------- */
   --font-sans: var(--font-inter); /* Inter, then a size-matched fallback (astro.config.mjs) */
@@ -99,9 +78,9 @@
   --text-2xl-plus: 1.75rem; /* 28, home intro title */
   --text-3xl: 2rem; /* 32 */
 
-  --leading-xs: 1rem;
-  --leading-sm: 1.25rem;
-  --leading-md: 1.5rem;
+  --leading-xs: 1rem; /* 16 */
+  --leading-sm: 1.25rem; /* 20 */
+  --leading-md: 1.5rem; /* 24 */
   --leading-lg: 1.625rem; /* 26 */
   --leading-prose: 1.75rem; /* 28 */
   --leading-2xl: 2rem; /* 32 */
@@ -114,7 +93,6 @@
   --weight-bold: 700;
 
   /* ---------- Space ---------- */
-  --space-0: 0;
   --space-1: 0.125rem; /* 2 */
   --space-2: 0.25rem; /* 4 */
   --space-3: 0.375rem; /* 6 */
@@ -124,12 +102,10 @@
   --space-7: 1.5rem; /* 24 */
   --space-8: 2rem; /* 32 */
   --space-9: 2.5rem; /* 40 */
-  --space-10: 4rem; /* 64 */
-  --space-11: 4.5rem; /* 72 */
-  --space-12: 3rem; /* 48, added for the port */
-  --space-flow: 1.25rem; /* 20, space between paragraphs, lists and quotes in posts */
+  --space-10: 3rem; /* 48 */
+  --space-11: 4rem; /* 64 */
 
-  /* ---------- Radius, borders, shadows ---------- */
+  /* ---------- Radius, borders, sizes, motion ---------- */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -144,11 +120,74 @@
   /* ---------- Layout ---------- */
   --width-content: 630px;
   --width-wide: 45.2rem;
-  --gutter: 2.5rem;
-}
 
-@media (max-width: 767px) {
-  :root {
-    --gutter: 1.25rem;
-  }
+  /* ================= 2. Purpose ================= */
+
+  /* ---------- Text ---------- */
+  --text-default: light-dark(var(--gray-1000), var(--gray-100));
+  --text-secondary: light-dark(var(--gray-800), var(--gray-300));
+  /* gray-600 on the old site; one step darker to pass WCAG AA contrast */
+  --text-subtle: light-dark(var(--gray-700), var(--gray-400));
+  --text-bullets: light-dark(var(--gray-400), var(--gray-600));
+  --text-on-brand: var(--gray-0);
+
+  /* ---------- Links ---------- */
+  --link-default: light-dark(var(--gray-1000), var(--gray-100));
+  /* blue-500 on the old site; one step darker to pass WCAG AA contrast */
+  --link-brand: light-dark(var(--blue-600), var(--blue-300));
+  --link-brand-hover: light-dark(var(--blue-800), var(--blue-200));
+  --link-underline: light-dark(var(--blue-100), var(--blue-800));
+
+  /* ---------- Buttons ---------- */
+  --button-default: light-dark(var(--blue-500), var(--blue-600));
+  --button-hover: light-dark(var(--blue-600), var(--blue-500));
+
+  /* ---------- Backgrounds ---------- */
+  --bg-page: light-dark(var(--blue-10), var(--gray-1200));
+  --bg-default: light-dark(var(--gray-0), var(--gray-1100));
+  --bg-muted: light-dark(var(--gray-100), var(--gray-1000));
+  --bg-brand-subtle: light-dark(var(--blue-50), var(--blue-900));
+  --bg-subtle: light-dark(var(--gray-a-100), var(--white-a-100));
+  --bg-hover: light-dark(var(--gray-a-200), var(--white-a-200));
+  --bg-selection: light-dark(var(--blue-200), var(--blue-700));
+
+  /* ---------- Borders ---------- */
+  --border-default: light-dark(var(--gray-a-300), var(--white-a-300));
+  --border-subtle: light-dark(var(--gray-a-200), var(--white-a-200));
+  --focus-ring: light-dark(var(--blue-500), var(--blue-400));
+
+  /* ---------- Headings (fluid) ---------- */
+  --heading-1-size: clamp(var(--text-2xl), 0.6667rem + 2.7778vw, var(--text-3xl)); /* 24 → 32 */
+  --heading-1-leading: clamp(var(--leading-2xl), 1.375rem + 2.0833vw, var(--leading-3xl)); /* 32 → 38 */
+  --heading-2-size: clamp(var(--text-xl), 0.8333rem + 1.3889vw, var(--text-2xl)); /* 20 → 24 */
+  --heading-2-leading: clamp(var(--leading-prose), 1.6667rem + 0.2778vw, 1.8rem); /* 28 → 28.8 (1.2 × 24) */
+  --heading-3-size: clamp(var(--text-md), 0.7917rem + 0.6944vw, var(--text-lg)); /* 16 → 18 */
+  --heading-3-leading: clamp(1.35rem, 1.75rem - 0.8333vw, var(--leading-md)); /* 24 → 21.6 (1.2 × 18) */
+
+  /* ---------- Space (fluid) ---------- */
+  --gutter: clamp(var(--space-flow), -0.8333rem + 6.9444vw, var(--space-9)); /* 20 → 40, page sides */
+  --space-section: clamp(var(--space-10), 1.3333rem + 5.5556vw, var(--space-11)); /* 48 → 64, page top and bottom, home sections */
+  --space-flow: 1.25rem; /* 20, between paragraphs, lists and quotes in posts */
+
+  /* ================= 3. Component ================= */
+
+  /* Ko-fi card */
+  --kofi-bg: light-dark(var(--kofi-50), var(--kofi-900));
+  --kofi-border: light-dark(var(--kofi-200), var(--kofi-700));
+
+  /* Code blocks: dark in both modes (Shiki's theme colors the text) */
+  --code-bg: var(--code-900);
+
+  /* Nav (fluid): smaller on phones so the links fit */
+  --nav-text: clamp(var(--text-sm), 0.6667rem + 0.6944vw, var(--text-md)); /* 14 → 16 */
+  --nav-leading: clamp(var(--leading-xs), 0.1667rem + 2.7778vw, var(--leading-md)); /* 16 → 24 */
+  --nav-gap: clamp(var(--space-4), -0.3333rem + 2.7778vw, var(--space-6)); /* 8 → 16 */
+  --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */
+  --nav-avatar: clamp(var(--space-7), 0.6667rem + 2.7778vw, var(--space-8)); /* 24 → 32 */
+
+  /* Link list: a little more room between items on phones */
+  --link-list-gap: clamp(var(--space-6), 1.6667rem - 1.3889vw, var(--space-flow)); /* 20 → 16 */
+
+  /* Footer: more room under the copyright line on phones */
+  --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
 }

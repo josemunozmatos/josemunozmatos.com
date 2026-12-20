@@ -100,7 +100,7 @@ const via = `?via=${site.url}`;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: var(--space-5);
+    padding-block: var(--space-5) var(--footer-bottom);
     border-top: var(--border-width) solid var(--border-default);
   }
   .bottom p {
@@ -111,11 +111,6 @@ const via = `?via=${site.url}`;
   .bottom img {
     max-height: 27px;
     width: auto;
-  }
-  @media (max-width: 767px) {
-    .bottom {
-      padding-bottom: var(--space-7);
-    }
   }
   @media (max-width: 479px) {
     .columns {

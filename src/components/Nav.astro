@@ -39,19 +39,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--nav-logo-gap);
     color: var(--text-default);
     font-weight: var(--weight-semibold);
     text-decoration: none;
   }
   .logo img {
-    width: var(--space-8);
-    height: var(--space-8);
+    width: var(--nav-avatar);
+    height: var(--nav-avatar);
     border-radius: var(--radius-full);
   }
   ul {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--nav-gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -62,28 +62,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     text-decoration: none;
     transition: color var(--duration-slow);
   }
+  .logo,
+  ul a {
+    font-size: var(--nav-text);
+    line-height: var(--nav-leading);
+  }
   ul a:hover {
-    color: var(--button-hover);
+    color: var(--link-brand);
   }
   ul a[aria-current='page'] {
     color: var(--link-brand);
     font-weight: var(--weight-semibold);
-  }
-  @media (max-width: 479px) {
-    .logo {
-      gap: var(--space-3);
-    }
-    .logo,
-    ul a {
-      font-size: var(--text-sm);
-      line-height: var(--leading-xs);
-    }
-    .logo img {
-      width: var(--space-7);
-      height: var(--space-7);
-    }
-    ul {
-      gap: var(--space-4);
-    }
   }
 </style>

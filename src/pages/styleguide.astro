@@ -24,18 +24,25 @@ import { getPosts } from '../lib/posts';
 import tokensCss from '../styles/tokens.css?raw';
 import '../styles/prose.css';
 
-// Only the first :root block: the mobile overrides come after it.
-const root = tokensCss.slice(tokensCss.indexOf(':root'), tokensCss.indexOf('}'));
-const tokens = [...root.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({ name, value: value.trim() }));
-const group = (test: (name: string) => boolean) => tokens.filter((t) => test(t.name));
+// tokens.css is three layers (base, purpose, component), each starting with a "== n. Name ==" comment.
+const layer = (n: number) => tokensCss.split(/\/\* =+ \d\. \w+ =+ \*\//)[n] ?? '';
+const read = (css: string) =>
+  [...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({ name, value: value.trim() }));
+const [base, purposeLayer, component] = [read(layer(1)), read(layer(2)), read(layer(3))];
+const isColor = (value: string) => /^(#|rgb|light-dark)/.test(value) || /^var\(--(blue|gray|white|kofi|code)-/.test(value);
+// Show var(--gray-1000) as gray-1000, and light-dark(a, b) as "a · dark: b"
+const short = (value: string) =>
+  value
+    .replace(/light-dark\((.+), (.+)\)$/, '$1 · dark: $2')
+    .replace(/var\(--([\w-]+)\)/g, '$1')
+    .replace(/\s*\/\*.*\*\//, '');
 
-const palette = group((n) => /^(blue|gray|gray-a|green|red|teal|kofi|code)-/.test(n));
-const purpose = group((n) => /^(text|link|button|bg|border|focus)-/.test(n) && n !== 'border-width');
-const sizes = group((n) => /^text-(xs|sm|md|lg|xl|2xl|3xl)$/.test(n));
-const space = group((n) => /^space-\d+$/.test(n) && n !== 'space-0').sort(
-  (a, b) => parseFloat(a.value) - parseFloat(b.value),
-);
-const radius = group((n) => n.startsWith('radius-'));
+const palette = base.filter((t) => isColor(t.value));
+const purpose = purposeLayer.filter((t) => isColor(t.value));
+const sizes = base.filter((t) => /^text-(xs|sm|md|lg|xl|2xl|3xl)$/.test(t.name));
+const space = base.filter((t) => /^space-\d+$/.test(t.name));
+const radius = base.filter((t) => t.name.startsWith('radius-'));
+const fluid = purposeLayer.filter((t) => t.value.startsWith('clamp(') || t.name === 'space-flow');
 
 const posts = await getPosts();
 const [post, newer, older] = posts;
@@ -83,14 +90,14 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
 
     <section aria-labelledby="sg-purpose">
       <SectionHeading id="sg-purpose">Color by purpose</SectionHeading>
-      <p class="note">Components use these names, never the palette directly.</p>
+      <p class="note">Components use these names, never the palette directly. Each has a light and a dark value; the site follows the visitor's system setting.</p>
       <ul class="swatches">
         {
           purpose.map((t) => (
             <li>
               <span class="swatch" style={`background: var(--${t.name})`} />
               <code>{t.name}</code>
-              <span class="value">{t.value.replace(/var\(--([\w-]+)\)/, '$1')}</span>
+              <span class="value">{short(t.value)}</span>
             </li>
           ))
         }
@@ -121,7 +128,7 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
             <li>
               <code>{t.name}</code>
               <span class="bar" style={`width: var(--${t.name})`} />
-              <span class="value">{t.value.replace(/\s*\/\*.*\*\//, '')}</span>
+              <span class="value">{short(t.value)}</span>
             </li>
           ))
         }
@@ -132,6 +139,36 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
             <li>
               <span class="corner" style={`border-radius: var(--${t.name})`} />
               <code>{t.name}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-fluid">
+      <SectionHeading id="sg-fluid">Fluid sizes</SectionHeading>
+      <p class="note">These grow from their phone size at a 480px-wide window to their desktop size at 768px.</p>
+      <ul class="token-list">
+        {
+          fluid.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="value">{short(t.value)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-component-tokens">
+      <SectionHeading id="sg-component-tokens">Component tokens</SectionHeading>
+      <p class="note">Only for components that need a value of their own.</p>
+      <ul class="token-list">
+        {
+          component.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="value">{short(t.value)}</span>
             </li>
           ))
         }
@@ -309,17 +346,30 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
   .h1-sample,
   .h2-sample,
   .h3-sample {
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-heading);
+    font-weight: var(--weight-semibold);
   }
   .h1-sample {
-    font-size: var(--text-3xl);
+    font-size: var(--heading-1-size);
+    line-height: var(--heading-1-leading);
   }
   .h2-sample {
-    font-size: var(--text-2xl);
+    font-size: var(--heading-2-size);
+    line-height: var(--heading-2-leading);
   }
   .h3-sample {
-    font-size: var(--text-xl);
+    font-size: var(--heading-3-size);
+    line-height: var(--heading-3-leading);
+  }
+  .token-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .token-list li {
+    display: grid;
+    gap: var(--space-1);
   }
   .bars {
     display: grid;
@@ -365,6 +415,7 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
   }
   .sample h3 {
     font-size: var(--text-md);
+    line-height: var(--leading-heading);
   }
   .sample > .note {
     margin: calc(-1 * var(--space-4)) 0 0;

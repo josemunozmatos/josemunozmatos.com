@@ -19,7 +19,7 @@ const { id, emoji, title, description } = Astro.props;
 
 <style>
   section {
-    padding-top: var(--space-10);
+    padding-top: var(--space-section);
   }
   .heading {
     display: grid;
@@ -35,10 +35,5 @@ const { id, emoji, title, description } = Astro.props;
     color: var(--text-subtle);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
-  }
-  @media (max-width: 479px) {
-    section {
-      padding-top: var(--space-12);
-    }
   }
 </style>
