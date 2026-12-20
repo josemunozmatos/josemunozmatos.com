@@ -128,7 +128,7 @@ Intro (points to Work with me) → Writing (6 featured posts) → Pages & Collec
 
 ### Design system cleanup (Phase 5, before Figma)
 
-Clean the system in code first, so Figma copies something finished. One pull request per step, one fresh chat per step. Done so far: values from tokens (#10), every component on /styleguide (#11), accessibility pass (#12), speed (#14).
+Clean the system in code first, so Figma copies something finished. One pull request per step, one fresh chat per step. Done so far: values from tokens (#10), every component on /styleguide (#11), accessibility pass (#12), speed (#14), token structure and dark mode (#15).
 
 1. **Speed:** subset and preload the Inter font, long cache headers for `/_astro/*` in `public/_headers`, check image formats and sizes. Measure before and after with Lighthouse.
 2. **Token structure:** three layers (base colors and sizes → purpose tokens like `--text-subtle` → component tokens only where a component needs its own). Fluid type and spacing with `clamp()` where it removes breakpoints. Remove tokens nothing uses.
