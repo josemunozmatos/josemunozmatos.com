@@ -15,43 +15,45 @@ import { site } from '../lib/site';
 </a>
 
 <style>
-  .kofi {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-    padding: 1.25rem var(--space-6) 1.25rem var(--space-7);
-    border: var(--border-width) solid var(--kofi-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--kofi-bg);
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-  .text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .title {
-    color: var(--text-default);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-sm);
-  }
-  .description {
-    color: var(--text-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    text-decoration: underline;
-    text-decoration-color: var(--border-default);
-  }
-  img {
-    width: 200px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 479px) {
+  @layer components {
     .kofi {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      padding: 1.25rem var(--space-6) 1.25rem var(--space-7);
+      border: var(--border-width) solid var(--kofi-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--kofi-bg);
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .text {
+      display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      padding-left: var(--space-6);
+      gap: var(--space-2);
+    }
+    .title {
+      color: var(--text-default);
+      font-weight: var(--weight-semibold);
+      line-height: var(--leading-sm);
+    }
+    .description {
+      color: var(--text-subtle);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+      text-decoration: underline;
+      text-decoration-color: var(--border-default);
+    }
+    img {
+      width: 200px;
+      flex-shrink: 0;
+    }
+    @container (width < 440px) {
+      .kofi {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-inline-start: var(--space-6);
+      }
     }
   }
 </style>

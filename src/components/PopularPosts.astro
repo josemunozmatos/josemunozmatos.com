@@ -21,24 +21,27 @@ const popular = (await getPosts()).sort((a, b) => (b.data.views ?? 0) - (a.data.
 </InfoCard>
 
 <style>
-  ul {
-    display: grid;
-    gap: var(--space-4);
-    margin: var(--space-6) 0 var(--space-7);
-    padding: 0;
-    list-style: none;
-  }
-  li a {
-    color: var(--text-secondary);
-    font-weight: var(--weight-medium);
-    text-decoration-color: currentColor;
-  }
-  li a:hover {
-    color: var(--link-brand-hover);
-  }
-  .note {
-    color: var(--text-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
+  @layer components {
+    ul {
+      display: grid;
+      gap: var(--space-4);
+      margin: var(--space-6) 0 var(--space-7);
+      padding: 0;
+      list-style: none;
+    }
+    li a {
+      color: var(--text-secondary);
+      font-weight: var(--weight-medium);
+      text-decoration-color: currentColor;
+
+      &:hover {
+        color: var(--link-brand-hover);
+      }
+    }
+    .note {
+      color: var(--text-subtle);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
   }
 </style>

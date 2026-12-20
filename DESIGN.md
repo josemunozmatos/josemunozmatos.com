@@ -24,6 +24,14 @@ Full background: `docs/design-system-audit.md`.
 
 - Inter for text. Keep the live sizes, except fix the inverted mobile headings (Webflow makes them bigger on mobile; they should be smaller, as in Figma). Headings use `--heading-1-size` to `--heading-3-size`, which are fluid.
 
+## CSS
+
+- **Cascade layers**, lowest to highest: `reset, tokens, base, components, utilities`. A later layer always wins, whatever the selectors. The order is set by an inline `<style>` at the top of `<head>` in `BaseLayout.astro`, so it holds whichever stylesheet loads first. Wrap every component's `<style>` in `@layer components { … }`.
+- **Nesting:** nest only states and variants that attach to the parent (`&:hover`, `&.secondary`, `&[aria-current]`). Astro doesn't scope nested descendant selectors (`& span` would match spans in child components too), so write those as normal selectors.
+- **Logical properties:** `margin-block-start`, `padding-inline`, `border-block-start`, `inset-inline-start` instead of top, left, right and bottom.
+- **Container queries, not `@media`, for layout changes.** `main` and the footer are size containers. Rows become columns at `@container (width < 440px)`: the content column is 440px wide when the window is 480px, so this matches the old 479px breakpoint. (A container query can't use a token.) Keep `@media` for user settings like `prefers-reduced-motion`.
+- **Text wrapping:** headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`.
+
 ## Icons
 
 - Font Awesome Free where the icon exists, Lucide otherwise. No Font Awesome Pro.

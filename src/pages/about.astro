@@ -36,12 +36,14 @@ const { Content } = await render(page);
 </BaseLayout>
 
 <style>
-  .photo {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-  }
-  .body {
-    padding-top: var(--space-8);
+  @layer components {
+    .photo {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+    }
+    .body {
+      padding-block-start: var(--space-8);
+    }
   }
 </style>

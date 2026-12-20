@@ -18,56 +18,59 @@ import InfoCard from './InfoCard.astro';
 </InfoCard>
 
 <style>
-  .subscribe {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-    font-size: var(--text-md);
-    line-height: var(--leading-md);
-  }
-  .subscribe > div {
-    flex: 1;
-  }
-  .subscribe :global(h2) {
-    font-size: var(--text-md);
-    line-height: var(--leading-md);
-  }
-  form {
-    display: flex;
-    flex: 1;
-  }
-  input {
-    min-width: 0;
-    flex: 1;
-    height: var(--size-control);
-    padding: 0 var(--space-5);
-    border: var(--border-width) solid var(--border-default);
-    border-right: 0;
-    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-    background: var(--bg-default);
-    color: var(--text-default);
-    font: inherit;
-    font-size: var(--text-sm);
-  }
-  button {
-    height: var(--size-control);
-    padding: 0 var(--space-6);
-    border: 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    background: var(--button-default);
-    color: var(--text-on-brand);
-    font: inherit;
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    cursor: pointer;
-  }
-  button:hover {
-    background: var(--button-hover);
-  }
-  @media (max-width: 479px) {
+  @layer components {
     .subscribe {
-      flex-direction: column;
-      align-items: stretch;
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+    }
+    .subscribe > div {
+      flex: 1;
+    }
+    .subscribe :global(h2) {
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+    }
+    form {
+      display: flex;
+      flex: 1;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      height: var(--size-control);
+      padding: 0 var(--space-5);
+      border: var(--border-width) solid var(--border-default);
+      border-inline-end: 0;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      background: var(--bg-default);
+      color: var(--text-default);
+      font: inherit;
+      font-size: var(--text-sm);
+    }
+    button {
+      height: var(--size-control);
+      padding: 0 var(--space-6);
+      border: 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--button-default);
+      color: var(--text-on-brand);
+      font: inherit;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--button-hover);
+      }
+    }
+    @container (width < 440px) {
+      .subscribe {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
   }
 </style>

@@ -144,111 +144,115 @@ const connect = [
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-top: var(--space-9);
-  }
-  .hero h1 {
-    margin-bottom: var(--space-5);
-    font-size: var(--text-2xl-plus);
-    line-height: var(--leading-2xl);
-  }
-  .hero p {
-    color: var(--text-secondary);
-    line-height: var(--leading-prose);
-  }
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-    margin-top: var(--space-8);
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .products {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
-  }
-  .more {
-    display: flex;
-    gap: var(--space-4);
-    margin-top: var(--space-8);
-    margin-left: calc(-1 * var(--space-6));
-  }
-
-  .pages {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
-  }
-  .pages a {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    height: 100%;
-    padding: var(--space-5);
-    border: var(--border-width) solid var(--border-default);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    transition: background-color var(--duration-fast);
-  }
-  .pages a:hover {
-    background-color: var(--bg-hover);
-  }
-  .page-icon {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: center;
-    align-items: center;
-    width: var(--size-control);
-    height: var(--size-control);
-    border-radius: var(--radius-full);
-    background-color: var(--bg-hover);
-    font-size: var(--text-lg);
-  }
-  .page-title {
-    display: block;
-    color: var(--text-default);
-    font-weight: var(--weight-medium);
-  }
-  .page-text {
-    display: block;
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-  }
-
-  .connect {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: var(--space-6) var(--space-7);
-  }
-  .connect a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text-subtle);
-    text-decoration: none;
-  }
-  .connect a:hover {
-    color: var(--link-brand-hover);
-    text-decoration: underline;
-  }
-
-  @media (max-width: 479px) {
+  @layer components {
     .hero {
-      padding-block: var(--space-7);
+      padding-block-start: var(--space-9);
     }
-    .products,
-    .pages,
+    .hero h1 {
+      margin-block-end: var(--space-5);
+      font-size: var(--text-2xl-plus);
+      line-height: var(--leading-2xl);
+    }
+    .hero p {
+      color: var(--text-secondary);
+      line-height: var(--leading-prose);
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-block-start: var(--space-8);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .more {
+      display: flex;
+      gap: var(--space-4);
+      margin-block-start: var(--space-8);
+      margin-inline-start: calc(-1 * var(--space-6));
+    }
+
+    .pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .pages a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      height: 100%;
+      padding: var(--space-5);
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: background-color var(--duration-fast);
+
+      &:hover {
+        background-color: var(--bg-hover);
+      }
+    }
+    .page-icon {
+      display: flex;
+      flex-shrink: 0;
+      justify-content: center;
+      align-items: center;
+      width: var(--size-control);
+      height: var(--size-control);
+      border-radius: var(--radius-full);
+      background-color: var(--bg-hover);
+      font-size: var(--text-lg);
+    }
+    .page-title {
+      display: block;
+      color: var(--text-default);
+      font-weight: var(--weight-medium);
+    }
+    .page-text {
+      display: block;
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
+
     .connect {
-      grid-template-columns: 1fr;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: var(--space-6) var(--space-7);
+    }
+    .connect a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--text-subtle);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--link-brand-hover);
+        text-decoration: underline;
+      }
+    }
+
+    @container (width < 440px) {
+      .hero {
+        padding-block: var(--space-7);
+      }
+      .products,
+      .pages,
+      .connect {
+        grid-template-columns: 1fr;
+      }
     }
   }
 </style>

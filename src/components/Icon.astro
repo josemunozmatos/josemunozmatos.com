@@ -29,9 +29,11 @@ const { name, size = '1em' } = Astro.props;
 />
 
 <style>
-  svg {
-    display: inline-block;
-    vertical-align: -0.125em;
-    flex-shrink: 0;
+  @layer components {
+    svg {
+      display: inline-block;
+      vertical-align: -0.125em;
+      flex-shrink: 0;
+    }
   }
 </style>

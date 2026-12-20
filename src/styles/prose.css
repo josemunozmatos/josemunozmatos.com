@@ -1,187 +1,189 @@
 /* Long-form text from Markdown (posts, changelog, product descriptions). */
+@layer components {
+  .prose > :first-child {
+    margin-block-start: 0;
+  }
+  .prose > :last-child {
+    margin-block-end: 0;
+  }
 
-.prose > :first-child {
-  margin-top: 0;
-}
-.prose > :last-child {
-  margin-bottom: 0;
-}
+  .prose h1 {
+    margin: var(--space-7) 0 var(--space-6);
+  }
+  .prose h2 {
+    margin: var(--space-10) 0 var(--space-flow);
+  }
+  .prose h3 {
+    margin: var(--space-9) 0 var(--space-flow);
+  }
+  .prose h4 {
+    margin: var(--space-7) 0 var(--space-6);
+  }
+  .prose h5 {
+    margin: var(--space-flow) 0 var(--space-6);
+  }
 
-.prose h1 {
-  margin: var(--space-7) 0 var(--space-6);
-}
-.prose h2 {
-  margin: var(--space-10) 0 var(--space-flow);
-}
-.prose h3 {
-  margin: var(--space-9) 0 var(--space-flow);
-}
-.prose h4 {
-  margin: var(--space-7) 0 var(--space-6);
-}
-.prose h5 {
-  margin: var(--space-flow) 0 var(--space-6);
-}
+  .prose p {
+    margin: 0 0 var(--space-flow);
+    line-height: var(--leading-prose);
+  }
 
-.prose p {
-  margin: 0 0 var(--space-flow);
-  line-height: var(--leading-prose);
-}
+  /* Lists with the live site's custom bullets */
+  .prose ul,
+  .prose ol {
+    color: var(--text-secondary);
+    line-height: 170%;
+  }
+  .prose ul {
+    list-style: none;
+    margin: calc(-1 * var(--space-2)) 0 var(--space-flow);
+    padding-inline-start: var(--space-7);
+  }
+  .prose ol {
+    margin: var(--space-flow) 0;
+    padding-inline-start: var(--space-8);
+  }
+  .prose li {
+    margin-block-end: var(--space-5);
+    padding-inline-start: var(--space-2);
 
-/* Lists with the live site's custom bullets */
-.prose ul,
-.prose ol {
-  color: var(--text-secondary);
-  line-height: 170%;
-}
-.prose ul {
-  list-style: none;
-  margin: calc(-1 * var(--space-2)) 0 var(--space-flow);
-  padding-left: var(--space-7);
-}
-.prose ol {
-  margin: var(--space-flow) 0;
-  padding-left: var(--space-8);
-}
-.prose li {
-  margin-bottom: var(--space-5);
-  padding-left: var(--space-2);
-}
-.prose li:last-child {
-  margin-bottom: 0;
-}
-.prose ul > li::before {
-  content: '•';
-  color: var(--text-secondary);
-  display: inline-block;
-  width: 1em;
-  margin-left: -1em;
-}
-.prose ul ul > li::before {
-  content: '◦';
-}
-.prose li > ul,
-.prose li > ol {
-  margin-top: var(--space-5);
-  margin-bottom: 0;
-}
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+  .prose ul > li::before {
+    content: '•';
+    color: var(--text-secondary);
+    display: inline-block;
+    width: 1em;
+    margin-inline-start: -1em;
+  }
+  .prose ul ul > li::before {
+    content: '◦';
+  }
+  .prose li > ul,
+  .prose li > ol {
+    margin-block-start: var(--space-5);
+    margin-block-end: 0;
+  }
 
-.prose blockquote {
-  margin: 0 0 var(--space-flow);
-  padding: 0 var(--space-flow);
-  border-left: var(--space-2) solid var(--border-default);
-  color: var(--text-subtle);
-  line-height: 160%;
-}
-.prose blockquote p {
-  color: inherit;
-}
+  .prose blockquote {
+    margin: 0 0 var(--space-flow);
+    padding: 0 var(--space-flow);
+    border-inline-start: var(--space-2) solid var(--border-default);
+    color: var(--text-subtle);
+    line-height: 160%;
+  }
+  .prose blockquote p {
+    color: inherit;
+  }
 
-/* Images and captions (Markdown image titles become captions) */
-.prose img {
-  display: block;
-  border-radius: var(--radius-lg);
-}
-.prose figure {
-  margin: var(--space-7) 0;
-}
-.prose figcaption {
-  margin-top: var(--space-4);
-  color: var(--text-subtle);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-.prose p:has(> img:only-child) {
-  margin: var(--space-7) 0;
-}
+  /* Images and captions (Markdown image titles become captions) */
+  .prose img {
+    display: block;
+    border-radius: var(--radius-lg);
+  }
+  .prose figure {
+    margin: var(--space-7) 0;
+  }
+  .prose figcaption {
+    margin-block-start: var(--space-4);
+    color: var(--text-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .prose p:has(> img:only-child) {
+    margin: var(--space-7) 0;
+  }
 
-/* Code blocks (Shiki adds the colors) */
-.prose pre {
-  margin: var(--space-8) 0 var(--space-7);
-  padding: var(--space-8);
-  overflow-x: auto;
-  border: var(--border-width) solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background-color: var(--code-bg) !important;
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-.prose pre code {
-  padding: 0;
-  background: none;
-  color: inherit;
-  font-size: inherit;
-}
+  /* Code blocks (Shiki adds the colors) */
+  .prose pre {
+    margin: var(--space-8) 0 var(--space-7);
+    padding: var(--space-8);
+    overflow-x: auto;
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--code-bg) !important;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .prose pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
 
-/* Heading anchor links, shown on hover */
-.prose :is(h2, h3, h4) {
-  position: relative;
-}
-.prose .heading-anchor {
-  position: absolute;
-  left: calc(-1 * var(--space-7));
-  padding-right: var(--space-4);
-  color: var(--text-subtle);
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity var(--duration-slow);
-}
-.prose :is(h2, h3, h4):hover .heading-anchor,
-.prose .heading-anchor:focus-visible {
-  opacity: 1;
-}
+  /* Heading anchor links, shown on hover */
+  .prose :is(h2, h3, h4) {
+    position: relative;
+  }
+  .prose .heading-anchor {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--space-7));
+    padding-inline-end: var(--space-4);
+    color: var(--text-subtle);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--duration-slow);
+  }
+  .prose :is(h2, h3, h4):hover .heading-anchor,
+  .prose .heading-anchor:focus-visible {
+    opacity: 1;
+  }
 
-/* Callouts: old posts used a "callout" div or a restyled h6 */
-.prose .callout,
-.prose h6 {
-  margin: 0 0 var(--space-flow);
-  padding: var(--space-6) var(--space-7);
-  border: var(--border-width) solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-size: var(--text-md);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-md);
-}
-.prose .callout {
-  display: flex;
-  padding: var(--space-6);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-.prose .callout-icon {
-  display: none;
-}
-.prose .callout p {
-  margin: var(--space-4) 0 0;
-  line-height: var(--leading-sm);
-}
-.prose .callout :is(ul, ol) {
-  margin: var(--space-5) 0 0;
-  padding-left: var(--space-6);
-}
-.prose .callout li {
-  margin-bottom: var(--space-2);
-}
+  /* Callouts: old posts used a "callout" div or a restyled h6 */
+  .prose .callout,
+  .prose h6 {
+    margin: 0 0 var(--space-flow);
+    padding: var(--space-6) var(--space-7);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-md);
+  }
+  .prose .callout {
+    display: flex;
+    padding: var(--space-6);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .prose .callout-icon {
+    display: none;
+  }
+  .prose .callout p {
+    margin: var(--space-4) 0 0;
+    line-height: var(--leading-sm);
+  }
+  .prose .callout :is(ul, ol) {
+    margin: var(--space-5) 0 0;
+    padding-inline-start: var(--space-6);
+  }
+  .prose .callout li {
+    margin-block-end: var(--space-2);
+  }
 
-/* Two images side by side (Webflow's floated left/right pairs). Stacks on phones. */
-.prose .image-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: var(--space-6);
-  margin-block: var(--space-8);
-}
-.prose .image-pair > * {
-  margin: 0;
-}
-.prose .image-pair img {
-  width: 100%;
-  height: auto;
-}
-@media (max-width: 479px) {
+  /* Two images side by side (Webflow's floated left/right pairs). Stacks on phones. */
   .prose .image-pair {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-6);
+    margin-block: var(--space-8);
+  }
+  .prose .image-pair > * {
+    margin: 0;
+  }
+  .prose .image-pair img {
+    width: 100%;
+    height: auto;
+  }
+  @container (width < 440px) {
+    .prose .image-pair {
+      grid-template-columns: 1fr;
+    }
   }
 }

@@ -301,132 +301,134 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
 </BaseLayout>
 
 <style>
-  section {
-    margin-top: var(--space-9);
-  }
-  .note {
-    margin-bottom: var(--space-6);
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-  }
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  code {
-    font-size: var(--text-xs);
-  }
-  .value {
-    color: var(--text-subtle);
-    font-size: var(--text-xs);
-  }
-  .swatches {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: var(--space-6);
-  }
-  .swatches li {
-    display: grid;
-    gap: var(--space-1);
-  }
-  .swatch {
-    height: 3rem;
-    margin-bottom: var(--space-2);
-    border: var(--border-width) solid var(--border-subtle);
-    border-radius: var(--radius-md);
-  }
-  .type {
-    display: grid;
-    gap: var(--space-5);
-  }
-  .type p {
-    color: var(--text-default);
-  }
-  .h1-sample,
-  .h2-sample,
-  .h3-sample {
-    font-weight: var(--weight-semibold);
-  }
-  .h1-sample {
-    font-size: var(--heading-1-size);
-    line-height: var(--heading-1-leading);
-  }
-  .h2-sample {
-    font-size: var(--heading-2-size);
-    line-height: var(--heading-2-leading);
-  }
-  .h3-sample {
-    font-size: var(--heading-3-size);
-    line-height: var(--heading-3-leading);
-  }
-  .token-list {
-    display: grid;
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .token-list li {
-    display: grid;
-    gap: var(--space-1);
-  }
-  .bars {
-    display: grid;
-    gap: var(--space-4);
-  }
-  .bars li {
-    display: grid;
-    grid-template-columns: 6rem auto 1fr;
-    align-items: center;
-    gap: var(--space-6);
-  }
-  .bar {
-    height: var(--space-6);
-    border-radius: var(--radius-xs);
-    background: var(--button-default);
-  }
-  .radii {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-7);
-    margin-top: var(--space-8);
-  }
-  .radii li {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-4);
-  }
-  .corner {
-    width: 4rem;
-    height: 4rem;
-    border: 2px solid var(--button-default);
-    background: var(--bg-brand-subtle);
-  }
-  .components {
-    display: grid;
-    gap: var(--space-8);
-  }
-  .sample {
-    display: grid;
-    gap: var(--space-5);
-    padding-top: var(--space-8);
-    border-top: var(--border-width) solid var(--border-default);
-  }
-  .sample h3 {
-    font-size: var(--text-md);
-    line-height: var(--leading-heading);
-  }
-  .sample > .note {
-    margin: calc(-1 * var(--space-4)) 0 0;
-  }
-  .media {
-    max-width: 18rem;
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-6);
+  @layer components {
+    section {
+      margin-block-start: var(--space-9);
+    }
+    .note {
+      margin-block-end: var(--space-6);
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    code {
+      font-size: var(--text-xs);
+    }
+    .value {
+      color: var(--text-subtle);
+      font-size: var(--text-xs);
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      gap: var(--space-6);
+    }
+    .swatches li {
+      display: grid;
+      gap: var(--space-1);
+    }
+    .swatch {
+      height: 3rem;
+      margin-block-end: var(--space-2);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .type {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .type p {
+      color: var(--text-default);
+    }
+    .h1-sample,
+    .h2-sample,
+    .h3-sample {
+      font-weight: var(--weight-semibold);
+    }
+    .h1-sample {
+      font-size: var(--heading-1-size);
+      line-height: var(--heading-1-leading);
+    }
+    .h2-sample {
+      font-size: var(--heading-2-size);
+      line-height: var(--heading-2-leading);
+    }
+    .h3-sample {
+      font-size: var(--heading-3-size);
+      line-height: var(--heading-3-leading);
+    }
+    .token-list {
+      display: grid;
+      gap: var(--space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .token-list li {
+      display: grid;
+      gap: var(--space-1);
+    }
+    .bars {
+      display: grid;
+      gap: var(--space-4);
+    }
+    .bars li {
+      display: grid;
+      grid-template-columns: 6rem auto 1fr;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    .bar {
+      height: var(--space-6);
+      border-radius: var(--radius-xs);
+      background: var(--button-default);
+    }
+    .radii {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-7);
+      margin-block-start: var(--space-8);
+    }
+    .radii li {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-4);
+    }
+    .corner {
+      width: 4rem;
+      height: 4rem;
+      border: 2px solid var(--button-default);
+      background: var(--bg-brand-subtle);
+    }
+    .components {
+      display: grid;
+      gap: var(--space-8);
+    }
+    .sample {
+      display: grid;
+      gap: var(--space-5);
+      padding-block-start: var(--space-8);
+      border-block-start: var(--border-width) solid var(--border-default);
+    }
+    .sample h3 {
+      font-size: var(--text-md);
+      line-height: var(--leading-heading);
+    }
+    .sample > .note {
+      margin: calc(-1 * var(--space-4)) 0 0;
+    }
+    .media {
+      max-width: 18rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-6);
+    }
   }
 </style>

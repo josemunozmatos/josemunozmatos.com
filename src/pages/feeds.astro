@@ -59,7 +59,9 @@ const feed = (path: string) => `${site.url}${path}`;
 </BaseLayout>
 
 <style>
-  .body {
-    padding-top: var(--space-8);
+  @layer components {
+    .body {
+      padding-block-start: var(--space-8);
+    }
   }
 </style>

@@ -22,26 +22,28 @@ const subject = encodeURIComponent('Re: Josemunozmatos.com');
 </footer>
 
 <style>
-  footer {
-    display: grid;
-    gap: var(--space-6);
-    margin-top: var(--space-8);
-    padding-top: var(--space-7);
-    border-top: var(--border-width) solid var(--border-default);
-  }
-  .row {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-  }
-  .row a {
-    color: var(--text-subtle);
-  }
-  p {
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
+  @layer components {
+    footer {
+      display: grid;
+      gap: var(--space-6);
+      margin-block-start: var(--space-8);
+      padding-block-start: var(--space-7);
+      border-block-start: var(--border-width) solid var(--border-default);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+    }
+    .row a {
+      color: var(--text-subtle);
+    }
+    p {
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
   }
 </style>

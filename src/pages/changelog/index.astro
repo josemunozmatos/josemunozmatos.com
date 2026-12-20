@@ -25,12 +25,14 @@ const entries = await getChangelog();
 </BaseLayout>
 
 <style>
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-11);
-    margin-block: var(--space-8) 0;
-    padding-left: 0;
-    list-style: none;
+  @layer components {
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-11);
+      margin-block: var(--space-8) 0;
+      padding-inline-start: 0;
+      list-style: none;
+    }
   }
 </style>

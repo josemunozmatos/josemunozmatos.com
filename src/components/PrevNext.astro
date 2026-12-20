@@ -26,30 +26,33 @@ const { older, newer } = Astro.props;
 </nav>
 
 <style>
-  nav {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-8);
-  }
-  div {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    max-width: 50%;
-  }
-  .next {
-    text-align: right;
-  }
-  span {
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-  }
-  a {
-    color: var(--text-secondary);
-    font-weight: var(--weight-medium);
-    text-decoration-color: currentColor;
-  }
-  a:hover {
-    color: var(--link-brand-hover);
+  @layer components {
+    nav {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: 50%;
+    }
+    .next {
+      text-align: end;
+    }
+    span {
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+    }
+    a {
+      color: var(--text-secondary);
+      font-weight: var(--weight-medium);
+      text-decoration-color: currentColor;
+
+      &:hover {
+        color: var(--link-brand-hover);
+      }
+    }
   }
 </style>

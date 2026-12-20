@@ -18,22 +18,24 @@ const { id, emoji, title, description } = Astro.props;
 </section>
 
 <style>
-  section {
-    padding-top: var(--space-section);
-  }
-  .heading {
-    display: grid;
-    gap: var(--space-2);
-    margin-bottom: var(--space-7);
-  }
-  h2 {
-    font-size: var(--text-md);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-md);
-  }
-  p {
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
+  @layer components {
+    section {
+      padding-block-start: var(--space-section);
+    }
+    .heading {
+      display: grid;
+      gap: var(--space-2);
+      margin-block-end: var(--space-7);
+    }
+    h2 {
+      font-size: var(--text-md);
+      font-weight: var(--weight-semibold);
+      line-height: var(--leading-md);
+    }
+    p {
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
   }
 </style>

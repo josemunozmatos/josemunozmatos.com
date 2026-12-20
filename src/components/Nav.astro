@@ -28,50 +28,52 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 </header>
 
 <style>
-  header {
-    padding-top: var(--space-8);
-  }
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: var(--nav-logo-gap);
-    color: var(--text-default);
-    font-weight: var(--weight-semibold);
-    text-decoration: none;
-  }
-  .logo img {
-    width: var(--nav-avatar);
-    height: var(--nav-avatar);
-    border-radius: var(--radius-full);
-  }
-  ul {
-    display: flex;
-    gap: var(--nav-gap);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  ul a {
-    color: var(--text-subtle);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-    transition: color var(--duration-slow);
-  }
-  .logo,
-  ul a {
-    font-size: var(--nav-text);
-    line-height: var(--nav-leading);
-  }
-  ul a:hover {
-    color: var(--link-brand);
-  }
-  ul a[aria-current='page'] {
-    color: var(--link-brand);
-    font-weight: var(--weight-semibold);
+  @layer components {
+    header {
+      padding-block-start: var(--space-8);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--nav-logo-gap);
+      color: var(--text-default);
+      font-weight: var(--weight-semibold);
+      text-decoration: none;
+    }
+    .logo img {
+      width: var(--nav-avatar);
+      height: var(--nav-avatar);
+      border-radius: var(--radius-full);
+    }
+    ul {
+      display: flex;
+      gap: var(--nav-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul a {
+      color: var(--text-subtle);
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+      transition: color var(--duration-slow);
+    }
+    .logo,
+    ul a {
+      font-size: var(--nav-text);
+      line-height: var(--nav-leading);
+    }
+    ul a:hover {
+      color: var(--link-brand);
+    }
+    ul a[aria-current='page'] {
+      color: var(--link-brand);
+      font-weight: var(--weight-semibold);
+    }
   }
 </style>
