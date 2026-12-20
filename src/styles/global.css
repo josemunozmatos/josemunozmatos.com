@@ -42,18 +42,21 @@ h6 {
   line-height: var(--leading-heading);
 }
 
+/* Sizes are fluid: smaller on phones (the old site made them bigger; fixed per DESIGN.md). */
 h1 {
-  font-size: var(--text-3xl);
+  font-size: var(--heading-1-size);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-3xl);
+  line-height: var(--heading-1-leading);
 }
 h2 {
-  font-size: var(--text-2xl);
+  font-size: var(--heading-2-size);
   font-weight: var(--weight-semibold);
+  line-height: var(--heading-2-leading);
 }
 h3 {
-  font-size: var(--text-lg);
+  font-size: var(--heading-3-size);
   font-weight: var(--weight-semibold);
+  line-height: var(--heading-3-leading);
 }
 h4 {
   font-size: var(--text-md);
@@ -68,22 +71,6 @@ h6 {
   font-weight: var(--weight-regular);
   line-height: var(--leading-md);
   color: var(--text-secondary);
-}
-
-/* Mobile headings get smaller (the live site made them bigger; fixed per DESIGN.md). */
-@media (max-width: 479px) {
-  h1 {
-    font-size: var(--text-2xl);
-    line-height: var(--leading-2xl);
-  }
-  h2 {
-    font-size: var(--text-xl);
-    line-height: var(--leading-prose);
-  }
-  h3 {
-    font-size: var(--text-md);
-    line-height: var(--leading-md);
-  }
 }
 
 p {
@@ -197,7 +184,7 @@ code {
   color: var(--text-default);
 }
 .button.secondary:hover {
-  background-color: var(--gray-100);
+  background-color: var(--bg-muted);
   color: var(--text-default);
 }
 .button.tertiary {

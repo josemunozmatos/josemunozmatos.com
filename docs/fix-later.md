@@ -29,3 +29,11 @@ Small things noticed during the rebuild that were left as they are on the live s
 
 - Italics are slanted by the browser, not real Inter italics, same as the live site (only the upright font file was ever loaded). Real italics would look a bit nicer but cost a second font file (~50 KB) on pages that use them. Want them?
 - Only Inter's Latin characters are loaded. The one character outside it on the whole site, the "ć" in Dragan Babić's name on a bookmark, shows in the system font.
+
+## Found in the token structure pass
+
+- **Dark mode colors are a first pass,** picked from the existing palette to pass contrast. New base colors: `--kofi-700` and `--kofi-900` for the Ko-fi card, and three alpha whites. Worth a design look when Figma's Night mode is set up from these values.
+- **Size and color tokens share the `--text-` prefix** (`--text-sm` is a size, `--text-subtle` a color). Renaming sizes to something like `--font-size-sm` touches about 100 lines; worth doing before the Figma sync (step 5) if the names are going to change at all.
+- **Spacing steps were renumbered** so they go in size order: 48px is now `--space-10` and 64px `--space-11`; the unused 72px step is gone. Figma's spacing variables still use the old numbers.
+- **Unused palette steps were kept** (like `--gray-200`) so the blue and gray scales stay whole for Figma. Unused one-offs were removed: the green, red and teal status colors, `--button-inverse`, `--text-disabled`, `--space-0`. Add status colors back with the Callout component.
+- **Breakpoints left for step 3:** the ones that change layout (rows becoming columns in the footer, Ko-fi, author and subscribe cards, media cards, home grids, post replies, image pairs) and the home intro's padding, which also adds space below it on phones.

@@ -49,10 +49,35 @@ const via = `?via=${site.url}`;
       <p>
         © {`${site.name} ${year}`} – <a href="/changelog">Changelog</a> – <a href="/styleguide">Styleguide</a>
       </p>
-      <Image src={charizard} alt="" height={27} />
+      <div class="end">
+        <button class="theme" type="button" data-theme-toggle>Theme: System</button>
+        <Image src={charizard} alt="" height={27} />
+      </div>
     </div>
   </div>
 </footer>
+
+<script>
+  // Theme button: cycles System → Light → Dark and remembers the choice. System follows the device.
+  const modes = ['system', 'light', 'dark'] as const;
+  const names = { system: 'System', light: 'Light', dark: 'Dark' };
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const current = () => (document.documentElement.dataset.theme as 'light' | 'dark' | undefined) ?? 'system';
+  const show = () => {
+    if (button) button.textContent = `Theme: ${names[current()]}`;
+  };
+  button?.addEventListener('click', () => {
+    const next = modes[(modes.indexOf(current()) + 1) % modes.length];
+    if (next === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
+    try {
+      if (next === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {}
+    show();
+  });
+  show();
+</script>
 
 <style>
   footer {
@@ -100,8 +125,29 @@ const via = `?via=${site.url}`;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: var(--space-5);
+    padding-block: var(--space-5) var(--footer-bottom);
     border-top: var(--border-width) solid var(--border-default);
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .theme {
+    min-height: var(--space-7);
+    padding: 0 var(--space-4);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-subtle);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .theme:hover {
+    background: var(--bg-hover);
+    color: var(--text-default);
   }
   .bottom p {
     color: var(--text-subtle);
@@ -111,11 +157,6 @@ const via = `?via=${site.url}`;
   .bottom img {
     max-height: 27px;
     width: auto;
-  }
-  @media (max-width: 767px) {
-    .bottom {
-      padding-bottom: var(--space-7);
-    }
   }
   @media (max-width: 479px) {
     .columns {

@@ -34,3 +34,4 @@ jobs:
           npx --yes serve@14 dist -l 4321 &
           npx --yes wait-on@8 http://localhost:4321
           npx --yes pa11y-ci@4 --config .pa11yci.json
+          npx --yes pa11y-ci@4 --config .pa11yci.dark.cjs

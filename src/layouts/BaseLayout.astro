@@ -25,6 +25,13 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Apply a saved light/dark choice (footer theme button) before the page paints, so it never flashes -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <Font cssVariable="--font-inter" preload />
     <title>{title.replace(/\s+/g, " ").trim()}</title>
     {description && <meta name="description" content={description} />}
@@ -58,12 +65,7 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
 
 <style>
   main {
-    margin-block: var(--space-10);
-  }
-  @media (max-width: 767px) {
-    main {
-      margin-block: var(--space-12);
-    }
+    margin-block: var(--space-section);
   }
   .skip-link {
     position: absolute;

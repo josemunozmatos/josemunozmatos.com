@@ -29,7 +29,7 @@ const { items, external = false } = Astro.props;
 <style>
   ul {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--link-list-gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -57,10 +57,5 @@ const { items, external = false } = Astro.props;
     color: var(--text-subtle);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
-  }
-  @media (max-width: 479px) {
-    ul {
-      gap: var(--space-flow);
-    }
   }
 </style>
