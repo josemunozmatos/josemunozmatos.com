@@ -1,10 +1,11 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import rehypeFigures from './src/lib/rehype-figures.mjs';
+import rehypeImageSizes from './src/lib/rehype-image-sizes.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,8 +15,30 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [sitemap()],
   // Images get responsive sizes (srcset) automatically, including inside posts.
-  // Content is 630px wide, so 640 and 1280 cover normal and retina screens.
-  image: { layout: 'constrained', breakpoints: [640, 1280] },
+  // Content is 630px wide: 640 for normal screens, 960 for phones, 1280 for retina.
+  image: { layout: 'constrained', breakpoints: [640, 960, 1280] },
+  // Inter, self-hosted from the @fontsource-variable/inter package. Only the
+  // Latin file (every character the site uses but one) and only upright: italics
+  // stay browser-slanted, as on the live site. Astro preloads it and makes a
+  // size-matched fallback so text doesn't jump when Inter arrives.
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            weight: '100 900',
+            style: 'normal',
+            display: 'swap',
+          },
+        ],
+      },
+    },
+  ],
   markdown: {
     shikiConfig: { theme: 'github-dark' },
     // The remark/rehype processor, for the caption and heading-link plugins.
@@ -38,6 +61,7 @@ export default defineConfig({
           },
         ],
         rehypeFigures,
+        rehypeImageSizes,
       ],
     }),
   },

@@ -87,7 +87,7 @@
   --focus-ring: var(--blue-500);
 
   /* ---------- Type ---------- */
-  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-sans: var(--font-inter); /* Inter, then a size-matched fallback (astro.config.mjs) */
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --text-xs: 0.75rem; /* 12 */

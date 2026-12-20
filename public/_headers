@@ -2,3 +2,8 @@
 # results. The real site is www.josemunozmatos.com.
 https://*.workers.dev/*
   X-Robots-Tag: noindex
+
+# Built files (CSS, JS, images, fonts) have a content hash in their name, so a
+# changed file always gets a new URL. Browsers can keep them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
