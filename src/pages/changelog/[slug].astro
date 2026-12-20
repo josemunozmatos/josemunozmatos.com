@@ -32,12 +32,14 @@ const changes = (entry.body ?? '').replace(/^[-*]\s+/gm, '- ').replace(/\s+/g, '
 </BaseLayout>
 
 <style>
-  footer {
-    margin-top: var(--space-9);
-    padding-top: var(--space-7);
-    border-top: var(--border-width) solid var(--border-default);
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
+  @layer components {
+    footer {
+      margin-block-start: var(--space-9);
+      padding-block-start: var(--space-7);
+      border-block-start: var(--border-width) solid var(--border-default);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
   }
 </style>

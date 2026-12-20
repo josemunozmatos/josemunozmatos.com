@@ -80,89 +80,93 @@ const via = `?via=${site.url}`;
 </script>
 
 <style>
-  footer {
-    margin-top: auto;
-    border-top: var(--border-width) solid var(--border-default);
-    background-color: var(--bg-brand-subtle);
-  }
-  .columns {
-    display: flex;
-    justify-content: space-between;
-    padding-block: var(--space-7);
-  }
-  h2 {
-    margin-bottom: var(--space-6);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-md);
-  }
-  ul {
-    display: grid;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm);
-  }
-  ul a {
-    color: var(--text-subtle);
-    text-decoration: none;
-  }
-  .webring {
-    display: inline-grid;
-    place-items: center;
-    min-width: var(--space-7);
-    min-height: var(--space-7);
-    margin-block: calc((var(--text-sm) - var(--space-7)) / 2);
-    vertical-align: middle;
-  }
-  ul a:hover {
-    color: var(--link-brand-hover);
-  }
-  .bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: var(--space-5) var(--footer-bottom);
-    border-top: var(--border-width) solid var(--border-default);
-  }
-  .end {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-  }
-  .theme {
-    min-height: var(--space-7);
-    padding: 0 var(--space-4);
-    border: var(--border-width) solid var(--border-default);
-    border-radius: var(--radius-full);
-    background: none;
-    color: var(--text-subtle);
-    font-family: inherit;
-    font-size: var(--text-xs);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .theme:hover {
-    background: var(--bg-hover);
-    color: var(--text-default);
-  }
-  .bottom p {
-    color: var(--text-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-  .bottom img {
-    max-height: 27px;
-    width: auto;
-  }
-  @media (max-width: 479px) {
+  @layer components {
+    footer {
+      margin-block-start: auto;
+      container-type: inline-size;
+      border-block-start: var(--border-width) solid var(--border-default);
+      background-color: var(--bg-brand-subtle);
+    }
     .columns {
+      display: flex;
+      justify-content: space-between;
+      padding-block: var(--space-7);
+    }
+    h2 {
+      margin-block-end: var(--space-6);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      line-height: var(--leading-md);
+    }
+    ul {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-7);
+      gap: var(--space-6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm);
+    }
+    ul a {
+      color: var(--text-subtle);
+      text-decoration: none;
+    }
+    .webring {
+      display: inline-grid;
+      place-items: center;
+      min-width: var(--space-7);
+      min-height: var(--space-7);
+      margin-block: calc((var(--text-sm) - var(--space-7)) / 2);
+      vertical-align: middle;
+    }
+    ul a:hover {
+      color: var(--link-brand-hover);
+    }
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: var(--space-5) var(--footer-bottom);
+      border-block-start: var(--border-width) solid var(--border-default);
+    }
+    .end {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+    }
+    .theme {
+      min-height: var(--space-7);
+      padding: 0 var(--space-4);
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--radius-full);
+      background: none;
+      color: var(--text-subtle);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--bg-hover);
+        color: var(--text-default);
+      }
+    }
+    .bottom p {
+      color: var(--text-subtle);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+    }
+    .bottom img {
+      max-height: 27px;
+      width: auto;
+    }
+    @container (width < 440px) {
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-7);
+      }
     }
   }
 </style>

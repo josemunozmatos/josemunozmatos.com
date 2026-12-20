@@ -45,28 +45,30 @@ const count = `${posts.length} ${posts.length === 1 ? 'Post' : 'Posts'}`;
 </BaseLayout>
 
 <style>
-  .count {
-    display: block;
-    color: var(--text-subtle);
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-md);
-  }
-  .hash {
-    color: var(--text-subtle);
-  }
-  .list {
-    padding-block: var(--space-8);
-  }
-  .browse {
-    display: grid;
-    gap: var(--space-5);
-    padding-block: var(--space-8);
-  }
-  h2 {
-    margin: 0;
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-heading);
+  @layer components {
+    .count {
+      display: block;
+      color: var(--text-subtle);
+      font-size: var(--text-md);
+      font-weight: var(--weight-medium);
+      line-height: var(--leading-md);
+    }
+    .hash {
+      color: var(--text-subtle);
+    }
+    .list {
+      padding-block: var(--space-8);
+    }
+    .browse {
+      display: grid;
+      gap: var(--space-5);
+      padding-block: var(--space-8);
+    }
+    h2 {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      line-height: var(--leading-heading);
+    }
   }
 </style>

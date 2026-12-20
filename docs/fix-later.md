@@ -36,4 +36,9 @@ Small things noticed during the rebuild that were left as they are on the live s
 - **Size and color tokens share the `--text-` prefix** (`--text-sm` is a size, `--text-subtle` a color). Renaming sizes to something like `--font-size-sm` touches about 100 lines; worth doing before the Figma sync (step 5) if the names are going to change at all.
 - **Spacing steps were renumbered** so they go in size order: 48px is now `--space-10` and 64px `--space-11`; the unused 72px step is gone. Figma's spacing variables still use the old numbers.
 - **Unused palette steps were kept** (like `--gray-200`) so the blue and gray scales stay whole for Figma. Unused one-offs were removed: the green, red and teal status colors, `--button-inverse`, `--text-disabled`, `--space-0`. Add status colors back with the Callout component.
-- **Breakpoints left for step 3:** the ones that change layout (rows becoming columns in the footer, Ko-fi, author and subscribe cards, media cards, home grids, post replies, image pairs) and the home intro's padding, which also adds space below it on phones.
+
+## Found in the modern CSS pass
+
+- **Container queries measure the page's content column,** not each card. Making every `.container` a container stopped some bottom margins from collapsing (extra space on /feeds and /styleguide), so `main` and the footer are the containers instead. Per-card containers would need a wrapper element in each component; worth looking at in step 4 (component pass).
+- **The home intro's padding** still changes at the narrow size (more space below it on phones). It's now a container query like the rest; a fluid token could replace it if the extra space isn't wanted.
+

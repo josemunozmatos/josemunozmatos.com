@@ -26,19 +26,22 @@ const { posts } = Astro.props;
 }
 
 <style>
-  ul {
-    display: grid;
-    gap: var(--space-4);
-    margin: var(--space-4) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  li a {
-    color: var(--text-secondary);
-    font-weight: var(--weight-medium);
-    text-decoration-color: currentColor;
-  }
-  li a:hover {
-    color: var(--link-brand-hover);
+  @layer components {
+    ul {
+      display: grid;
+      gap: var(--space-4);
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    li a {
+      color: var(--text-secondary);
+      font-weight: var(--weight-medium);
+      text-decoration-color: currentColor;
+
+      &:hover {
+        color: var(--link-brand-hover);
+      }
+    }
   }
 </style>

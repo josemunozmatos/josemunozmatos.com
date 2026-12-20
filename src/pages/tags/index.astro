@@ -21,7 +21,9 @@ const tags = (await getTags()).map((t) => ({ id: t.id, title: t.data.title }));
 </BaseLayout>
 
 <style>
-  .list {
-    padding-block: var(--space-8);
+  @layer components {
+    .list {
+      padding-block: var(--space-8);
+    }
   }
 </style>

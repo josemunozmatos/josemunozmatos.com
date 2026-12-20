@@ -38,52 +38,55 @@ const { Content } = await render(bookmark);
 </article>
 
 <style>
-  article {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-5);
-  }
-  .head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .title {
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-md);
-  }
-  .title a {
-    color: var(--text-default);
-    text-decoration-color: var(--link-underline);
-  }
-  .title a:hover {
-    color: var(--link-brand-hover);
-  }
-  .title :global(svg) {
-    margin-left: var(--space-2);
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    color: var(--text-subtle);
-  }
-  blockquote {
-    margin: 0;
-    padding: 0 var(--space-6) 0 0.6rem;
-    border-left: 2px solid var(--border-default);
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-    font-style: italic;
-    line-height: var(--leading-sm);
-  }
-  blockquote :global(p),
-  blockquote :global(a) {
-    color: inherit;
-  }
-  .comment {
-    color: var(--text-secondary);
+  @layer components {
+    article {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5);
+    }
+    .head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .title {
+      font-size: var(--text-md);
+      font-weight: var(--weight-medium);
+      line-height: var(--leading-md);
+    }
+    .title a {
+      color: var(--text-default);
+      text-decoration-color: var(--link-underline);
+
+      &:hover {
+        color: var(--link-brand-hover);
+      }
+    }
+    .title :global(svg) {
+      margin-inline-start: var(--space-2);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      color: var(--text-subtle);
+    }
+    blockquote {
+      margin: 0;
+      padding: 0 var(--space-6) 0 0.6rem;
+      border-inline-start: 2px solid var(--border-default);
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+      font-style: italic;
+      line-height: var(--leading-sm);
+    }
+    blockquote :global(p),
+    blockquote :global(a) {
+      color: inherit;
+    }
+    .comment {
+      color: var(--text-secondary);
+    }
   }
 </style>

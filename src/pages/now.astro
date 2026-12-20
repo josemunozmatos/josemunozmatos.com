@@ -34,11 +34,13 @@ const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year:
 </BaseLayout>
 
 <style>
-  .body {
-    padding-top: var(--space-8);
-  }
-  .updated {
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
+  @layer components {
+    .body {
+      padding-block-start: var(--space-8);
+    }
+    .updated {
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+    }
   }
 </style>

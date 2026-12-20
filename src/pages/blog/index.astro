@@ -43,10 +43,12 @@ const tags = (await getTags()).map((t) => ({ id: t.id, title: t.data.title }));
 </BaseLayout>
 
 <style>
-  .container {
-    padding-block: var(--space-8);
-  }
-  section + section {
-    margin-top: var(--space-11);
+  @layer components {
+    .container {
+      padding-block: var(--space-8);
+    }
+    section + section {
+      margin-block-start: var(--space-11);
+    }
   }
 </style>

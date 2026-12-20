@@ -27,35 +27,38 @@ const { items, external = false } = Astro.props;
 </ul>
 
 <style>
-  ul {
-    display: grid;
-    gap: var(--link-list-gap);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-  a {
-    color: var(--text-default);
-    font-weight: var(--weight-medium);
-    text-decoration: none;
-    transition: color var(--duration-fast) ease-out;
-  }
-  a:hover {
-    color: var(--link-brand-hover);
-    text-decoration: underline;
-  }
-  a :global(svg) {
-    margin-left: var(--space-2);
-    color: var(--text-secondary);
-  }
-  time {
-    color: var(--text-subtle);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
+  @layer components {
+    ul {
+      display: grid;
+      gap: var(--link-list-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    a {
+      color: var(--text-default);
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+      transition: color var(--duration-fast) ease-out;
+
+      &:hover {
+        color: var(--link-brand-hover);
+        text-decoration: underline;
+      }
+    }
+    a :global(svg) {
+      margin-inline-start: var(--space-2);
+      color: var(--text-secondary);
+    }
+    time {
+      color: var(--text-subtle);
+      font-size: var(--text-sm);
+      line-height: var(--leading-sm);
+    }
   }
 </style>

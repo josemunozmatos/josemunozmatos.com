@@ -25,6 +25,8 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Cascade layer order, set before any stylesheet loads (see global.css) -->
+    <style is:inline>@layer reset, tokens, base, components, utilities;</style>
     <!-- Apply a saved light/dark choice (footer theme button) before the page paints, so it never flashes -->
     <script is:inline>
       try {
@@ -64,18 +66,27 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
 </html>
 
 <style>
-  main {
-    margin-block: var(--space-section);
-  }
-  .skip-link {
-    position: absolute;
-    left: var(--space-6);
-    top: -3rem;
-    padding: var(--space-4) var(--space-6);
-    background: var(--bg-default);
-    border-radius: var(--radius-md);
-  }
-  .skip-link:focus {
-    top: var(--space-6);
+  @layer components {
+    /*
+      A size container: components change layout with @container when the
+      page's content column gets narrow, instead of watching the window with
+      @media. (The footer is one too.)
+    */
+    main {
+      margin-block: var(--space-section);
+      container-type: inline-size;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: var(--space-6);
+      inset-block-start: -3rem;
+      padding: var(--space-4) var(--space-6);
+      background: var(--bg-default);
+      border-radius: var(--radius-md);
+
+      &:focus {
+        inset-block-start: var(--space-6);
+      }
+    }
   }
 </style>

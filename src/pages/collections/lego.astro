@@ -47,12 +47,14 @@ const notify = encodeURIComponent('Notify me about Lego Collection page');
 </BaseLayout>
 
 <style>
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-  }
-  .photos {
-    padding-top: var(--space-4);
+  @layer components {
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+    }
+    .photos {
+      padding-block-start: var(--space-4);
+    }
   }
 </style>

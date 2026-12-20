@@ -12,190 +12,192 @@
   desktop size at 768px, with clamp(), instead of jumping at a breakpoint.
 */
 
-:root {
-  color-scheme: light dark;
+@layer tokens {
+  :root {
+    color-scheme: light dark;
 
-  /* ================= 1. Base ================= */
+    /* ================= 1. Base ================= */
 
-  /* ---------- Blue ---------- */
-  --blue-10: #f6f9fd;
-  --blue-50: #e7f1ff;
-  --blue-75: #dee8f7;
-  --blue-100: #c0d5f2;
-  --blue-200: #9fbeea;
-  --blue-300: #74a2e2;
-  --blue-400: #578edb;
-  --blue-500: #2d72d2;
-  --blue-600: #2a69c0;
-  --blue-700: #215297;
-  --blue-800: #194076;
-  --blue-900: #133058;
+    /* ---------- Blue ---------- */
+    --blue-10: #f6f9fd;
+    --blue-50: #e7f1ff;
+    --blue-75: #dee8f7;
+    --blue-100: #c0d5f2;
+    --blue-200: #9fbeea;
+    --blue-300: #74a2e2;
+    --blue-400: #578edb;
+    --blue-500: #2d72d2;
+    --blue-600: #2a69c0;
+    --blue-700: #215297;
+    --blue-800: #194076;
+    --blue-900: #133058;
 
-  /* ---------- Gray ---------- */
-  --gray-0: #ffffff;
-  --gray-100: #f6f7f8;
-  --gray-200: #f1f2f4;
-  --gray-300: #dcdfe4;
-  --gray-400: #b4bac5;
-  --gray-500: #8691a2;
-  --gray-600: #758195;
-  --gray-700: #606e85;
-  --gray-800: #44546f;
-  --gray-900: #2c3e5e;
-  --gray-1000: #172c4f;
-  --gray-1100: #091e43;
-  --gray-1200: #051329;
+    /* ---------- Gray ---------- */
+    --gray-0: #ffffff;
+    --gray-100: #f6f7f8;
+    --gray-200: #f1f2f4;
+    --gray-300: #dcdfe4;
+    --gray-400: #b4bac5;
+    --gray-500: #8691a2;
+    --gray-600: #758195;
+    --gray-700: #606e85;
+    --gray-800: #44546f;
+    --gray-900: #2c3e5e;
+    --gray-1000: #172c4f;
+    --gray-1100: #091e43;
+    --gray-1200: #051329;
 
-  /* Alpha grays: gray-1100 at an opacity, for light backgrounds */
-  --gray-a-100: rgb(9 30 67 / 3%);
-  --gray-a-200: rgb(9 30 67 / 6%);
-  --gray-a-300: rgb(9 30 67 / 14%);
-  --gray-a-400: rgb(9 30 67 / 31%);
-  --gray-a-500: rgb(9 30 67 / 50%);
+    /* Alpha grays: gray-1100 at an opacity, for light backgrounds */
+    --gray-a-100: rgb(9 30 67 / 3%);
+    --gray-a-200: rgb(9 30 67 / 6%);
+    --gray-a-300: rgb(9 30 67 / 14%);
+    --gray-a-400: rgb(9 30 67 / 31%);
+    --gray-a-500: rgb(9 30 67 / 50%);
 
-  /* Alpha whites: white at an opacity, for dark backgrounds */
-  --white-a-100: rgb(255 255 255 / 4%);
-  --white-a-200: rgb(255 255 255 / 8%);
-  --white-a-300: rgb(255 255 255 / 14%);
+    /* Alpha whites: white at an opacity, for dark backgrounds */
+    --white-a-100: rgb(255 255 255 / 4%);
+    --white-a-200: rgb(255 255 255 / 8%);
+    --white-a-300: rgb(255 255 255 / 14%);
 
-  /* ---------- Brands ---------- */
-  --kofi-50: #fff5f2;
-  --kofi-200: #ffccbc;
-  --kofi-700: #6e3626;
-  --kofi-900: #2d1a17;
-  --code-900: #232c39;
+    /* ---------- Brands ---------- */
+    --kofi-50: #fff5f2;
+    --kofi-200: #ffccbc;
+    --kofi-700: #6e3626;
+    --kofi-900: #2d1a17;
+    --code-900: #232c39;
 
-  /* ---------- Type ---------- */
-  --font-sans: var(--font-inter); /* Inter, then a size-matched fallback (astro.config.mjs) */
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    /* ---------- Type ---------- */
+    --font-sans: var(--font-inter); /* Inter, then a size-matched fallback (astro.config.mjs) */
+    --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --text-xs: 0.75rem; /* 12 */
-  --text-sm: 0.875rem; /* 14 */
-  --text-md: 1rem; /* 16 */
-  --text-lg: 1.125rem; /* 18 */
-  --text-xl: 1.25rem; /* 20 */
-  --text-2xl: 1.5rem; /* 24 */
-  --text-2xl-plus: 1.75rem; /* 28, home intro title */
-  --text-3xl: 2rem; /* 32 */
+    --text-xs: 0.75rem; /* 12 */
+    --text-sm: 0.875rem; /* 14 */
+    --text-md: 1rem; /* 16 */
+    --text-lg: 1.125rem; /* 18 */
+    --text-xl: 1.25rem; /* 20 */
+    --text-2xl: 1.5rem; /* 24 */
+    --text-2xl-plus: 1.75rem; /* 28, home intro title */
+    --text-3xl: 2rem; /* 32 */
 
-  --leading-xs: 1rem; /* 16 */
-  --leading-sm: 1.25rem; /* 20 */
-  --leading-md: 1.5rem; /* 24 */
-  --leading-lg: 1.625rem; /* 26 */
-  --leading-prose: 1.75rem; /* 28 */
-  --leading-2xl: 2rem; /* 32 */
-  --leading-3xl: 2.375rem; /* 38 */
-  --leading-heading: 1.2;
+    --leading-xs: 1rem; /* 16 */
+    --leading-sm: 1.25rem; /* 20 */
+    --leading-md: 1.5rem; /* 24 */
+    --leading-lg: 1.625rem; /* 26 */
+    --leading-prose: 1.75rem; /* 28 */
+    --leading-2xl: 2rem; /* 32 */
+    --leading-3xl: 2.375rem; /* 38 */
+    --leading-heading: 1.2;
 
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
 
-  /* ---------- Space ---------- */
-  --space-1: 0.125rem; /* 2 */
-  --space-2: 0.25rem; /* 4 */
-  --space-3: 0.375rem; /* 6 */
-  --space-4: 0.5rem; /* 8 */
-  --space-5: 0.75rem; /* 12 */
-  --space-6: 1rem; /* 16 */
-  --space-7: 1.5rem; /* 24 */
-  --space-8: 2rem; /* 32 */
-  --space-9: 2.5rem; /* 40 */
-  --space-10: 3rem; /* 48 */
-  --space-11: 4rem; /* 64 */
+    /* ---------- Space ---------- */
+    --space-1: 0.125rem; /* 2 */
+    --space-2: 0.25rem; /* 4 */
+    --space-3: 0.375rem; /* 6 */
+    --space-4: 0.5rem; /* 8 */
+    --space-5: 0.75rem; /* 12 */
+    --space-6: 1rem; /* 16 */
+    --space-7: 1.5rem; /* 24 */
+    --space-8: 2rem; /* 32 */
+    --space-9: 2.5rem; /* 40 */
+    --space-10: 3rem; /* 48 */
+    --space-11: 4rem; /* 64 */
 
-  /* ---------- Radius, borders, sizes, motion ---------- */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-full: 999px;
-  --border-width: 1px;
-  --size-control: 2.375rem; /* 38, inputs, buttons and icon tiles */
-  --duration-fast: 0.2s;
-  --duration-slow: 0.3s;
-  --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
+    /* ---------- Radius, borders, sizes, motion ---------- */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 999px;
+    --border-width: 1px;
+    --size-control: 2.375rem; /* 38, inputs, buttons and icon tiles */
+    --duration-fast: 0.2s;
+    --duration-slow: 0.3s;
+    --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
 
-  /* ---------- Layout ---------- */
-  --width-content: 630px;
-  --width-wide: 45.2rem;
+    /* ---------- Layout ---------- */
+    --width-content: 630px;
+    --width-wide: 45.2rem;
 
-  /* ================= 2. Purpose ================= */
+    /* ================= 2. Purpose ================= */
 
-  /* ---------- Text ---------- */
-  --text-default: light-dark(var(--gray-1000), var(--gray-100));
-  --text-secondary: light-dark(var(--gray-800), var(--gray-300));
-  /* gray-600 on the old site; one step darker to pass WCAG AA contrast */
-  --text-subtle: light-dark(var(--gray-700), var(--gray-400));
-  --text-bullets: light-dark(var(--gray-400), var(--gray-600));
-  --text-on-brand: var(--gray-0);
+    /* ---------- Text ---------- */
+    --text-default: light-dark(var(--gray-1000), var(--gray-100));
+    --text-secondary: light-dark(var(--gray-800), var(--gray-300));
+    /* gray-600 on the old site; one step darker to pass WCAG AA contrast */
+    --text-subtle: light-dark(var(--gray-700), var(--gray-400));
+    --text-bullets: light-dark(var(--gray-400), var(--gray-600));
+    --text-on-brand: var(--gray-0);
 
-  /* ---------- Links ---------- */
-  --link-default: light-dark(var(--gray-1000), var(--gray-100));
-  /* blue-500 on the old site; one step darker to pass WCAG AA contrast */
-  --link-brand: light-dark(var(--blue-600), var(--blue-300));
-  --link-brand-hover: light-dark(var(--blue-800), var(--blue-200));
-  --link-underline: light-dark(var(--blue-100), var(--blue-800));
+    /* ---------- Links ---------- */
+    --link-default: light-dark(var(--gray-1000), var(--gray-100));
+    /* blue-500 on the old site; one step darker to pass WCAG AA contrast */
+    --link-brand: light-dark(var(--blue-600), var(--blue-300));
+    --link-brand-hover: light-dark(var(--blue-800), var(--blue-200));
+    --link-underline: light-dark(var(--blue-100), var(--blue-800));
 
-  /* ---------- Buttons ---------- */
-  --button-default: light-dark(var(--blue-500), var(--blue-600));
-  --button-hover: light-dark(var(--blue-600), var(--blue-500));
+    /* ---------- Buttons ---------- */
+    --button-default: light-dark(var(--blue-500), var(--blue-600));
+    --button-hover: light-dark(var(--blue-600), var(--blue-500));
 
-  /* ---------- Backgrounds ---------- */
-  --bg-page: light-dark(var(--blue-10), var(--gray-1200));
-  --bg-default: light-dark(var(--gray-0), var(--gray-1100));
-  --bg-muted: light-dark(var(--gray-100), var(--gray-1000));
-  --bg-brand-subtle: light-dark(var(--blue-50), var(--blue-900));
-  --bg-subtle: light-dark(var(--gray-a-100), var(--white-a-100));
-  --bg-hover: light-dark(var(--gray-a-200), var(--white-a-200));
-  --bg-selection: light-dark(var(--blue-200), var(--blue-700));
+    /* ---------- Backgrounds ---------- */
+    --bg-page: light-dark(var(--blue-10), var(--gray-1200));
+    --bg-default: light-dark(var(--gray-0), var(--gray-1100));
+    --bg-muted: light-dark(var(--gray-100), var(--gray-1000));
+    --bg-brand-subtle: light-dark(var(--blue-50), var(--blue-900));
+    --bg-subtle: light-dark(var(--gray-a-100), var(--white-a-100));
+    --bg-hover: light-dark(var(--gray-a-200), var(--white-a-200));
+    --bg-selection: light-dark(var(--blue-200), var(--blue-700));
 
-  /* ---------- Borders ---------- */
-  --border-default: light-dark(var(--gray-a-300), var(--white-a-300));
-  --border-subtle: light-dark(var(--gray-a-200), var(--white-a-200));
-  --focus-ring: light-dark(var(--blue-500), var(--blue-400));
+    /* ---------- Borders ---------- */
+    --border-default: light-dark(var(--gray-a-300), var(--white-a-300));
+    --border-subtle: light-dark(var(--gray-a-200), var(--white-a-200));
+    --focus-ring: light-dark(var(--blue-500), var(--blue-400));
 
-  /* ---------- Headings (fluid) ---------- */
-  --heading-1-size: clamp(var(--text-2xl), 0.6667rem + 2.7778vw, var(--text-3xl)); /* 24 → 32 */
-  --heading-1-leading: clamp(var(--leading-2xl), 1.375rem + 2.0833vw, var(--leading-3xl)); /* 32 → 38 */
-  --heading-2-size: clamp(var(--text-xl), 0.8333rem + 1.3889vw, var(--text-2xl)); /* 20 → 24 */
-  --heading-2-leading: clamp(var(--leading-prose), 1.6667rem + 0.2778vw, 1.8rem); /* 28 → 28.8 (1.2 × 24) */
-  --heading-3-size: clamp(var(--text-md), 0.7917rem + 0.6944vw, var(--text-lg)); /* 16 → 18 */
-  --heading-3-leading: clamp(1.35rem, 1.75rem - 0.8333vw, var(--leading-md)); /* 24 → 21.6 (1.2 × 18) */
+    /* ---------- Headings (fluid) ---------- */
+    --heading-1-size: clamp(var(--text-2xl), 0.6667rem + 2.7778vw, var(--text-3xl)); /* 24 → 32 */
+    --heading-1-leading: clamp(var(--leading-2xl), 1.375rem + 2.0833vw, var(--leading-3xl)); /* 32 → 38 */
+    --heading-2-size: clamp(var(--text-xl), 0.8333rem + 1.3889vw, var(--text-2xl)); /* 20 → 24 */
+    --heading-2-leading: clamp(var(--leading-prose), 1.6667rem + 0.2778vw, 1.8rem); /* 28 → 28.8 (1.2 × 24) */
+    --heading-3-size: clamp(var(--text-md), 0.7917rem + 0.6944vw, var(--text-lg)); /* 16 → 18 */
+    --heading-3-leading: clamp(1.35rem, 1.75rem - 0.8333vw, var(--leading-md)); /* 24 → 21.6 (1.2 × 18) */
 
-  /* ---------- Space (fluid) ---------- */
-  --gutter: clamp(var(--space-flow), -0.8333rem + 6.9444vw, var(--space-9)); /* 20 → 40, page sides */
-  --space-section: clamp(var(--space-10), 1.3333rem + 5.5556vw, var(--space-11)); /* 48 → 64, page top and bottom, home sections */
-  --space-flow: 1.25rem; /* 20, between paragraphs, lists and quotes in posts */
+    /* ---------- Space (fluid) ---------- */
+    --gutter: clamp(var(--space-flow), -0.8333rem + 6.9444vw, var(--space-9)); /* 20 → 40, page sides */
+    --space-section: clamp(var(--space-10), 1.3333rem + 5.5556vw, var(--space-11)); /* 48 → 64, page top and bottom, home sections */
+    --space-flow: 1.25rem; /* 20, between paragraphs, lists and quotes in posts */
 
-  /* ================= 3. Component ================= */
+    /* ================= 3. Component ================= */
 
-  /* Ko-fi card */
-  --kofi-bg: light-dark(var(--kofi-50), var(--kofi-900));
-  --kofi-border: light-dark(var(--kofi-200), var(--kofi-700));
+    /* Ko-fi card */
+    --kofi-bg: light-dark(var(--kofi-50), var(--kofi-900));
+    --kofi-border: light-dark(var(--kofi-200), var(--kofi-700));
 
-  /* Code blocks: dark in both modes (Shiki's theme colors the text) */
-  --code-bg: var(--code-900);
+    /* Code blocks: dark in both modes (Shiki's theme colors the text) */
+    --code-bg: var(--code-900);
 
-  /* Nav (fluid): smaller on phones so the links fit */
-  --nav-text: clamp(var(--text-sm), 0.6667rem + 0.6944vw, var(--text-md)); /* 14 → 16 */
-  --nav-leading: clamp(var(--leading-xs), 0.1667rem + 2.7778vw, var(--leading-md)); /* 16 → 24 */
-  --nav-gap: clamp(var(--space-4), -0.3333rem + 2.7778vw, var(--space-6)); /* 8 → 16 */
-  --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */
-  --nav-avatar: clamp(var(--space-7), 0.6667rem + 2.7778vw, var(--space-8)); /* 24 → 32 */
+    /* Nav (fluid): smaller on phones so the links fit */
+    --nav-text: clamp(var(--text-sm), 0.6667rem + 0.6944vw, var(--text-md)); /* 14 → 16 */
+    --nav-leading: clamp(var(--leading-xs), 0.1667rem + 2.7778vw, var(--leading-md)); /* 16 → 24 */
+    --nav-gap: clamp(var(--space-4), -0.3333rem + 2.7778vw, var(--space-6)); /* 8 → 16 */
+    --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */
+    --nav-avatar: clamp(var(--space-7), 0.6667rem + 2.7778vw, var(--space-8)); /* 24 → 32 */
 
-  /* Link list: a little more room between items on phones */
-  --link-list-gap: clamp(var(--space-6), 1.6667rem - 1.3889vw, var(--space-flow)); /* 20 → 16 */
+    /* Link list: a little more room between items on phones */
+    --link-list-gap: clamp(var(--space-6), 1.6667rem - 1.3889vw, var(--space-flow)); /* 20 → 16 */
 
-  /* Footer: more room under the copyright line on phones */
-  --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
-}
+    /* Footer: more room under the copyright line on phones */
+    --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
+  }
 
-/* The footer's theme button sets data-theme to override the system setting */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
+  /* The footer's theme button sets data-theme to override the system setting */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
 }
