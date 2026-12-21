@@ -1,6 +1,7 @@
 ---
 // Changelog entry: the date, then the list of changes.
 import { render, type CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
 
 interface Props {
   entry: CollectionEntry<'changelog'>;
@@ -8,10 +9,12 @@ interface Props {
 }
 const { entry, headingLevel: Heading = 'h2' } = Astro.props;
 const { Content } = await render(entry);
+// Entries are titled by their ISO date; show it the way every other page does.
+const date = formatDate(new Date(`${entry.data.title}T00:00:00Z`));
 ---
 
 <article>
-  <Heading class="date"><time datetime={entry.data.title}>{entry.data.title}</time></Heading>
+  <Heading class="date"><time datetime={entry.data.title}>{date}</time></Heading>
   <div class="changes">
     <Content />
   </div>
@@ -46,9 +49,13 @@ const { Content } = await render(entry);
       padding-inline-start: var(--space-7);
     }
     .changes :global(li) {
+      list-style: disc;
       margin-block-end: var(--space-2);
       padding-inline-start: var(--space-2);
       line-height: var(--leading-md);
+    }
+    .changes :global(li::marker) {
+      color: var(--text-bullets);
     }
   }
 </style>
