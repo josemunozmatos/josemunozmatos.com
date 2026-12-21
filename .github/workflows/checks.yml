@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run check
+      - name: Figma tokens match tokens.css
+        run: npm run tokens:check
       - name: Build
         run: npm run build
       - name: Broken links
