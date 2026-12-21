@@ -59,6 +59,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       list-style: none;
     }
     ul a {
+      /* Taller tap area (at least 24px on phones) without moving anything:
+         the padding is taken back with a negative margin. */
+      display: block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
       color: var(--text-subtle);
       font-weight: var(--weight-medium);
       text-decoration: none;
