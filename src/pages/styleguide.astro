@@ -5,8 +5,10 @@ import AuthorCard from '../components/AuthorCard.astro';
 import Bookmark from '../components/Bookmark.astro';
 import ChangelogEntry from '../components/ChangelogEntry.astro';
 import InfoCard from '../components/InfoCard.astro';
+import Icon from '../components/Icon.astro';
 import KofiCard from '../components/KofiCard.astro';
 import Kudos from '../components/Kudos.astro';
+import LinkCard from '../components/LinkCard.astro';
 import LinkList from '../components/LinkList.astro';
 import MediaCard from '../components/MediaCard.astro';
 import PageFooter from '../components/PageFooter.astro';
@@ -15,7 +17,6 @@ import PopularPosts from '../components/PopularPosts.astro';
 import PostCard from '../components/PostCard.astro';
 import PrevNext from '../components/PrevNext.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import SeriesCard from '../components/SeriesCard.astro';
 import Subscribe from '../components/Subscribe.astro';
 import TagList from '../components/TagList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -51,6 +52,18 @@ const series = posts
   .filter((p) => p.data.series?.id === 'now')
   .slice(0, 3)
   .map((p) => ({ href: `/blog/${p.id}`, title: p.data.title }));
+const iconNames = ['arrow-left', 'arrow-right', 'arrow-up-right', 'rss'] as const;
+const states = ['default', 'hover', 'focus', 'disabled'] as const;
+const buttonVariants = [
+  { name: 'Primary', class: 'button' },
+  { name: 'Secondary', class: 'button secondary' },
+  { name: 'Tertiary', class: 'button tertiary' },
+  { name: 'Pill', class: 'pill' },
+];
+const features = (await getCollection('features', (f) => f.data.featured && !f.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2)
+  .map((f) => ({ href: f.data.url ?? '#', title: f.data.title, date: f.data.date }));
 const tags = (await getCollection('tags', (t) => !t.data.draft)).slice(0, 3).map((t) => ({ id: t.id, title: t.data.title }));
 const products = await getCollection('products');
 const product = (test: (p: (typeof products)[number]) => boolean) => products.find(test)!.data;
@@ -180,28 +193,85 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
       <p class="note">Each one is a file in <code>src/components</code>, shown here with real content from the site.</p>
       <div class="components">
         <div class="sample">
-          <h3>Buttons and kudos</h3>
+          <h3>Buttons and pills</h3>
+          <p class="note"><code>.button</code> for calls to action, <code>.pill</code> for quiet ones. Both are classes in global.css, so they work on a link or a button.</p>
+          <div class="states" role="table" aria-label="Button states">
+            <div role="row">
+              <span role="columnheader" class="value">Variant</span>
+              {states.map((st) => <span role="columnheader" class="value">{st}</span>)}
+            </div>
+            {
+              buttonVariants.map((v) => (
+                <div role="row">
+                  <span role="rowheader" class="value">{v.name}</span>
+                  {states.map((st) => (
+                    <span role="cell">
+                      <button
+                        type="button"
+                        class={v.class}
+                        tabindex="-1"
+                        disabled={st === 'disabled'}
+                        data-state={st === 'default' || st === 'disabled' ? undefined : st}
+                      >
+                        {v.name}
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="sample">
+          <h3>Kudos</h3>
+          <p class="note">A pill. Default at the end of a post, tiny next to the post date. Once given it turns gray and can't be clicked again.</p>
           <div class="row">
-            <a class="button" href="#sg-components">Primary</a>
-            <a class="button secondary" href="#sg-components">Secondary</a>
-            <a class="button tertiary" href="#sg-components">Tertiary</a>
             <Kudos />
             <Kudos size="tiny" />
           </div>
+        </div>
+        <div class="sample">
+          <h3>Icons</h3>
+          <p class="note">From Lucide. They take the text color and default to the text size.</p>
+          <ul class="row">
+            {
+              iconNames.map((name) => (
+                <li class="icon">
+                  <Icon name={name} size="1.5rem" />
+                  <code>{name}</code>
+                </li>
+              ))
+            }
+          </ul>
         </div>
         <div class="sample">
           <h3>Tags</h3>
           <TagList tags={tags} label="Sample tags" />
         </div>
         <div class="sample">
+          <h3>Card</h3>
+          <p class="note">The bordered box behind post cards and media cards (<code>.card</code> in global.css).</p>
+          <div class="row cards">
+            {
+              states.slice(0, 3).map((st) => (
+                <a class="card" href="#sg-components" tabindex="-1" data-state={st === 'default' ? undefined : st}>
+                  {st}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div class="sample">
           <h3>Post card</h3>
-          <p class="note">Blog list and tag pages.</p>
+          <p class="note">Blog list and tag pages. Long date, or short date where the list is already grouped by year.</p>
           <PostCard post={post} />
+          <PostCard post={newer} shortDate />
         </div>
         <div class="sample">
           <h3>Link list</h3>
-          <p class="note">Homepage sections and features.</p>
+          <p class="note">Homepage sections and /then. Links to other sites get an arrow and open in a new tab.</p>
           <LinkList items={links} />
+          <LinkList items={features} external />
         </div>
         <div class="sample">
           <h3>Info card</h3>
@@ -212,14 +282,10 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
           </InfoCard>
         </div>
         <div class="sample">
-          <h3>Popular posts</h3>
-          <p class="note">Under every post. Webflow's "Related Posts".</p>
+          <h3>Link card</h3>
+          <p class="note">An info card with a list of links. Popular posts sits under every post (Webflow's "Related Posts"), with a note below the list. "More in the series" is ready but not shown on posts yet (Webflow kept it hidden).</p>
           <PopularPosts />
-        </div>
-        <div class="sample">
-          <h3>Series card</h3>
-          <p class="note">For posts in a series. Ready, but not shown on posts yet (Webflow kept it hidden).</p>
-          <SeriesCard posts={series} />
+          <LinkCard title="More in the series:" links={series} />
         </div>
         <div class="sample">
           <h3>Author card</h3>
@@ -236,7 +302,9 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
         </div>
         <div class="sample">
           <h3>Previous and next post</h3>
+          <p class="note">On the newest post, "Up next" links to the blog instead.</p>
           <PrevNext newer={newer} older={older} />
+          <PrevNext older={post} />
         </div>
         <div class="sample">
           <h3>Media cards</h3>
@@ -423,6 +491,29 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
     }
     .media {
       max-width: 18rem;
+    }
+    .states {
+      display: grid;
+      gap: var(--space-5);
+      /* Scrolls sideways on phones; the padding keeps focus rings from being cut off */
+      overflow-x: auto;
+      padding: var(--space-3);
+      margin: calc(-1 * var(--space-3));
+    }
+    .states > div {
+      display: grid;
+      grid-template-columns: 5rem repeat(4, minmax(6.5rem, 1fr));
+      align-items: center;
+      gap: var(--space-5);
+    }
+    .icon {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+    }
+    .cards .card {
+      min-width: 8rem;
+      color: var(--text-default);
     }
     .row {
       display: flex;

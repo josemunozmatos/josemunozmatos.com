@@ -39,5 +39,9 @@ Full background: `docs/design-system-audit.md`.
 
 ## Components
 
+- One file per component in `src/components`. The first line says what it's for (`// Name: purpose`), and its props are typed.
+- Every component and every variant is on /styleguide. Buttons, pills and cards also show their hover, focus and disabled states there. `data-state="hover|focus|disabled"` forces a state for that page only.
+- Shared classes in `global.css`, for things used as both links and buttons: `.button` (primary, `.secondary`, `.tertiary`), `.pill` (kudos, the theme switch) and `.card` (post and media cards). Components add only what's different.
+- Disabled: `.button` and `.pill` look the same in every variant when they have `disabled` or `aria-disabled="true"`. Focus comes from the one `:focus-visible` rule.
 - Real components instead of Webflow/Notion styling hacks: Callout, Toggle, Checklist, side-by-side images, full-width figure.
 - Every page passes WCAG 2 AA (checked in CI).

@@ -1,5 +1,5 @@
 ---
-// A card for a thing: a product, an app, a shortcut or a Lego set.
+// Media card: a card for a thing, like a product, an app, a shortcut or a Lego set.
 // Replaces Webflow's media cards (vertical, horizontal, Lego, app/shortcut and product).
 // layout "stacked": picture on top (homepage "Made by Me"). layout "row": picture on the left.
 // icon: show the picture small and square, like an app icon.
@@ -25,7 +25,7 @@ const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layou
 const external = /^https?:/.test(href);
 ---
 
-<a class:list={['media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }}>
+<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }}>
   {
     image && (
       <Image
@@ -55,19 +55,11 @@ const external = /^https?:/.test(href);
 
 <style>
   @layer components {
+    /* Border, padding and hover come from .card in global.css */
     .media-card {
       display: flex;
       gap: var(--space-6);
       height: 100%;
-      padding: var(--space-6);
-      border: var(--border-width) solid var(--border-default);
-      border-radius: var(--radius-lg);
-      text-decoration: none;
-      transition: background-color var(--duration-fast);
-
-      &:hover {
-        background-color: var(--bg-hover);
-      }
     }
     .stacked {
       flex-direction: column;

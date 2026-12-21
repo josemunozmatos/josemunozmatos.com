@@ -1,15 +1,17 @@
 ---
+// Post card: one post as a bordered link with its date, title and a two-line excerpt.
 import { formatDate, isoDate, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
+  /** Show "Mar 21" instead of "March 21, 2023" (lists already grouped by year). */
   shortDate?: boolean;
 }
 const { post, shortDate = false } = Astro.props;
 const { title, date, excerpt } = post.data;
 ---
 
-<a class="card" href={`/blog/${post.id}`}>
+<a class="card post-card" href={`/blog/${post.id}`}>
   <time datetime={isoDate(date)}>{formatDate(date, shortDate ? 'short' : 'long')}</time>
   <span class="title">{title}</span>
   {excerpt && <span class="excerpt">{excerpt}</span>}
@@ -17,20 +19,12 @@ const { title, date, excerpt } = post.data;
 
 <style>
   @layer components {
-    .card {
+    /* Border, padding and hover come from .card in global.css */
+    .post-card {
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
       width: 100%;
-      padding: var(--space-6);
-      border: var(--border-width) solid var(--border-default);
-      border-radius: var(--radius-lg);
-      text-decoration: none;
-      transition: background-color var(--duration-fast);
-
-      &:hover {
-        background-color: var(--bg-hover);
-      }
     }
     time {
       color: var(--text-subtle);
