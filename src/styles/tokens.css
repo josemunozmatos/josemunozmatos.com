@@ -62,11 +62,7 @@
     --white-a-200: rgb(255 255 255 / 8%);
     --white-a-300: rgb(255 255 255 / 14%);
 
-    /* ---------- Brands ---------- */
-    --kofi-50: #fff5f2;
-    --kofi-200: #ffccbc;
-    --kofi-700: #6e3626;
-    --kofi-900: #2d1a17;
+    /* ---------- Code ---------- */
     --code-900: #232c39;
 
     /* ---------- Type ---------- */
@@ -180,10 +176,6 @@
     --space-flow: 1.25rem; /* 20, between paragraphs, lists and quotes in posts */
 
     /* ================= 3. Component ================= */
-
-    /* ---------- Ko-fi card ---------- */
-    --kofi-bg: light-dark(var(--kofi-50), var(--kofi-900));
-    --kofi-border: light-dark(var(--kofi-200), var(--kofi-700));
 
     /* ---------- Code blocks ---------- */
     /* Dark in both modes (Shiki's theme colors the text) */

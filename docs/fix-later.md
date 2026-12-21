@@ -32,7 +32,7 @@ Small things noticed during the rebuild that were left as they are on the live s
 
 ## Found in the token structure pass
 
-- **Dark mode colors are a first pass,** picked from the existing palette to pass contrast. New base colors: `--kofi-700` and `--kofi-900` for the Ko-fi card, and three alpha whites. Worth a design look when Figma's Night mode is set up from these values.
+- **Dark mode colors are a first pass,** picked from the existing palette to pass contrast. New base colors: three alpha whites. Worth a design look when Figma's Night mode is set up from these values.
 - **Size and color tokens share the `--text-` prefix** (`--text-sm` is a size, `--text-subtle` a color). Renaming sizes to something like `--font-size-sm` touches about 100 lines; worth doing before the Figma sync (step 5) if the names are going to change at all.
 - **Spacing steps were renumbered** so they go in size order: 48px is now `--space-10` and 64px `--space-11`; the unused 72px step is gone. Figma's spacing variables still use the old numbers.
 - **Unused palette steps were kept** (like `--gray-200`) so the blue and gray scales stay whole for Figma. Unused one-offs were removed: the green, red and teal status colors, `--button-inverse`, `--text-disabled`, `--space-0`. Add status colors back with the Callout component.
@@ -45,6 +45,6 @@ Small things noticed during the rebuild that were left as they are on the live s
 ## Found in the component pass
 
 - Nav, Footer, Page header and Home section aren't on /styleguide: they're on every page, and a second h1 on /styleguide would break the heading order.
-- The Subscribe form's button is its own style, not `.button`, because it joins the email field. Fine for now; revisit if more forms come.
+- The Sign-off card's Subscribe button is its own style, not `.button`, because it joins the email field. Fine for now; revisit if more forms come.
 - The "given" kudos look only shows after clicking, since Tinylytics controls that button.
 

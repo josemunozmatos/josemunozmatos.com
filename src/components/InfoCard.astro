@@ -1,8 +1,14 @@
 ---
-// Info card: the light blue box under posts. Link card, Author card and Subscribe sit in it.
+// Info card: the light blue box under posts. Link card and Sign-off sit in it.
+// `plain` keeps the text styles but drops the box, for content that sits on the page.
+
+interface Props {
+  plain?: boolean;
+}
+const { plain = false } = Astro.props;
 ---
 
-<div class="info-card"><slot /></div>
+<div class:list={['info-card', { plain }]}><slot /></div>
 
 <style>
   @layer components {
@@ -14,6 +20,12 @@
       color: var(--text-secondary);
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
+
+      &.plain {
+        padding: 0;
+        border: 0;
+        background-color: transparent;
+      }
     }
     .info-card :global(h2) {
       color: var(--text-default);

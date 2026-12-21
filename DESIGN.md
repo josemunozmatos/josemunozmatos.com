@@ -13,7 +13,7 @@ Full background: `docs/design-system-audit.md`.
 - Three layers, in this order in the file:
   1. **Base:** raw values: the palette (`--blue-500`, `--gray-1100`…), type sizes, space, radius.
   2. **Purpose:** what a value is for (`--text-subtle`, `--bg-page`, `--heading-1-size`, `--gutter`). Purpose tokens only point at base tokens.
-  3. **Component:** only when a component needs a value of its own (`--kofi-bg`, `--nav-avatar`). Named after the component.
+  3. **Component:** only when a component needs a value of its own (`--code-bg`, `--nav-avatar`). Named after the component.
 - Components use purpose or component tokens, never the base colors. No hex values outside the base layer.
 - Don't carry over Webflow's duplicates, typos or misnamed values (see the audit). Figma's Utility colors are for annotating Figma, not site tokens.
 - Two values are one step darker than the live site so text passes WCAG AA contrast: `--text-subtle` (gray-700, was gray-600) and `--link-brand` (blue-600, was blue-500).

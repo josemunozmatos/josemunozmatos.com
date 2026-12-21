@@ -1,12 +1,10 @@
 ---
 // The site's design system, read straight from tokens.css so it never goes out of date.
 import { getCollection, getEntry } from 'astro:content';
-import AuthorCard from '../components/AuthorCard.astro';
 import Bookmark from '../components/Bookmark.astro';
 import ChangelogEntry from '../components/ChangelogEntry.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Icon from '../components/Icon.astro';
-import KofiCard from '../components/KofiCard.astro';
 import Kudos from '../components/Kudos.astro';
 import LinkCard from '../components/LinkCard.astro';
 import LinkList from '../components/LinkList.astro';
@@ -17,7 +15,7 @@ import PopularPosts from '../components/PopularPosts.astro';
 import PostCard from '../components/PostCard.astro';
 import PrevNext from '../components/PrevNext.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import Subscribe from '../components/Subscribe.astro';
+import SignOff from '../components/SignOff.astro';
 import TagList from '../components/TagList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ogImage from '../assets/site/og-styleguide.png';
@@ -30,7 +28,7 @@ const layer = (n: number) => tokensCss.split(/\/\* =+ \d\. \w+ =+ \*\//)[n] ?? '
 const read = (css: string) =>
   [...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => ({ name, value: value.trim() }));
 const [base, purposeLayer, component] = [read(layer(1)), read(layer(2)), read(layer(3))];
-const isColor = (value: string) => /^(#|rgb|light-dark)/.test(value) || /^var\(--(blue|gray|white|kofi|code)-/.test(value);
+const isColor = (value: string) => /^(#|rgb|light-dark)/.test(value) || /^var\(--(blue|gray|white|code)-/.test(value);
 // Show var(--gray-1000) as gray-1000, and light-dark(a, b) as "a · dark: b"
 const short = (value: string) =>
   value
@@ -275,30 +273,26 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
         </div>
         <div class="sample">
           <h3>Info card</h3>
-          <p class="note">The base for the cards under posts.</p>
+          <p class="note">The base for the cards under posts. <code>plain</code> keeps the text styles without the box.</p>
           <InfoCard>
             <h2>Info card</h2>
             <p>A light blue box for side content.</p>
           </InfoCard>
+          <InfoCard plain>
+            <h2>Plain info card</h2>
+            <p>The same text, sitting on the page.</p>
+          </InfoCard>
         </div>
         <div class="sample">
           <h3>Link card</h3>
-          <p class="note">An info card with a list of links. Popular posts sits under every post (Webflow's "Related Posts"), with a note below the list. "More in the series" is ready but not shown on posts yet (Webflow kept it hidden).</p>
+          <p class="note">An info card with a list of links. Popular posts sits under every post as a plain list, next to the previous and next links, with a note below the list. "More in the series" is ready but not shown on posts yet (Webflow kept it hidden).</p>
           <PopularPosts />
           <LinkCard title="More in the series:" links={series} />
         </div>
         <div class="sample">
-          <h3>Author card</h3>
-          <p class="note">Under every post. Webflow's "Social Card".</p>
-          <AuthorCard />
-        </div>
-        <div class="sample">
-          <h3>Subscribe card</h3>
-          <Subscribe />
-        </div>
-        <div class="sample">
-          <h3>Ko-fi card</h3>
-          <KofiCard />
+          <h3>Sign-off card</h3>
+          <p class="note">Under every post: who wrote it, then the email signup and RSS link.</p>
+          <SignOff />
         </div>
         <div class="sample">
           <h3>Previous and next post</h3>
