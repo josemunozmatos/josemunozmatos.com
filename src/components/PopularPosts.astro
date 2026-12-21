@@ -1,5 +1,6 @@
 ---
-// Popular posts: the five most-viewed posts (the `views` field imported from Webflow), under every post.
+// Popular posts: the five most-viewed posts (the `views` field imported from Webflow), as a plain list
+// next to the previous and next links under every post.
 import { getPosts } from '../lib/posts';
 import LinkCard from './LinkCard.astro';
 
@@ -7,7 +8,7 @@ const popular = (await getPosts()).sort((a, b) => (b.data.views ?? 0) - (a.data.
 const links = popular.map((p) => ({ href: `/blog/${p.id}`, title: p.data.title }));
 ---
 
-<LinkCard title="Popular Posts" links={links}>
+<LinkCard title="Popular Posts" links={links} plain>
   <p class="note">Analytics powered by <a href="https://tinylytics.app">Tinylytics</a></p>
 </LinkCard>
 

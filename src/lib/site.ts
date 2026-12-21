@@ -10,7 +10,6 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/josemunozmatos/',
   newsletter: 'https://buttondown.email/josemunozmatos',
   kofi: 'https://ko-fi.com/josemunozmatos',
-  kofiTip: 'https://ko-fi.com/josemunozmatos/tip',
   buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
   tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍',
 };

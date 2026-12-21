@@ -409,55 +409,7 @@
       }
     }
   },
-  "Brands": {
-    "kofi-50": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          0.9608,
-          0.949
-        ],
-        "hex": "#fff5f2"
-      }
-    },
-    "kofi-200": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          0.8,
-          0.7373
-        ],
-        "hex": "#ffccbc"
-      }
-    },
-    "kofi-700": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.4314,
-          0.2118,
-          0.149
-        ],
-        "hex": "#6e3626"
-      }
-    },
-    "kofi-900": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.1765,
-          0.102,
-          0.0902
-        ],
-        "hex": "#2d1a17"
-      }
-    },
+  "Code": {
     "code-900": {
       "$type": "color",
       "$value": {

@@ -95,20 +95,10 @@
       "$value": "{Blue.blue-500}"
     }
   },
-  "Ko-fi card": {
-    "kofi-bg": {
-      "$type": "color",
-      "$value": "{Brands.kofi-50}"
-    },
-    "kofi-border": {
-      "$type": "color",
-      "$value": "{Brands.kofi-200}"
-    }
-  },
   "Code blocks": {
     "code-bg": {
       "$type": "color",
-      "$value": "{Brands.code-900}",
+      "$value": "{Code.code-900}",
       "$description": "Dark in both modes (Shiki's theme colors the text)"
     }
   }

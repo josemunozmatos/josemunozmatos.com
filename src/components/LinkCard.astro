@@ -6,13 +6,15 @@ import InfoCard from './InfoCard.astro';
 interface Props {
   title: string;
   links: { href: string; title: string }[];
+  /** No box: the list sits on the page */
+  plain?: boolean;
 }
-const { title, links } = Astro.props;
+const { title, links, plain = false } = Astro.props;
 ---
 
 {
   links.length > 0 && (
-    <InfoCard>
+    <InfoCard plain={plain}>
       <h2>{title}</h2>
       <ul>
         {links.map((l) => (
