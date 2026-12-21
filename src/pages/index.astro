@@ -67,30 +67,6 @@ const connect = [
     </div>
   </section>
 
-  <HomeSection id="features" emoji="📣" title="Features" description="Publications I've been featured on">
-    <LinkList items={features} external />
-  </HomeSection>
-
-  <HomeSection id="made-by-me" emoji="🛠️" title="Made by Me" description="Digital products I built and use myself">
-    <ul class="products">
-      {
-        products.map((p) => (
-          <li>
-            <MediaCard
-              layout="stacked"
-              href={p.data.url ?? '#'}
-              title={p.data.title}
-              image={p.data.image}
-              imageAlt={p.data.imageAlt}
-              summary={p.data.summary}
-              action={p.data.linkText ?? p.data.buttonText}
-            />
-          </li>
-        ))
-      }
-    </ul>
-  </HomeSection>
-
   <HomeSection id="design" emoji="🎨" title="Design" description="Thoughts on UX, product design, and leading design teams">
     <LinkList items={design} />
   </HomeSection>
@@ -117,6 +93,30 @@ const connect = [
                 <span class="page-text">{p.text}</span>
               </span>
             </a>
+          </li>
+        ))
+      }
+    </ul>
+  </HomeSection>
+
+  <HomeSection id="features" emoji="📣" title="Features" description="Publications I've been featured on">
+    <LinkList items={features} external />
+  </HomeSection>
+
+  <HomeSection id="made-by-me" emoji="🛠️" title="Made by Me" description="Digital products I built and use myself">
+    <ul class="products">
+      {
+        products.map((p) => (
+          <li>
+            <MediaCard
+              layout="stacked"
+              href={p.data.url ?? '#'}
+              title={p.data.title}
+              image={p.data.image}
+              imageAlt={p.data.imageAlt}
+              summary={p.data.summary}
+              action={p.data.linkText ?? p.data.buttonText}
+            />
           </li>
         ))
       }
