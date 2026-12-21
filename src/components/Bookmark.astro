@@ -74,8 +74,8 @@ const { Content } = await render(bookmark);
     }
     blockquote {
       margin: 0;
-      padding: 0 var(--space-6) 0 0.6rem;
-      border-inline-start: 2px solid var(--border-default);
+      padding: 0 var(--space-6) 0 var(--space-4);
+      border-inline-start: calc(var(--border-width) * 2) solid var(--border-default);
       color: var(--text-subtle);
       font-size: var(--text-sm);
       font-style: italic;

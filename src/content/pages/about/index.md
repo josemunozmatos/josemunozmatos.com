@@ -6,7 +6,7 @@ updated: 2023-03-01
 
 I'm a husband, dog dad, and product designer living and working remotely from San Juan, Puerto Rico. I'm also a UX Design Lead at BOLD, where I design tools to help job seekers create resumes and cover letters.
 
-### Life & Interests
+## Life & Interests
 
 I grew up and lived most of my life in Puerto Rico. I got married to my beautiful [wife](https://www.instagram.com/c_cp5/) in 2018 and were joined in 2021 by our eternal puppy, Max (go [check out his IG](https://www.instagram.com/mini.maxschnauzer/?utm_medium=copy_link)). When I'm not designing, I enjoy reading, building Lego, eating, learning new things, attempting to finish video games, or being at home watching tv with my wife.
 
@@ -34,7 +34,7 @@ Check out my [/now](/now) page to see what I'm doing now.
 
 ![](./a1259.jpg "I'm the happiest when I'm with my wife. Even more if we are at Disney.")
 
-### Connect with me online
+## Connect with me online
 
 -   Threads: [@josemunozmatos](https://www.threads.net/@josemunozmatos)
 -   Mastodon: [@josemunozmatos](https://mastodon.social/@josemunozmatos)
@@ -47,11 +47,11 @@ Check out my [/now](/now) page to see what I'm doing now.
 -   Buy me a Coffee: [/josemunozmatos](https://www.buymeacoffee.com/Josemunozmatos)
 -   Ko-fi: [/josemunozmatos](https://ko-fi.com/josemunozmatos)
 
-### Subscribe
+## Subscribe
 
 If you like what you see, feel free to grab the [Rss Feed for my blog posts](/blog/rss.xml), for my [highlights/bookmarks](/bookmarks/rss.xml) or for my [changelog](/changelog/rss.xml).
 
-### Career
+## Career
 
 ![I'm the one at the far right, leading a workshop at BOLD’s San Francisco office.](./resized-images.jpg "I'm the one at the far right, leading a workshop at BOLD’s San Francisco office.")
 
@@ -65,13 +65,13 @@ I'm a very data-centric and process-oriented designer. I spend a lot of time on 
 
 Learn more about my experience on my [Linkedin](https://www.linkedin.com/in/josemunozmatos/) profile or by downloading my resume.
 
-### Around the web
+## Around the web
 
 I was a guest in the design podcast [Command Z](https://commandzpodcast.com/podcast/episode-22/). Listen to my episode:
 
 <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/04yyF5UgFs5toQQWArFZt3?utm_source=generator&amp;theme=0&amp;t=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
 
-### About this website
+## About this website
 
 In this current iteration of my personal website, I'm trying to steer away from the traditional portfolio-focused website. I want it to be a personal playground where I can learn new skills and freely share my thoughts. You can keep track of the changes & improvements over in my [Changelog](/changelog) page.
 
@@ -87,7 +87,7 @@ A [sitemap](/sitemap.xml) is available and there also are [RSS feeds](/feeds) fo
 
 I have plans for a dedicated [Colophon page](https://indieweb.org/colophon), but until then, feel free to [ask](mailto:hello@josemunozmatos.com?subject=Hello!) any questions.
 
-### Website stats & analytics
+## Website stats & analytics
 
 I track analytics via [Nocodelytics](https://www.nocodelytics.com) and [Tinylytics](https://tinylytics.app). I've made my [dashboard public](https://app.nocodelytics.com/dashboard/92ab7b0b-6b95-482b-a196-335bb1d89336/embedded) so take a look. I also use [Updown](https://updown.io/r/UuYtc) to keep track of the websites uptime and get notified if it goes down.
 
