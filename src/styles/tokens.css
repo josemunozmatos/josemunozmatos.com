@@ -10,6 +10,9 @@
 
   Fluid values grow from their mobile size at a 480px-wide window to their
   desktop size at 768px, with clamp(), instead of jumping at a breakpoint.
+
+  Every group starts with a "---------- Name ----------" comment: it becomes
+  the group's name in the tokens/ JSON files for Figma (npm run tokens).
 */
 
 @layer tokens {
@@ -106,17 +109,23 @@
     --space-10: 3rem; /* 48 */
     --space-11: 4rem; /* 64 */
 
-    /* ---------- Radius, borders, sizes, motion ---------- */
+    /* ---------- Radius ---------- */
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-md: 6px;
     --radius-lg: 8px;
     --radius-full: 999px;
+
+    /* ---------- Borders and shadows ---------- */
     --border-width: 1px;
+    --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
+
+    /* ---------- Sizes ---------- */
     --size-control: 2.375rem; /* 38, inputs, buttons and icon tiles */
+
+    /* ---------- Motion ---------- */
     --duration-fast: 0.2s;
     --duration-slow: 0.3s;
-    --shadow-button: 0 1px 2px rgb(0 0 0 / 3%);
 
     /* ---------- Layout ---------- */
     --width-content: 630px;
@@ -172,24 +181,28 @@
 
     /* ================= 3. Component ================= */
 
-    /* Ko-fi card */
+    /* ---------- Ko-fi card ---------- */
     --kofi-bg: light-dark(var(--kofi-50), var(--kofi-900));
     --kofi-border: light-dark(var(--kofi-200), var(--kofi-700));
 
-    /* Code blocks: dark in both modes (Shiki's theme colors the text) */
+    /* ---------- Code blocks ---------- */
+    /* Dark in both modes (Shiki's theme colors the text) */
     --code-bg: var(--code-900);
 
-    /* Nav (fluid): smaller on phones so the links fit */
+    /* ---------- Nav (fluid) ---------- */
+    /* Smaller on phones so the links fit */
     --nav-text: clamp(var(--text-sm), 0.6667rem + 0.6944vw, var(--text-md)); /* 14 → 16 */
     --nav-leading: clamp(var(--leading-xs), 0.1667rem + 2.7778vw, var(--leading-md)); /* 16 → 24 */
     --nav-gap: clamp(var(--space-4), -0.3333rem + 2.7778vw, var(--space-6)); /* 8 → 16 */
     --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */
     --nav-avatar: clamp(var(--space-7), 0.6667rem + 2.7778vw, var(--space-8)); /* 24 → 32 */
 
-    /* Link list: a little more room between items on phones */
+    /* ---------- Link list (fluid) ---------- */
+    /* A little more room between items on phones */
     --link-list-gap: clamp(var(--space-6), 1.6667rem - 1.3889vw, var(--space-flow)); /* 20 → 16 */
 
-    /* Footer: more room under the copyright line on phones */
+    /* ---------- Footer (fluid) ---------- */
+    /* More room under the copyright line on phones */
     --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
   }
 

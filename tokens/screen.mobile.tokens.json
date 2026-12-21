@@ -1,0 +1,95 @@
+{
+  "Headings (fluid)": {
+    "heading-1-size": {
+      "$type": "dimension",
+      "$value": "{Type.text-2xl}",
+      "$description": "24 → 32"
+    },
+    "heading-1-leading": {
+      "$type": "dimension",
+      "$value": "{Type.leading-2xl}",
+      "$description": "32 → 38"
+    },
+    "heading-2-size": {
+      "$type": "dimension",
+      "$value": "{Type.text-xl}",
+      "$description": "20 → 24"
+    },
+    "heading-2-leading": {
+      "$type": "dimension",
+      "$value": "{Type.leading-prose}",
+      "$description": "28 → 28.8 (1.2 × 24)"
+    },
+    "heading-3-size": {
+      "$type": "dimension",
+      "$value": "{Type.text-md}",
+      "$description": "16 → 18"
+    },
+    "heading-3-leading": {
+      "$type": "dimension",
+      "$value": "{Type.leading-md}",
+      "$description": "24 → 21.6 (1.2 × 18)"
+    }
+  },
+  "Space (fluid)": {
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{Space (fluid).space-flow}",
+      "$description": "20 → 40, page sides"
+    },
+    "space-section": {
+      "$type": "dimension",
+      "$value": "{Space.space-10}",
+      "$description": "48 → 64, page top and bottom, home sections"
+    },
+    "space-flow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20, between paragraphs, lists and quotes in posts"
+    }
+  },
+  "Nav (fluid)": {
+    "nav-text": {
+      "$type": "dimension",
+      "$value": "{Type.text-sm}",
+      "$description": "14 → 16"
+    },
+    "nav-leading": {
+      "$type": "dimension",
+      "$value": "{Type.leading-xs}",
+      "$description": "16 → 24"
+    },
+    "nav-gap": {
+      "$type": "dimension",
+      "$value": "{Space.space-4}",
+      "$description": "8 → 16"
+    },
+    "nav-logo-gap": {
+      "$type": "dimension",
+      "$value": "{Space.space-3}",
+      "$description": "6 → 8"
+    },
+    "nav-avatar": {
+      "$type": "dimension",
+      "$value": "{Space.space-7}",
+      "$description": "24 → 32"
+    }
+  },
+  "Link list (fluid)": {
+    "link-list-gap": {
+      "$type": "dimension",
+      "$value": "{Space (fluid).space-flow}",
+      "$description": "20 → 16"
+    }
+  },
+  "Footer (fluid)": {
+    "footer-bottom": {
+      "$type": "dimension",
+      "$value": "{Space.space-7}",
+      "$description": "24 → 12"
+    }
+  }
+}

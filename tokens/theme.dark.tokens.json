@@ -1,0 +1,115 @@
+{
+  "Text": {
+    "text-default": {
+      "$type": "color",
+      "$value": "{Gray.gray-100}"
+    },
+    "text-secondary": {
+      "$type": "color",
+      "$value": "{Gray.gray-300}"
+    },
+    "text-subtle": {
+      "$type": "color",
+      "$value": "{Gray.gray-400}",
+      "$description": "gray-600 on the old site; one step darker to pass WCAG AA contrast"
+    },
+    "text-bullets": {
+      "$type": "color",
+      "$value": "{Gray.gray-600}"
+    },
+    "text-on-brand": {
+      "$type": "color",
+      "$value": "{Gray.gray-0}"
+    }
+  },
+  "Links": {
+    "link-default": {
+      "$type": "color",
+      "$value": "{Gray.gray-100}"
+    },
+    "link-brand": {
+      "$type": "color",
+      "$value": "{Blue.blue-300}",
+      "$description": "blue-500 on the old site; one step darker to pass WCAG AA contrast"
+    },
+    "link-brand-hover": {
+      "$type": "color",
+      "$value": "{Blue.blue-200}"
+    },
+    "link-underline": {
+      "$type": "color",
+      "$value": "{Blue.blue-800}"
+    }
+  },
+  "Buttons": {
+    "button-default": {
+      "$type": "color",
+      "$value": "{Blue.blue-600}"
+    },
+    "button-hover": {
+      "$type": "color",
+      "$value": "{Blue.blue-500}"
+    }
+  },
+  "Backgrounds": {
+    "bg-page": {
+      "$type": "color",
+      "$value": "{Gray.gray-1200}"
+    },
+    "bg-default": {
+      "$type": "color",
+      "$value": "{Gray.gray-1100}"
+    },
+    "bg-muted": {
+      "$type": "color",
+      "$value": "{Gray.gray-1000}"
+    },
+    "bg-brand-subtle": {
+      "$type": "color",
+      "$value": "{Blue.blue-900}"
+    },
+    "bg-subtle": {
+      "$type": "color",
+      "$value": "{Gray.white-a-100}"
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{Gray.white-a-200}"
+    },
+    "bg-selection": {
+      "$type": "color",
+      "$value": "{Blue.blue-700}"
+    }
+  },
+  "Borders": {
+    "border-default": {
+      "$type": "color",
+      "$value": "{Gray.white-a-300}"
+    },
+    "border-subtle": {
+      "$type": "color",
+      "$value": "{Gray.white-a-200}"
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{Blue.blue-400}"
+    }
+  },
+  "Ko-fi card": {
+    "kofi-bg": {
+      "$type": "color",
+      "$value": "{Brands.kofi-900}"
+    },
+    "kofi-border": {
+      "$type": "color",
+      "$value": "{Brands.kofi-700}"
+    }
+  },
+  "Code blocks": {
+    "code-bg": {
+      "$type": "color",
+      "$value": "{Brands.code-900}",
+      "$description": "Dark in both modes (Shiki's theme colors the text)"
+    }
+  }
+}
