@@ -104,13 +104,13 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
       object-position: 50% 0%;
     }
     .body {
-      padding-block: var(--space-8);
+      padding-block-start: var(--space-8);
     }
     footer {
       display: flex;
       flex-direction: column;
       gap: var(--space-8);
-      margin-block-start: var(--space-11);
+      margin-block-start: var(--space-section);
     }
     /* Popular posts and the previous and next links sit close together */
     .more {
@@ -123,7 +123,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
       justify-content: space-between;
       align-items: center;
       gap: var(--space-6);
-      padding-block: 1.75rem;
+      padding-block: var(--space-7);
       border-block: var(--border-width) solid var(--border-default);
     }
     .reply-left {

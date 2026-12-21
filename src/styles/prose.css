@@ -53,7 +53,7 @@
   }
   .prose ul > li::before {
     content: '•';
-    color: var(--text-secondary);
+    color: var(--text-bullets);
     display: inline-block;
     width: 1em;
     margin-inline-start: -1em;
@@ -91,6 +91,7 @@
     color: var(--text-subtle);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
+    text-wrap: pretty;
   }
   .prose p:has(> img:only-child) {
     margin: var(--space-7) 0;
