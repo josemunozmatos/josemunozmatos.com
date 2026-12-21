@@ -45,5 +45,12 @@ const { Content } = await render(page);
     .body {
       padding-block-start: var(--space-8);
     }
+    /* The sections are h2s so the outline doesn't skip a level, but they keep
+       the h3 look they've always had on this page. */
+    .body :global(h2) {
+      margin: var(--space-9) 0 var(--space-flow);
+      font-size: var(--heading-3-size);
+      line-height: var(--heading-3-leading);
+    }
   }
 </style>
