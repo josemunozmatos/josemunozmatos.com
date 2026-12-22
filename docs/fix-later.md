@@ -5,7 +5,6 @@ Small things noticed during the rebuild that were left as they are on the live s
 ## Technical
 
 - [ ] Cloudflare's trailing-slash redirects (`/about/` → `/about`) are 307s; Webflow's were 301s. Harmless because the canonical tags point to the clean address. Fix needs a Redirect Rule in the Cloudflare dashboard (steps in PR #27); José to add it.
-- [ ] A Letterboxd "recently watched" embed in Webflow's site-wide code was broken on the live site (it sat inside a style block, so it never showed). Not carried over. José wants a working one on /now (Dec 22).
 
 ## Found in the token structure pass
 

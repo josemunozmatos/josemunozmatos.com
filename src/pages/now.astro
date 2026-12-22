@@ -2,14 +2,17 @@
 import { render } from 'astro:content';
 import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
+import RecentlyWatched from '../components/RecentlyWatched.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ogImage from '../assets/site/og-now.png';
+import { recentFilms } from '../lib/letterboxd';
 import { getPosts } from '../lib/posts';
 import '../styles/prose.css';
 
 // /now shows the newest post in the "now" series; /then lists all of them.
 const now = (await getPosts()).find((p) => p.data.series?.id === 'now')!;
 const { Content } = await render(now);
+const films = await recentFilms();
 const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
@@ -26,6 +29,9 @@ const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year:
   <div class="container prose body">
     <Content />
   </div>
+  <div class="container watched">
+    <RecentlyWatched films={films} />
+  </div>
   <PageFooter>
     Thank you for reading! You can view <a href="/then">past entries</a> or subscribe to new ones via <a
       href="/blog/rss.xml">RSS feed</a
@@ -37,6 +43,9 @@ const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year:
   @layer components {
     .body {
       padding-block-start: var(--space-8);
+    }
+    .watched {
+      padding-block-start: var(--space-10);
     }
     .updated {
       color: var(--text-subtle);
