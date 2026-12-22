@@ -34,8 +34,7 @@ const { films } = Astro.props;
             </a>
             <span class="meta">
               {film.rating && (
-                <span>
-                  <span aria-hidden="true">{stars(film.rating)}</span>
+                <span class="stars" data-stars={stars(film.rating)}>
                   <span class="visually-hidden">{film.rating} out of 5 stars</span>
                 </span>
               )}
@@ -102,6 +101,10 @@ const { films } = Astro.props;
       color: var(--text-secondary);
       font-size: var(--text-xs);
       line-height: var(--leading-xs);
+    }
+    /* Stars drawn by CSS ("" hides them from screen readers, which read the hidden text) */
+    .stars::before {
+      content: attr(data-stars) / '';
     }
     .more {
       margin-block-start: var(--space-7);
