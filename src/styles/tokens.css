@@ -189,6 +189,10 @@
     --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */
     --nav-avatar: clamp(var(--space-7), 0.6667rem + 2.7778vw, var(--space-8)); /* 24 → 32 */
 
+    /* ---------- Home intro (fluid) ---------- */
+    /* Space above "Hello there"; less on phones, no jump */
+    --home-intro-top: clamp(var(--space-7), -0.1667rem + 5.5556vw, var(--space-9)); /* 24 → 40 */
+
     /* ---------- Link list (fluid) ---------- */
     /* A little more room between items on phones */
     --link-list-gap: clamp(var(--space-6), 1.6667rem - 1.3889vw, var(--space-flow)); /* 20 → 16 */
