@@ -69,14 +69,14 @@
     --font-sans: var(--font-inter); /* Inter, then a size-matched fallback (astro.config.mjs) */
     --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-    --text-xs: 0.75rem; /* 12 */
-    --text-sm: 0.875rem; /* 14 */
-    --text-md: 1rem; /* 16 */
-    --text-lg: 1.125rem; /* 18 */
-    --text-xl: 1.25rem; /* 20 */
-    --text-2xl: 1.5rem; /* 24 */
-    --text-2xl-plus: 1.75rem; /* 28, home intro title */
-    --text-3xl: 2rem; /* 32 */
+    --font-size-xs: 0.75rem; /* 12 */
+    --font-size-sm: 0.875rem; /* 14 */
+    --font-size-md: 1rem; /* 16 */
+    --font-size-lg: 1.125rem; /* 18 */
+    --font-size-xl: 1.25rem; /* 20 */
+    --font-size-2xl: 1.5rem; /* 24 */
+    --font-size-2xl-plus: 1.75rem; /* 28, home intro title */
+    --font-size-3xl: 2rem; /* 32 */
 
     --leading-xs: 1rem; /* 16 */
     --leading-sm: 1.25rem; /* 20 */
@@ -163,11 +163,11 @@
     --focus-ring: light-dark(var(--blue-500), var(--blue-400));
 
     /* ---------- Headings (fluid) ---------- */
-    --heading-1-size: clamp(var(--text-2xl), 0.6667rem + 2.7778vw, var(--text-3xl)); /* 24 → 32 */
+    --heading-1-size: clamp(var(--font-size-2xl), 0.6667rem + 2.7778vw, var(--font-size-3xl)); /* 24 → 32 */
     --heading-1-leading: clamp(var(--leading-2xl), 1.375rem + 2.0833vw, var(--leading-3xl)); /* 32 → 38 */
-    --heading-2-size: clamp(var(--text-xl), 0.8333rem + 1.3889vw, var(--text-2xl)); /* 20 → 24 */
+    --heading-2-size: clamp(var(--font-size-xl), 0.8333rem + 1.3889vw, var(--font-size-2xl)); /* 20 → 24 */
     --heading-2-leading: clamp(var(--leading-prose), 1.6667rem + 0.2778vw, 1.8rem); /* 28 → 28.8 (1.2 × 24) */
-    --heading-3-size: clamp(var(--text-md), 0.7917rem + 0.6944vw, var(--text-lg)); /* 16 → 18 */
+    --heading-3-size: clamp(var(--font-size-md), 0.7917rem + 0.6944vw, var(--font-size-lg)); /* 16 → 18 */
     --heading-3-leading: clamp(1.35rem, 1.75rem - 0.8333vw, var(--leading-md)); /* 24 → 21.6 (1.2 × 18) */
 
     /* ---------- Space (fluid) ---------- */
@@ -183,7 +183,7 @@
 
     /* ---------- Nav (fluid) ---------- */
     /* Smaller on phones so the links fit */
-    --nav-text: clamp(var(--text-sm), 0.6667rem + 0.6944vw, var(--text-md)); /* 14 → 16 */
+    --nav-text: clamp(var(--font-size-sm), 0.6667rem + 0.6944vw, var(--font-size-md)); /* 14 → 16 */
     --nav-leading: clamp(var(--leading-xs), 0.1667rem + 2.7778vw, var(--leading-md)); /* 16 → 24 */
     --nav-gap: clamp(var(--space-4), -0.3333rem + 2.7778vw, var(--space-6)); /* 8 → 16 */
     --nav-logo-gap: clamp(var(--space-3), 0.1667rem + 0.6944vw, var(--space-4)); /* 6 → 8 */

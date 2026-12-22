@@ -93,7 +93,7 @@
   .prose figcaption {
     margin-block-start: var(--space-4);
     color: var(--text-subtle);
-    font-size: var(--text-sm);
+    font-size: var(--font-size-sm);
     line-height: var(--leading-sm);
     text-wrap: pretty;
   }
@@ -109,7 +109,7 @@
     border: var(--border-width) solid var(--border-subtle);
     border-radius: var(--radius-lg);
     background-color: var(--code-bg) !important;
-    font-size: var(--text-sm);
+    font-size: var(--font-size-sm);
     line-height: var(--leading-sm);
   }
   .prose pre code {
@@ -146,14 +146,14 @@
     border-radius: var(--radius-md);
     background-color: var(--bg-subtle);
     color: var(--text-secondary);
-    font-size: var(--text-md);
+    font-size: var(--font-size-md);
     font-weight: var(--weight-regular);
     line-height: var(--leading-md);
   }
   .prose .callout {
     display: flex;
     padding: var(--space-6);
-    font-size: var(--text-sm);
+    font-size: var(--font-size-sm);
     line-height: var(--leading-sm);
   }
   .prose .callout-icon {

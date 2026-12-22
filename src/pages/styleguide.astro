@@ -40,7 +40,7 @@ const short = (value: string) =>
 
 const palette = base.filter((t) => isColor(t.value));
 const purpose = purposeLayer.filter((t) => isColor(t.value));
-const sizes = base.filter((t) => /^text-(xs|sm|md|lg|xl|2xl|3xl)$/.test(t.name));
+const sizes = base.filter((t) => /^font-size-(xs|sm|md|lg|xl|2xl|3xl)$/.test(t.name));
 const space = base.filter((t) => /^space-\d+$/.test(t.name));
 const radius = base.filter((t) => t.name.startsWith('radius-'));
 const fluid = purposeLayer.filter((t) => t.value.startsWith('clamp(') || t.name === 'space-flow');
@@ -378,7 +378,7 @@ const films = await recentFilms(3);
     .note {
       margin-block-end: var(--space-6);
       color: var(--text-subtle);
-      font-size: var(--text-sm);
+      font-size: var(--font-size-sm);
     }
     ul {
       margin: 0;
@@ -386,11 +386,11 @@ const films = await recentFilms(3);
       list-style: none;
     }
     code {
-      font-size: var(--text-xs);
+      font-size: var(--font-size-xs);
     }
     .value {
       color: var(--text-subtle);
-      font-size: var(--text-xs);
+      font-size: var(--font-size-xs);
     }
     .swatches {
       display: grid;
@@ -485,7 +485,7 @@ const films = await recentFilms(3);
       border-block-start: var(--border-width) solid var(--border-default);
     }
     .sample h3 {
-      font-size: var(--text-md);
+      font-size: var(--font-size-md);
       line-height: var(--leading-heading);
     }
     .sample > .note {
