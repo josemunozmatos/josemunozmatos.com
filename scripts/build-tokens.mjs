@@ -135,16 +135,18 @@ function build(tokens) {
   };
 
   // One token's type and value for one mode (mode is only used by light-dark() and clamp()).
+  // Font families (--font-sans, --font-mono), not font sizes (--font-size-*).
+  const isFamily = (name) => name.startsWith('font-') && !name.startsWith('font-size-');
   const resolve = (t, mode) => {
     const v = t.value;
     const lightDark = v.match(/^light-dark\((var\(--[\w-]+\)),\s*(var\(--[\w-]+\))\)$/);
     if (lightDark) return { $type: 'color', $value: ref(varName(lightDark[mode === 'dark' ? 2 : 1])) };
     if (v.startsWith('clamp(')) return { $type: 'dimension', $value: clampAt(v, SCREENS[mode]) };
     const alias = varName(v);
-    if (alias && !t.name.startsWith('font-')) {
+    if (alias && !isFamily(t.name)) {
       return { ...resolve(byName.get(alias), mode), $value: ref(alias) };
     }
-    if (t.name.startsWith('font-')) return { $type: 'fontFamily', $value: fontFamily(v) };
+    if (isFamily(t.name)) return { $type: 'fontFamily', $value: fontFamily(v) };
     if (t.name.startsWith('weight-')) return { $type: 'fontWeight', $value: Number(v) };
     if (t.name.startsWith('shadow-')) return { $type: 'shadow', $value: shadow(v) ?? fail(`can't read ${v}`) };
     const c = color(v);

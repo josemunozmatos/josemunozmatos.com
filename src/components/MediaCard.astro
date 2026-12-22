@@ -46,7 +46,7 @@ const external = /^https?:/.test(href);
     action && (
       <span class:list={layout === 'stacked' ? 'button secondary' : 'action'}>
         {action}
-        <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={layout === 'stacked' ? 'var(--text-md)' : 'var(--text-sm)'} />
+        <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={layout === 'stacked' ? 'var(--font-size-md)' : 'var(--font-size-sm)'} />
       </span>
     )
   }
@@ -97,7 +97,7 @@ const external = /^https?:/.test(href);
     }
     .small {
       color: var(--text-subtle);
-      font-size: var(--text-xs);
+      font-size: var(--font-size-xs);
       line-height: var(--leading-xs);
     }
     .stacked .button {
@@ -109,7 +109,7 @@ const external = /^https?:/.test(href);
       align-items: center;
       gap: var(--space-2);
       color: var(--text-default);
-      font-size: var(--text-xs);
+      font-size: var(--font-size-xs);
       font-weight: var(--weight-medium);
       text-decoration: underline;
       text-decoration-color: var(--link-underline);

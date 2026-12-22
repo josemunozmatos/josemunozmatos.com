@@ -2,7 +2,7 @@
   "Headings (fluid)": {
     "heading-1-size": {
       "$type": "dimension",
-      "$value": "{Type.text-3xl}",
+      "$value": "{Type.font-size-3xl}",
       "$description": "24 → 32"
     },
     "heading-1-leading": {
@@ -12,7 +12,7 @@
     },
     "heading-2-size": {
       "$type": "dimension",
-      "$value": "{Type.text-2xl}",
+      "$value": "{Type.font-size-2xl}",
       "$description": "20 → 24"
     },
     "heading-2-leading": {
@@ -25,7 +25,7 @@
     },
     "heading-3-size": {
       "$type": "dimension",
-      "$value": "{Type.text-lg}",
+      "$value": "{Type.font-size-lg}",
       "$description": "16 → 18"
     },
     "heading-3-leading": {
@@ -60,7 +60,7 @@
   "Nav (fluid)": {
     "nav-text": {
       "$type": "dimension",
-      "$value": "{Type.text-md}",
+      "$value": "{Type.font-size-md}",
       "$description": "14 → 16"
     },
     "nav-leading": {

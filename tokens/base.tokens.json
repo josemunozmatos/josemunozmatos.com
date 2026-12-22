@@ -441,7 +441,7 @@
         "monospace"
       ]
     },
-    "text-xs": {
+    "font-size-xs": {
       "$type": "dimension",
       "$value": {
         "value": 12,
@@ -449,7 +449,7 @@
       },
       "$description": "12"
     },
-    "text-sm": {
+    "font-size-sm": {
       "$type": "dimension",
       "$value": {
         "value": 14,
@@ -457,7 +457,7 @@
       },
       "$description": "14"
     },
-    "text-md": {
+    "font-size-md": {
       "$type": "dimension",
       "$value": {
         "value": 16,
@@ -465,7 +465,7 @@
       },
       "$description": "16"
     },
-    "text-lg": {
+    "font-size-lg": {
       "$type": "dimension",
       "$value": {
         "value": 18,
@@ -473,7 +473,7 @@
       },
       "$description": "18"
     },
-    "text-xl": {
+    "font-size-xl": {
       "$type": "dimension",
       "$value": {
         "value": 20,
@@ -481,7 +481,7 @@
       },
       "$description": "20"
     },
-    "text-2xl": {
+    "font-size-2xl": {
       "$type": "dimension",
       "$value": {
         "value": 24,
@@ -489,7 +489,7 @@
       },
       "$description": "24"
     },
-    "text-2xl-plus": {
+    "font-size-2xl-plus": {
       "$type": "dimension",
       "$value": {
         "value": 28,
@@ -497,7 +497,7 @@
       },
       "$description": "28, home intro title"
     },
-    "text-3xl": {
+    "font-size-3xl": {
       "$type": "dimension",
       "$value": {
         "value": 32,
