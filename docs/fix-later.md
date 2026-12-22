@@ -51,6 +51,8 @@ Small things noticed during the rebuild that were left as they are on the live s
 ## Found in the Figma step
 
 - **The Figma file cover photo looks dated** (José, Dec 22). Make a more modern cover.
+- **The Screens file needs a proper cover thumbnail** (José, Dec 22), in the same style as the library's new cover, so both files look like a set.
+- **Put desktop and mobile side by side in the Screens file** (José, Dec 22). Today each phone screen sits under its desktop screen; place it to the right instead, so each page reads as one row.
 - **LinkList titles don't wrap on phones** in the library: items hug their text, so long titles run past 390px. The Screens file fixes it per instance; the library LinkList and LinkList item should fill the column and wrap.
 - **MediaCard's image is a fixed 200px tall** in the library; the live product images are about 155px. Instances can't change it, so the image should keep its aspect ratio in the component.
 - **PostCards 4–8 in the library's PostList are fixed at 630px** instead of filling the column. The screens override them.
