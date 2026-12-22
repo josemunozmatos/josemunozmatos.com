@@ -16,7 +16,8 @@ export default defineConfig({
   integrations: [sitemap()],
   // Images get responsive sizes (srcset) automatically, including inside posts.
   // Content is 630px wide: 640 for normal screens, 960 for phones, 1280 for retina.
-  image: { layout: 'constrained', breakpoints: [640, 960, 1280] },
+  // Letterboxd posters on /now are downloaded at build time, so no image is loaded from their site.
+  image: { layout: 'constrained', breakpoints: [640, 960, 1280], domains: ['a.ltrbxd.com'] },
   // Inter, self-hosted from the @fontsource-variable/inter package. Only the
   // Latin file (every character the site uses but one) and only upright: italics
   // stay browser-slanted, as on the live site. Astro preloads it and makes a

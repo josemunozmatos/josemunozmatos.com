@@ -14,6 +14,8 @@ import PageHeader from '../components/PageHeader.astro';
 import PopularPosts from '../components/PopularPosts.astro';
 import PostCard from '../components/PostCard.astro';
 import PrevNext from '../components/PrevNext.astro';
+import RecentlyWatched from '../components/RecentlyWatched.astro';
+import { recentFilms } from '../lib/letterboxd';
 import SectionHeading from '../components/SectionHeading.astro';
 import SignOff from '../components/SignOff.astro';
 import TagList from '../components/TagList.astro';
@@ -72,6 +74,7 @@ const thing = product((p) => p.id === 'aqara-video-doorbell-g4');
 const lego = (await getEntry('lego', 'at-at'))!.data;
 const [bookmark] = (await getCollection('bookmarks', (b) => !!b.data.highlight && !!b.body?.trim())).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const films = await recentFilms(3);
 ---
 
 <BaseLayout image={ogImage} title="Styleguide" description="The colors, type, spacing and components this site is built with.">
@@ -334,6 +337,11 @@ const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.v
         <div class="sample">
           <h3>Changelog entry</h3>
           <ChangelogEntry entry={change} />
+        </div>
+        <div class="sample">
+          <h3>Recently watched</h3>
+          <p class="note">From José's Letterboxd feed at build time; left out if Letterboxd can't be reached.</p>
+          <RecentlyWatched films={films} />
         </div>
         <div class="sample">
           <h3>Page footer</h3>
