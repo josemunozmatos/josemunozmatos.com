@@ -1,5 +1,9 @@
 /* Long-form text from Markdown (posts, changelog, product descriptions). */
 @layer components {
+  /* Long URLs in text wrap instead of pushing the page sideways on phones. */
+  .prose {
+    overflow-wrap: break-word;
+  }
   .prose > :first-child {
     margin-block-start: 0;
   }
