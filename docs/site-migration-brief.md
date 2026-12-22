@@ -173,7 +173,7 @@ After the DNS switch:
 1. **Setup:** repo, Astro scaffold, Cloudflare Workers, preview deploys, `trailingSlash: never`, `CLAUDE.md`, protected `main` and checks. **Test the Craft connector with one real post with photos** (do original images come through cleanly?).
 2. **Export:** a re-runnable script that pulls every Webflow collection and image into content collections.
 3. **Parity:** pages, design tokens and existing features, with identical URLs and RSS. Includes the meta description fixes.
-4. **Launch:** the 1:1 comparison (above), redirects, final re-export, your OK, DNS switch, Search Console. Webflow kept for about 30 days.
+4. **Done (launched Dec 17; comparison Dec 22, #26). Launch:** the 1:1 comparison (above), redirects, final re-export, your OK, DNS switch, Search Console. Webflow kept for about 30 days.
 5. **After launch:** cancel Webflow once stable, the publish command (Craft, Notion and folder sources, voice rule), Figma refresh from the new site and design system artifact, photo grid, Work with me page, newsletter signup. **Code review and cleanup pass** (asked for Dec 15): parity copies the live site as it is, so after launch review every component and page against current standards: accessibility beyond the automated check, speed, modern CSS, every value from the tokens, and each Webflow component matched to a code component with the same properties. Done as small pull requests with previews.
 6. **Later:** Lego and Uses photo-to-CMS, Pages CMS if wanted, Notion bookmarks sync if wanted, design refresh.
 

@@ -2,9 +2,9 @@
 
 Run on Dec 22, 2026. Old site: `josemunozmatos.webflow.io`. New site: the `main` preview on workers.dev. Every URL comes from the Webflow sitemap (462 URLs).
 
-## Before anything else
+## Context
 
-**www.josemunozmatos.com already serves the new site.** The domain's nameservers are on Cloudflare, and the home page there is byte for byte the new build, not Webflow. So the DNS switch, or a custom domain on the Worker, seems to have happened already. José to confirm whether that was on purpose.
+The site already launched on **Dec 17, 2026**: final Webflow re-import, nameservers moved from Squarespace to Cloudflare, www and the root added as Worker custom domains, root redirects to www, iCloud email records kept, Search Console re-verified. Details are in the build log. This comparison is the check that should have come first, run after the fact. Webflow (`josemunozmatos.webflow.io`) is still up, so it can be compared.
 
 ## 1. URLs: pass
 
@@ -34,7 +34,7 @@ Run on Dec 22, 2026. Old site: `josemunozmatos.webflow.io`. New site: the `main`
 | `/bookmarks/rss.xml` | 100 / 100 | 98 the same. The newest 100 differ by two items because of the date choice above. |
 | `/changelog/rss.xml` | 91 / 91 | Same items, links and dates. |
 
-**Item IDs changed.** Webflow's feeds used `https://josemunozmatos.webflow.io/...` as each item's ID; the new feeds use `https://www.josemunozmatos.com/...`. Feed readers may show recent items as new once, the first time they read the new feed. Since the domain already serves the new site, this has likely happened already for anyone subscribed.
+**Item IDs changed.** Webflow's feeds used `https://josemunozmatos.webflow.io/...` as each item's ID; the new feeds use `https://www.josemunozmatos.com/...`. Feed readers may show recent items as new once, the first time they read the new feed. The domain has served the new feeds since Dec 17, so this has already happened for anyone subscribed; nothing to do now.
 
 ## 4. Look, desktop and phone
 
