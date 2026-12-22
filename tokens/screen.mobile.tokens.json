@@ -78,6 +78,13 @@
       "$description": "24 → 32"
     }
   },
+  "Home intro (fluid)": {
+    "home-intro-top": {
+      "$type": "dimension",
+      "$value": "{Space.space-7}",
+      "$description": "24 → 40"
+    }
+  },
   "Link list (fluid)": {
     "link-list-gap": {
       "$type": "dimension",
