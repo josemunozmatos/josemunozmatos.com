@@ -48,3 +48,13 @@ Small things noticed during the rebuild that were left as they are on the live s
 - The Sign-off card's Subscribe button is its own style, not `.button`, because it joins the email field. Fine for now; revisit if more forms come.
 - The "given" kudos look only shows after clicking, since Tinylytics controls that button.
 
+## Found in the Figma step
+
+- **The Figma file cover photo looks dated** (José, Dec 22). Make a more modern cover.
+- **LinkList titles don't wrap on phones** in the library: items hug their text, so long titles run past 390px. The Screens file fixes it per instance; the library LinkList and LinkList item should fill the column and wrap.
+- **MediaCard's image is a fixed 200px tall** in the library; the live product images are about 155px. Instances can't change it, so the image should keep its aspect ratio in the component.
+- **PostCards 4–8 in the library's PostList are fixed at 630px** instead of filling the column. The screens override them.
+- **On phones the Nav's logo and links sit tight** at 390px in Figma. Check against the live site at the same width.
+- **Underlines use the text color in Figma,** not `--link-underline`. Figma can color an underline on its own; add it to the text styles or link layers.
+- **The library still has archived collections and styles** (`_Archive`, the old Spacing and Border Radius variables). They're hidden from publishing; delete them once nothing needs them (a version is saved first).
+
