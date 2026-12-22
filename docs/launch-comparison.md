@@ -24,7 +24,7 @@ The site already launched on **Dec 17, 2026**: final Webflow re-import, nameserv
 | Descriptions | 49 that were empty are filled in (posts, tags). Changelog entries now list the changes instead of stopping at "Changes:". About says San Juan (José's answer in #9). |
 | Headings | Bookmark, changelog and tag pages had no main heading on Webflow; they have one now. |
 
-**To decide: bookmark dates.** Webflow shows the day a bookmark was *published* on the site; the new site shows the day it was *saved* (Webflow's created date). They differ on 164 of 196 bookmarks, usually by days or weeks (for example "12 Months with the iPad Mini": saved Feb 2, published Apr 5, 2024). The saved date is closer to "Added", but it's a visible change.
+**Bookmark dates (decided Dec 22: keep the saved date).** Webflow showed the day a bookmark was *published*; the new site shows the day it was *saved* (Webflow's created date). They differ on 164 of 196 bookmarks. José chose the saved date, which is what the site already does.
 
 ## 3. RSS: pass, two notes
 

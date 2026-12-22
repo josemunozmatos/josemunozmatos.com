@@ -106,6 +106,6 @@ My biggest complaint so far has to be the battery life. I’m having to change t
 
 I also got Aqara's new Smart Doorlock, which is Home Key compatible. Aqara seems to be one of the quicker companies adopting Apple's new features while offering reasonable pricing. Stay tuned for my impressions of the lock.
 
-<div class="callout"><div class="callout-icon">💡</div><div class="callout-content">Further reads: <a href="https://www.theverge.com/23654936/aqara-g4-video-doorbell-review" target="_blank">Aqara’s Video Doorbell G4 can make your front door sing</a></div></div>
+<div class="callout"><div class="callout-icon">💡</div><div class="callout-content">Further reads: <a href="https://www.theverge.com/23654936/aqara-g4-video-doorbell-review">Aqara’s Video Doorbell G4 can make your front door sing</a></div></div>
 
 I hope you enjoyed this review; let me know if you have any questions or would like me to do an in-depth look at my full Homekit setup.

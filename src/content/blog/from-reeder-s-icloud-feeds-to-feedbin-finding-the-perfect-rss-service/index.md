@@ -2,7 +2,7 @@
 id: "656f2aaadb9b70072bf97fc9"
 title: "From Reeder's iCloud Feeds to Feedbin: Finding the perfect RSS service"
 date: 2023-12-05
-rssDescription: "I've been using Reeder as my RSS reading app for years, but I started facing issues with their iCloud Feeds service. After trying different RSS services, I switched to Feedbin and have been using it for a week without any complaints. It stays in perfect sync between my devices, syncs quickly, and fetches images better.  - - - Expand on your RSS app to read more - - - >"
+rssDescription: "I've been using Reeder as my RSS reading app for years, but I started facing issues with their iCloud Feeds service. After trying different RSS services, I switched to Feedbin and have been using it for a week without any complaints. It stays in perfect sync between my devices, syncs quickly, and fetches images better."
 image: "./04efe02b-bec2-4b13-bd9b-eb305a6e9b59.jpg"
 imageAlt: "Two iPhones with the Reeder app open. On the left it shows Reeder iCloud and on the right shows Feedbin."
 showImage: true

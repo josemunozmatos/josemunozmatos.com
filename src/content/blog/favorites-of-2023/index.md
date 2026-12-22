@@ -3,7 +3,7 @@ id: "657c9172416ceace55b16461"
 title: "Favorites of 2023: TV, movies, video Games, lego, apps, gadgets"
 date: 2023-12-15
 excerpt: "Looking back at my favorite TV Shows, Movies, Video Games, Music, Lego and Gadgets of 2023."
-rssDescription: "Looking back at my favorite TV Shows, Movies, Video Games, Music, Lego and Gadgets of 2023. Expand on your RSS app to read more."
+rssDescription: "Looking back at my favorite TV Shows, Movies, Video Games, Music, Lego and Gadgets of 2023."
 image: "./img-8646-2.jpg"
 showImage: true
 showExcerpt: true
