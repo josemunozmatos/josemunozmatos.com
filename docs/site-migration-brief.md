@@ -128,15 +128,18 @@ Intro (points to Work with me) → Writing (6 featured posts) → Pages & Collec
 
 ### Design system cleanup (Phase 5, before Figma)
 
-Clean the system in code first, so Figma copies something finished. One pull request per step, one fresh chat per step. Done so far: values from tokens (#10), every component on /styleguide (#11), accessibility pass (#12), speed (#14), token structure and dark mode (#15), modern CSS (#16), component pass (#17), tokens as data (#18).
+Clean the system in code first, so Figma copies something finished. One pull request per step, one fresh chat per step. Done so far: values from tokens (#10), every component on /styleguide (#11), accessibility pass (#12), speed (#14), token structure and dark mode (#15), modern CSS (#16), component pass (#17), tokens as data (#18), design review fixes (#19–#24), Figma (step 7, Dec 22).
 
 1. **Speed:** subset and preload the Inter font, long cache headers for `/_astro/*` in `public/_headers`, check image formats and sizes. Measure before and after with Lighthouse.
 2. **Token structure:** three layers (base colors and sizes → purpose tokens like `--text-subtle` → component tokens only where a component needs its own). Fluid type and spacing with `clamp()` where it removes breakpoints. Remove tokens nothing uses.
 3. **Modern CSS:** cascade layers (`@layer reset, tokens, base, components, utilities`), native nesting, logical properties (`margin-inline`, `padding-block`), container queries for cards and lists instead of the 479px and 767px page breakpoints, `text-wrap: balance` on headings and `pretty` on body text.
 4. **Component pass:** each component gets typed props, its variants and states (hover, focus, disabled), and a styleguide sample showing all of them. Merge near-duplicates. Write each component's purpose in one line at the top of its file.
 5. **Tokens as data:** export `tokens.css` to W3C Design Tokens JSON files (`tokens/`, one per Figma collection and mode), generated from the CSS so there's only one source. Those files are what Figma's variables sync from.
-6. **Design review:** an outside-eyes audit of the whole site (layout, rhythm, contrast, motion) against the styleguide; fixes as their own PRs.
-7. **Then Figma:** push the variables and components into the Figma file, capture the pages, and from then on design changes start in Figma.
+6. **Done (#19–#24). Design review:** an outside-eyes audit of the whole site (layout, rhythm, contrast, motion) against the styleguide; fixes as their own PRs.
+7. **Done (Dec 22). Then Figma:** push the variables and components into the Figma file, capture the pages, and from then on design changes start in Figma.
+   - Library **JM Design System**: variables in Base, Theme (Light/Dark) and Screen (Mobile/Desktop), text styles, the 25 components from `src/components` with code names, properties and descriptions, and guidelines from DESIGN.md. Old material is archived, not deleted.
+   - **josemunozmatos.com Screens**: a 📐 Baseline page with Home, Blog list, Blog post, About, Uses and Now at 1440 and 390, built from library instances, plus a few local components for the home page.
+   - Both files are in José's Drafts for now. Move them to a team project later and publish the library again. Code Connect needs a paid Organization plan, so it's skipped.
 
 **Dark mode: yes (José, Dec 19).** Build it in step 2: once colors are purpose tokens, dark mode is a second set of values with `light-dark()`, following the visitor's system setting. Check contrast (WCAG AA) in both modes and add a dark pass to the pa11y check.
 
