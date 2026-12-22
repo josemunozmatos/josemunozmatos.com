@@ -29,7 +29,7 @@ My workspace was recently featured on [Workspaces.xyz newsletter](https://www.wo
 
 ### ⌨️ Desk Ergonomics
 
-![My KDB 75% Keyboard with Custom Keycaps.](./img-3912.jpg "My KDB 75% Keyboard with Custom Keycaps.")
+![My KDB 75% Keyboard with Custom Keycaps.](./img-3912.jpg "My [KDB 75% Keyboard](https://kbdfans.com/products/kbd75v2-custom-keyboard-diy-kit?variant=28725491138608) with [Custom Keycaps](https://www.wasdkeyboards.com/).")
 
 -   Desk: [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/TOPSKY-Electric-Adjustable-Standing-Computer/dp/B08C2LC3H2/ref=sr_1_1?crid=2N8CVH9Q0980G&keywords=Electric+Standing+Desk+legs&qid=1677796736&sprefix=electric+standing+desk+legs%2Caps%2C131&sr=8-1): I've been using the same Ikea kitchen counter as a desktop for the past four years, and it has been perfect so far. I attached a standing desk motor with multiple programmable heights. I use it sitting for most of my meetings, but I prefer to stand up for the weekend and when working on side projects.
 -   [Herman Miller Aeron](https://www.hermanmiller.com/en_eur/products/seating/office-chairs/aeron-chairs/): I finally pulled the trigger after much research. It was one of the best purchases I could have made. It has also helped alleviate my back pain. Priceless. ([Spend your money where you spend your time](https://www.nytimes.com/2019/02/06/smarter-living/spend-money-where-you-spend-the-most-time.html))

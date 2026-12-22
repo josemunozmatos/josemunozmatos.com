@@ -3,3 +3,7 @@
 
 # Pokémon card page was an empty template on Webflow; About mentions the collection.
 /collections/pokemon-card-collection /about 302
+
+# Empty tags, hidden on Dec 22: send to the tag list.
+/tags/travel /tags 301
+/tags/rss-only /tags 301

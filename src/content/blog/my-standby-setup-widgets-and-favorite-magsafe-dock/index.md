@@ -3,7 +3,7 @@ id: "6566482ab406f0523d9c6533"
 title: "My StandBy mode setup, widgets, and favorite Magsafe stand"
 date: 2023-11-28
 excerpt: "StandBy mode has transformed how I work and stay organized at my desk!"
-rssDescription: "I've been using StandBy mode on my desk for over two months and it has become a staple in my setup. It provides glanceable information and auxiliary controls without adding visual noise. My favorite Magsafe dock for StandBy is the Elgato MS1 Charging Stand. Expand on your RSS app to read more."
+rssDescription: "I've been using StandBy mode on my desk for over two months and it has become a staple in my setup. It provides glanceable information and auxiliary controls without adding visual noise. My favorite Magsafe dock for StandBy is the Elgato MS1 Charging Stand."
 image: "./img-4388.jpg"
 imageAlt: "My Desk StandBy Mode Setup"
 showImage: true

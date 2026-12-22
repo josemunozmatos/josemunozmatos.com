@@ -2,33 +2,10 @@
 
 Small things noticed during the rebuild that were left as they are on the live site, so launch changes only where the site lives. Bigger work is in the phases of `docs/site-migration-brief.md`. Check an item off, or delete it, in the pull request that fixes it.
 
-## Needs José
-
-- [ ] **/feeds and /styleguide descriptions.** On Webflow both used the Uses text ("Living list of the hardware and apps I use daily"). The new site gives each its own description. Keep them, or write your own?
-
-- [ ] **Styleguide page is different on purpose.** Webflow's showed sample components with demo content; the new one shows the real colors, type and spacing from the code. Happy with that, or do you want the component samples back?
-
-## Content
-
-- [ ] 3 blog posts use their RSS teaser as the page description, so it ends with "- - - Expand on your RSS app to read more - - - >". Give them a real description.
-
-- [ ] **Uses photo caption links:** on Webflow, the keyboard photo's caption linked to KBDfans and WASD Keyboards. Captions are plain text in the new site, so those 2 links are gone (the list below the photo still links to the keycaps post).
-
 ## Technical
 
-- [ ] Cloudflare's trailing-slash redirects (`/about/` → `/about`) are 307s; Webflow's were 301s. Harmless because the canonical tags point to the clean address, but a 301 rule would be cleaner.
-- [ ] Bookmarks RSS keeps the newest 100, like Webflow. The 2 oldest items differ from Webflow's, which sorted by another date. Harmless.
-- [ ] A Letterboxd "recently watched" embed in Webflow's site-wide code was broken on the live site (it sat inside a style block, so it never showed). Not carried over. Add a working one if you want it.
-
-## Found in the accessibility pass
-
-- Two imported posts have callout links that open in a new tab while every other post link opens in the same tab: "My subscriptions and how I track them with Notion" and "My impressions on the Aqara HomeKit Doorbell G4". Decide whether to drop `target="_blank"` there.
-- Two tag pages have no posts: `travel` (published) and `rss-only`. Decide whether to keep, hide or redirect them to /tags.
-
-## Found in the speed pass
-
-- Italics are slanted by the browser, not real Inter italics, same as the live site (only the upright font file was ever loaded). Real italics would look a bit nicer but cost a second font file (~50 KB) on pages that use them. Want them?
-- Only Inter's Latin characters are loaded. The one character outside it on the whole site, the "ć" in Dragan Babić's name on a bookmark, shows in the system font.
+- [ ] Cloudflare's trailing-slash redirects (`/about/` → `/about`) are 307s; Webflow's were 301s. Harmless because the canonical tags point to the clean address. Fix needs a Redirect Rule in the Cloudflare dashboard (steps in PR #27); José to add it.
+- [ ] A Letterboxd "recently watched" embed in Webflow's site-wide code was broken on the live site (it sat inside a style block, so it never showed). Not carried over. José wants a working one on /now (Dec 22).
 
 ## Found in the token structure pass
 
