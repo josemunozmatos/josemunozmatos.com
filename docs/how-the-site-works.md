@@ -1,0 +1,73 @@
+# How josemunozmatos.com works
+
+One page for any Claude chat (or person) that needs the whole picture of José's site. Rules for working in the code are in `CLAUDE.md`; this page says where everything lives. Last checked Dec 23, 2026.
+
+## The short version
+
+- The site is an **Astro 7** static site in the GitHub repo **josemunozmatos/josemunozmatos.com** (local copy: `~/Developer/josemunozmatos-rebuild`).
+- **Cloudflare** hosts it (Workers with static assets) and builds it on every push. Webflow is no longer used for the site (plan is cancelled around Jan 16, 2027, issue #33).
+- Content is Markdown files in `src/content/`. There's no CMS yet: Claude is the editor. The repo is the single source of truth.
+- Live since **Dec 17, 2026**.
+
+## Addresses
+
+| What | Where |
+| --- | --- |
+| Live site | https://www.josemunozmatos.com (the bare domain forwards to www with a 301) |
+| Main branch build | https://josemunozmatos-com.josemunozmatos.workers.dev |
+| A branch's preview | `https://<branch-name-with-dashes>-josemunozmatos-com.josemunozmatos.workers.dev` |
+| RSS | `/blog/rss.xml`, `/bookmarks/rss.xml`, `/changelog/rss.xml` (must never change) |
+| Sitemap | `/sitemap-index.xml` (submitted in Search Console Dec 17) and `/sitemap.xml` |
+| Style guide | `/styleguide` (every design token, read straight from the code) |
+
+## Accounts and services
+
+- **GitHub:** personal account `josemunozmatos`. The Bold work account `jose-munoz_bold` is also signed in on the Mac; check `gh auth status` before pushing.
+- **Cloudflare:** domain DNS (nameservers `pete`/`rose.ns.cloudflare.com`), the Worker `josemunozmatos-com` (`wrangler.jsonc`), Workers Builds, Cloudflare Web Analytics and two Redirect Rules: "Root to www" and "Drop trailing slash" (`/about/` → `/about`, 301). Signing in is José's step.
+- **Email:** iCloud custom domain (MX records `mx01`/`mx02.mail.icloud.com`). Never delete these DNS records.
+- **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button) and Cloudflare Web Analytics.
+- **Google Search Console:** domain property `josemunozmatos.com`, signed in with José's Google account in Chrome.
+- **Newsletter:** Buttondown (`josemunozmatos`). **Tips:** Ko-fi. **Films:** Letterboxd feed on /now.
+- Links and handles for all of these are in `src/lib/site.ts`.
+
+## Code map
+
+- `src/content/<collection>/`: blog, bookmarks, changelog, lego, products, features, series, tags, categories, pages (body of /about and /uses). Schemas in `src/content.config.ts`.
+- `src/pages/`: one file per page or route. `src/layouts/BaseLayout.astro`: head, nav, footer, analytics.
+- `src/components/`: the 25 components, matching the Figma library.
+- `src/styles/tokens.css`: every color, size and space. It's generated from `tokens/` (`npm run tokens`), and CI checks the two match.
+- `public/_redirects` and `public/_headers`: real redirects and headers.
+- `docs/`: the brief (plan and phases), the design system audit, the launch comparison, the fix-later list.
+- `build-log.md`: running notes for José's future blog post about the rebuild. `voice.md`: how José writes.
+
+## How a change ships
+
+1. A branch named `type/short-name` (types: design, feat, fix, content, chore).
+2. `npm run check` and `npm run build`.
+3. A pull request with `Closes #N`. CI runs type checks, the token check, the build, an internal broken-link check and pa11y accessibility checks (light and dark). Cloudflare comments a preview link.
+4. José reviews the preview and approves. Then merge; Cloudflare deploys main by itself.
+
+Never commit to `main`.
+
+## Design
+
+- Figma, in a team project: **JM Design System** (the library: variables, text styles, components, Read me page) and **Screens** (desktop 1440 and phone 390 for each page, plus a 🌙 Dark mode review page).
+- `DESIGN.md` has the design rules; `docs/design-system-audit.md` has the token structure. Read both before touching styles.
+
+## Where the to-do list lives
+
+- **GitHub issues** in the repo, labeled `wrap-up` (launch leftovers), `new` (new features), `priority` and `later`.
+- **Notion → Website Roadmap → Website Backlog** has the later items and dated reminders, with links to the issues.
+- **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a backlog item if something got slower.
+
+## Publishing (planned, issue #35)
+
+José writes in Craft (or Notion). A publish command reads the draft, fixes grammar and spelling only (voice from `voice.md`), downloads and shrinks the images, writes the post into `src/content/blog/<slug>/`, builds, and opens a pull request with a preview. Details in the brief's "How publishing works after launch" section. A visual editor (Pages CMS, #43) comes after.
+
+## Things that are easy to get wrong
+
+- Links never end in `/` (`trailingSlash: 'never'`).
+- Don't use Astro's `redirects` config; use `public/_redirects`.
+- Don't run `npm run export:webflow` again: it would undo hidden tags and other edits made since launch.
+- Every style value comes from a token.
+- New pages go in `.pa11yci.json`.

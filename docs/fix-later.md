@@ -4,7 +4,7 @@ Small things noticed during the rebuild that were left as they are on the live s
 
 ## Technical
 
-- [ ] Cloudflare's trailing-slash redirects (`/about/` → `/about`) are 307s; Webflow's were 301s. Harmless because the canonical tags point to the clean address. Fix needs a Redirect Rule in the Cloudflare dashboard (steps in PR #27); José to add it.
+- [x] Trailing-slash redirects are now 301s: Cloudflare Redirect Rule "Drop trailing slash" (Dec 23, #32).
 
 ## Found in the token structure pass
 
