@@ -64,7 +64,7 @@ Never commit to `main`.
 
 ## Publishing a blog post
 
-Say "publish" (or `/publish`) with a Craft link, a Notion link, a post title or a folder. The project skill `.claude/skills/publish/SKILL.md` does the rest: reads the draft, stops on to-dos or notes left in it, fixes grammar and spelling only (`voice.md`), proposes the frontmatter for José to confirm, downloads the images, frames device screenshots (`frames` CLI), shrinks them and strips GPS (`scripts/prepare-images.mjs`), writes `src/content/blog/<slug>/`, builds, and opens a `content/<slug>` pull request with a preview link and a list of every change. Merge after José's OK. Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
+Say "publish" (or `/publish`) with a Craft link, a Notion link, a post title or a folder. The project skill `.claude/skills/publish/SKILL.md` does the rest: reads the draft, stops on to-dos or notes left in it, fixes grammar and spelling only (`voice.md`), proposes the frontmatter for José to confirm, downloads the images, frames device screenshots (`frames` CLI), shrinks them and strips GPS (`scripts/publish-images.mjs`), suggests internal, external and affiliate links and checks every link (`scripts/publish-links.mjs`, affiliate settings in `scripts/affiliates.json`), writes `src/content/blog/<slug>/`, builds, and opens a `content/<slug>` pull request with a preview link and a list of every change. Merge after José's OK. Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
 ## Things that are easy to get wrong
 

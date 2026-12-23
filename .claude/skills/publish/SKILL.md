@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Craft doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, frames device screenshots, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft or Notion link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Craft doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft or Notion link to put on his blog.
 ---
 
 # Publish a blog post
@@ -45,8 +45,6 @@ Stop and ask before publishing if the draft still looks unfinished: unchecked to
 
 Never publish notes meant for José or Claude, like a "Notes for Jose" section, "Lines I wrote, to check", or source notes at the end. Leave them out of the post and mention them in the pull request. If they list open questions ("Still needed: …", "Check before publishing: …"), ask about them first. If they suggest publishing details (SEO title, meta description, URL slug), use them as the proposed frontmatter in step 5.
 
-Links to other posts: Craft writes a link to another doc as `[Title]` with no address. Find the published post with that title in `src/content/blog/` and link to `/blog/<slug>`. If it isn't published yet, ask José whether to publish it first, drop the link, or keep it as plain text.
-
 ## 4. Fix grammar and spelling only
 
 Fix typos, spelling, capitalization of names (iPhone, HomeKit, PlayStation), missing words that make a sentence unreadable, and obvious punctuation slips. Keep everything else exactly as written: structure, order, headings, word choice, tone, sentence length, slang, emoji, his "lol". Don't add or remove sentences, don't add em dashes, don't "improve" anything. When unsure whether something is a typo or his style, leave it and list it under "Not changed, check" in the pull request.
@@ -55,7 +53,7 @@ Keep a list of every change (before → after) for the pull request.
 
 ## 5. Frontmatter
 
-Propose every field in one message and ask José to confirm or change them before writing files. Fill in what the source has, suggest the rest:
+Propose every field in one message, together with the link suggestions from step 7, and ask José to confirm or change them before writing files. Fill in what the source has, suggest the rest:
 
 | Field | Where it comes from |
 | --- | --- |
@@ -80,22 +78,41 @@ False booleans and empty fields are left out of the file (they default in the sc
 
 Do this as soon as the source is read: Craft and Notion image links expire.
 
-1. Make the post folder `src/content/blog/<slug>/` and download every image into it in order: `<slug>-1.jpg`, `<slug>-2.png`… (keep each file's real type; check with `file`). Craft image URLs (`https://r.craft.do/...`) need `curl -L`.
-2. **Frame device screenshots.** Run `frames --json info <folder>`. Each image whose `device` isn't null is an unedited iPhone, iPad, Mac or Watch screenshot: frame it with `frames frame <file> -o <temp folder>`, then replace the original with the framed PNG (rename to `.png` and update the Markdown). Skip any image whose source filename or caption ends in `-raw`. Photos and cropped images come back with `device: null` and stay as they are. Framing must come before step 3, because a shrunk screenshot no longer matches a device. If `frames` isn't installed or fails, skip framing and say so in the pull request.
-3. **Shrink and clean.** `node scripts/prepare-images.mjs src/content/blog/<slug>`: turns photos upright, shrinks them to 2400px at most, and removes all metadata, including GPS location. Check its output says no metadata is left.
-4. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
+1. Make the post folder `src/content/blog/<slug>/`. Write every image URL from the source, in post order, to a temporary JSON file (an array of strings) in the scratchpad.
+2. Run `node scripts/publish-images.mjs src/content/blog/<slug> --download <that file>`. In one go it:
+   - downloads each image as `<slug>-1.jpg`, `<slug>-2.png`… (the real file type sets the extension)
+   - turns HEIC photos into JPEG
+   - puts unedited iPhone, iPad, Mac and Watch screenshots in an Apple device frame (frames CLI), before anything is resized, because only the original size matches a device. Camera photos are never framed. To keep a screenshot unframed, José ends its name or caption in `-raw`: rename that file to end in `-raw` before this step (or pass `--no-frame` to frame nothing)
+   - turns photos upright, shrinks everything to 2400px at most, and removes all metadata, including GPS location
+   - leaves GIFs alone and lists videos (ask José what to do with a video)
+3. Read the JSON report on its last line. Use `renamed` and `framed` to write the right file names in the Markdown. Anything in `problems` (an image that didn't download, framing that failed, a file still too big) is fixed or told to José before going on. Never publish with a missing image.
+4. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext` and run the same script without `--download`.
+5. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
 
-## 7. Write, check, ship
+## 7. Links
+
+Links are where a post breaks quietly, so this step is never skipped. José's words never change: a link goes on words already in the text.
+
+1. **Links between Craft docs.** Craft writes a link to another doc as `[Title]` with no address. Find the published post with that title in `src/content/blog/` and link to `/blog/<slug>`. If it isn't published yet, ask José whether to publish it first, drop the link, or keep it as plain text.
+2. **Suggest internal links.** Run `node scripts/publish-links.mjs --index` for every published post (slug, title, date, tags, excerpt). Where the new post mentions something José has written about before (a product he reviewed, his /uses page, a past trip, an earlier part of a series), suggest a link to that post or page. At most 3 to 5, only clear matches, each the first mention. Pages like `/uses`, `/now` and `/about` count too.
+3. **Suggest external links.** For apps, products, people, sites, articles and podcasts he names without a link, find the official page (the app's App Store or own site, the maker's product page, the person's site, the article itself) with a web search and open it to make sure it's the right one. Never guess an address. Skip things everybody knows (Apple, Disneyland) unless he's talking about a specific product or page.
+4. **Affiliate links.** José earns from Amazon and Notion links; the settings are in `scripts/affiliates.json`. Every Amazon link he wrote gets his tag (point 5 below does it). For a physical product he bought and talks about, suggest an Amazon link with his tag if Amazon sells it; never for apps or services. For a link to Notion's home or pricing page, suggest his Notion affiliate link. Don't add an affiliate link he didn't approve, and if a post has any affiliate links, tell José so he can decide on a disclosure line (don't write one yourself).
+5. **Check every link.** After the post file is written, run `node scripts/publish-links.mjs src/content/blog/<slug>/index.md --fix`. `--fix` turns every Amazon link into a clean `https://www.amazon.com/dp/<id>?tag=…` link (short amzn.to links included). Then fix or ask about what it reports: `BROKEN` and `MISSING` must be fixed or removed with José's OK before the pull request; `MOVED` can be updated to the new address; `UNSURE` means the site refused the check, so open it yourself; `TEXT` is an address typed as plain text, ask whether to make it a link.
+
+Show the suggestions from 2, 3 and 4 as one short list (the words, the link, why) with the frontmatter in step 5, and use only the ones José approves.
+
+## 8. Write, check, ship
 
 1. Branch from an up-to-date `main`: `content/<slug>` (if another chat is using the main folder, make a separate worktree instead of switching its branch).
 2. Write `src/content/blog/<slug>/index.md` (or `<slug>.md` if there are no images).
-3. `npm run check` and `npm run build`. If either fails, fix what the post caused, or stop and tell José what broke. Never publish a post that doesn't build.
+3. Run the links check from step 7.5. Then `npm run check` and `npm run build`. If either fails, fix what the post caused, or stop and tell José what broke. Never publish a post that doesn't build.
 4. Look at the built page (`dist/blog/<slug>.html`) or the dev server: headings, images, captions, links. Fix anything that looks broken.
 5. Commit `content: publish "<title>"`, push, and open a pull request with:
    - the preview link: `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (Cloudflare also comments one on the pull request; long branch names get cut, so use Cloudflare's link if they differ)
    - the frontmatter as a short table
    - every grammar and spelling change (before → after), and "Not changed, check" items
    - the images: which were framed, their sizes, and the alt text of each
+   - the links: which were added (internal, external, affiliate) and anything the links check reported
 6. Send José the preview link and ask him to look. Merge only after he says OK. Then tell him it's live at `https://www.josemunozmatos.com/blog/<slug>`.
 
 Blog posts don't go in the Notion Site Log (that's for changes to the site itself).
