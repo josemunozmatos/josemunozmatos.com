@@ -1,6 +1,6 @@
 # josemunozmatos.com
 
-José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `docs/site-migration-brief.md` for the plan and phases, and `docs/design-system-audit.md` before touching styles.
+José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `docs/how-the-site-works.md` for where everything lives (hosting, accounts, Figma, Notion, to-do lists), `docs/site-migration-brief.md` for the plan and phases, and `docs/design-system-audit.md` before touching styles.
 
 ## Stack
 
