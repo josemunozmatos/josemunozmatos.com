@@ -56,9 +56,11 @@ Never commit to `main`.
 
 ## Where the to-do list lives
 
-- **GitHub issues** in the repo, labeled `wrap-up` (launch leftovers), `new` (new features), `priority` and `later`.
-- **Notion → Website Roadmap → Website Backlog** has the later items and dated reminders, with links to the issues.
-- **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a backlog item if something got slower.
+- **GitHub issues** in the repo are the working list: labeled `wrap-up`, `new`, `priority` and `later`. Pull requests close them with `Closes #N`.
+- **Notion → Website Roadmap → Site Log** is the overview and the changelog. Views: 🗺️ Roadmap (Now, Next, Later), 💡 Backlog (no timing yet), 🧾 Changelog (shipped, newest first). Fields: Change, Status (Idea, Building, Shipped, Dropped), Type (Feature, Improvement, Fix, Tweak), Size (S, M, L), When, Area, Built with, Ship date, GitHub link, Notes. Blog posts don't go here, only changes to the site.
+- **Keep the two in step:** a new issue gets a Site Log row (Status Idea, GitHub link to the issue). When work starts, set Building. When the pull request merges, set Shipped, the Ship date and the GitHub link to the pull request. Work done outside GitHub (Cloudflare, Figma) still gets a Shipped row.
+- **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a Site Log row if something got slower.
+- The older **Website Backlog** on the same Notion page is José's 2023 list from the Webflow days. Don't add to it.
 
 ## Publishing (planned, issue #35)
 
