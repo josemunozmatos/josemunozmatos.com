@@ -62,9 +62,9 @@ Never commit to `main`.
 - **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a Site Log row if something got slower.
 - The older **Website Backlog** on the same Notion page is José's 2023 list from the Webflow days. Don't add to it.
 
-## Publishing (planned, issue #35)
+## Publishing a blog post
 
-José writes in Craft (or Notion). A publish command reads the draft, fixes grammar and spelling only (voice from `voice.md`), downloads and shrinks the images, writes the post into `src/content/blog/<slug>/`, builds, and opens a pull request with a preview. Details in the brief's "How publishing works after launch" section. A visual editor (Pages CMS, #43) comes after.
+Say "publish" (or `/publish`) with a Craft link, a Notion link, a post title or a folder. The project skill `.claude/skills/publish/SKILL.md` does the rest: reads the draft, stops on to-dos or notes left in it, fixes grammar and spelling only (`voice.md`), proposes the frontmatter for José to confirm, downloads the images, frames device screenshots (`frames` CLI), shrinks them and strips GPS (`scripts/prepare-images.mjs`), writes `src/content/blog/<slug>/`, builds, and opens a `content/<slug>` pull request with a preview link and a list of every change. Merge after José's OK. Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
 ## Things that are easy to get wrong
 

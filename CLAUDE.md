@@ -34,7 +34,7 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 
 ## Writing
 
-Anything José writes as himself follows `voice.md` in this folder. For publishing posts, fix grammar and spelling only; never change structure, voice or tone.
+Anything José writes as himself follows `voice.md` in this folder. To publish a post, follow `.claude/skills/publish/SKILL.md`: fix grammar and spelling only; never change structure, voice or tone.
 
 ## How we work
 
