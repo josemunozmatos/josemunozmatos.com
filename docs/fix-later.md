@@ -35,3 +35,4 @@ Small things noticed during the rebuild that were left as they are on the live s
 - **The library still has archived collections and styles** (`_Archive`, the old Spacing and Border Radius variables). They're hidden from publishing; delete them once nothing needs them (a version is saved first).
 
 - [ ] When José renews Amazon Associates: put the new tag in `scripts/affiliates.json`, and swap the expired tags (`josemunozmato-20`, `josemunozma00-20`, `josemunozma04-20`) in the ~18 older Amazon links in posts and /uses for the new one.
+- [ ] **Tables in posts have no styles** (`src/styles/prose.css`). No post has used one so far; the UniFi post has a 4-column parts list. Style it from the tokens, and check it on a phone and in dark mode, before that post goes live.

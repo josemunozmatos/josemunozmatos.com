@@ -1,11 +1,11 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Craft doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft or Notion link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Craft doc, a Claude doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft, Claude doc or Notion link to put on his blog.
 ---
 
 # Publish a blog post
 
-José writes; Claude publishes. The repo is the only real copy of a post: Craft and Notion are only places to write, and nothing on the site reads from them later. Blog posts only for now (not bookmarks, Now updates or the changelog).
+José writes; Claude publishes. The repo is the only real copy of a post: Craft, Claude docs and Notion are only places to write, and nothing on the site reads from them later. Blog posts only for now (not bookmarks, Now updates or the changelog).
 
 Follow `CLAUDE.md` for git (branch, pull request, merge only after José's OK, `gh auth status` shows `josemunozmatos`). Explain anything git-related in plain words; José is learning.
 
@@ -14,6 +14,11 @@ Follow `CLAUDE.md` for git (branch, pull request, merge only after José's OK, `
 José may give a link, a title or just "the post about X". Work out which source it is:
 
 - **Craft** (his main writing app). Posts live in the **Blog** folder (`7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`). A craft.do link: `documents resolve-link <url>`. A title: `search "<words>"` or `documents list --folder 7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`. Read with `blocks get <id> --depth -1 --format json` and follow `nextCursor` until there is none, so long posts aren't cut off.
+- **Claude doc** (a `claude.ai/artifact/…` link, or "the doc we're writing"). Uses the Claude Docs tools and the Claude artifacts tools. No link: find it by title with `list_artifacts`.
+  1. `read` the doc (`{"object":"project","id":"<link or id>"}`) to list its tabs. A doc often holds notes and several drafts next to the real post: use the tab José names, or the one called "Final draft", and say which one you used. If it isn't clear, ask. Never mix tabs.
+  2. `read` that tab's `content` node (`engine: "prose"`), repeating with `next` until `complete` is true. Write the post from this read. Don't use the Markdown export for it: it drops every image and leaves "Image: …" text in its place.
+  3. `<ins>` or `<del>` in the read are suggestions José hasn't accepted yet, and a pending block is an unfinished section. Stop and ask about both.
+  4. Images are `<media blob alt>`. Step 6 says how to get the files.
 - **Notion**: the Blog CMS data source is `0bcee222-3ee2-44cf-9fb9-62e9f075d32c`. Fetch the page; its properties map to frontmatter (table below).
 - **A folder** of a Markdown file and photos (the fallback when a connector fails). The first `# Heading` is the title.
 
@@ -35,8 +40,10 @@ Map the source to the Markdown that existing posts use (look at one or two in `s
 | H2, H3, H4 | `##`, `###`, `####` |
 | Paragraph, bold, italic, link, list, quote, code | the same in Markdown |
 | Divider | `---` |
+| Table | a Markdown table |
 | Image | `![Alt text](./slug-1.jpg)`, or with a caption `![Alt text](./slug-1.jpg "Caption")` (renders as a figure) |
 | Two images in a row that José wants side by side (Craft: in one row; or he says so) | `<div class="image-pair">` … two images … `</div>`, with blank lines inside, as in existing posts |
+| A picture's caption (Claude doc: the `figure` caption, or an italic line right under the picture that repeats its alt text) | the image's title, `"Caption"`, and not a paragraph as well |
 | Callout | `<div class="callout"><div class="callout-icon">👉🏻</div><div class="callout-content">…</div></div>` (use the callout's own emoji if it has one) |
 | Rich link / bookmark card | a plain Markdown link on its own line |
 | Embedded video (YouTube etc.) | a plain link on its own line, and mention it in the pull request |
@@ -57,7 +64,7 @@ Propose every field in one message, together with the link suggestions from step
 
 | Field | Where it comes from |
 | --- | --- |
-| `id` | Craft: the document's root block id. Notion: the page id. Folder: a new `crypto.randomUUID()`. Never changes later. |
+| `id` | Craft: the document's root block id. Claude doc: the doc's id (`frame.slug`). Notion: the page id. Folder: a new `crypto.randomUUID()`. Never changes later. |
 | `notionId` | Notion only: the page id. |
 | `title` | Page title / Name. |
 | slug (the folder name, and the URL `/blog/<slug>`) | Title in lowercase, words joined by `-`, no punctuation or emoji. Must not match an existing folder in `src/content/blog/`. |
@@ -86,8 +93,9 @@ Do this as soon as the source is read: Craft and Notion image links expire.
    - turns photos upright, shrinks everything to 2400px at most, and removes all metadata, including GPS location
    - leaves GIFs alone and lists videos (ask José what to do with a video)
 3. Read the JSON report on its last line. Use `renamed` and `framed` to write the right file names in the Markdown. Anything in `problems` (an image that didn't download, framing that failed, a file still too big) is fixed or told to José before going on. Never publish with a missing image.
-4. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext` and run the same script without `--download`.
-5. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
+4. **Claude doc images** have no web address, so skip `--download`. For each `<media>`, in post order: `read` its blob (`{"object":"blob","id":"blob/…"}`) to get the `asset` id, then `read_asset` with the doc's slug, that id and `max_bytes: 4194304` (bigger files come in parts with `byte_offset`). The result names the file it was saved to. Check its sha256 against the one in the result, copy it into the post folder as `<slug>-N.ext`, and run the script without `--download`. Only take the images the chosen tab uses: `list_assets` also shows old versions and copies. If a file isn't saved to disk, ask José for the originals instead of using a screenshot.
+5. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext` and run the same script without `--download`.
+6. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
 
 ## 7. Links
 
