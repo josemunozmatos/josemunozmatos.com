@@ -23,7 +23,7 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 ## Accounts and services
 
 - **GitHub:** personal account `josemunozmatos`. The Bold work account `jose-munoz_bold` is also signed in on the Mac; check `gh auth status` before pushing.
-- **Cloudflare:** domain DNS (nameservers `pete`/`rose.ns.cloudflare.com`), the Worker `josemunozmatos-com` (`wrangler.jsonc`), Workers Builds, Redirect Rules and Cloudflare Web Analytics. Signing in is José's step.
+- **Cloudflare:** domain DNS (nameservers `pete`/`rose.ns.cloudflare.com`), the Worker `josemunozmatos-com` (`wrangler.jsonc`), Workers Builds, Cloudflare Web Analytics and two Redirect Rules: "Root to www" and "Drop trailing slash" (`/about/` → `/about`, 301). Signing in is José's step.
 - **Email:** iCloud custom domain (MX records `mx01`/`mx02.mail.icloud.com`). Never delete these DNS records.
 - **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button) and Cloudflare Web Analytics.
 - **Google Search Console:** domain property `josemunozmatos.com`, signed in with José's Google account in Chrome.
