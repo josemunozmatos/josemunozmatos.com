@@ -1,12 +1,24 @@
 {
   "_about": "Affiliate settings for the publish command (scripts/publish-links.mjs). José's own accounts; change here, not in the script.",
   "amazon": {
-    "tag": "josemunozmato-20",
-    "hosts": ["amazon.com", "www.amazon.com", "smile.amazon.com", "amzn.to", "a.co"]
+    "tag": null,
+    "hosts": [
+      "amazon.com",
+      "www.amazon.com",
+      "smile.amazon.com",
+      "amzn.to",
+      "a.co"
+    ],
+    "note": "Off until José renews Amazon Associates (the old tags josemunozmato-20, josemunozma00-20 and josemunozma04-20 are expired). Put the new tag here; with no tag, Amazon links are only cleaned, not tagged."
   },
   "notion": {
     "url": "https://affiliate.notion.so/jhxcffhpx8pw",
-    "hosts": ["notion.so", "www.notion.so", "notion.com", "www.notion.com"],
+    "hosts": [
+      "notion.so",
+      "www.notion.so",
+      "notion.com",
+      "www.notion.com"
+    ],
     "note": "Only for links to Notion's own home or pricing page, not to someone's shared Notion page."
   }
 }

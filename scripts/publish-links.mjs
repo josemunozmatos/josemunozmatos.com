@@ -12,7 +12,8 @@
 //   - web addresses typed as plain text instead of a link
 // --fix rewrites Amazon links in place to the clean form
 // https://www.amazon.com/dp/<ASIN>?tag=<tag> (short amzn.to links are opened to
-// find the product first). Nothing else is changed automatically.
+// find the product first). With no tag in affiliates.json, the link is cleaned
+// and any old tag is dropped. Nothing else is changed automatically.
 //
 // --index prints every published post (slug, title, date, tags) as JSON, so the
 // publish command can suggest links to José's older posts.
@@ -123,7 +124,9 @@ async function amazonClean(url) {
     }
   }
   const asin = target.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i)?.[1];
-  return asin ? `https://www.amazon.com/dp/${asin.toUpperCase()}?tag=${aff.amazon.tag}` : undefined;
+  if (!asin) return undefined;
+  const clean = `https://www.amazon.com/dp/${asin.toUpperCase()}`;
+  return aff.amazon.tag ? `${clean}?tag=${aff.amazon.tag}` : clean;
 }
 
 async function internalExists(path) {
@@ -156,10 +159,11 @@ const lines = [
   ...report.internalMissing.map((l) => `MISSING ${l} (no such page on the site)`),
   ...report.redirected.map((r) => `MOVED   ${r.link} → ${r.to}`),
   ...report.notChecked.map((n) => `UNSURE  ${n.link} (${n.why})`),
-  ...report.affiliateFixed.map((a) => `TAGGED  ${a.from} → ${a.to}`),
+  ...report.affiliateFixed.map((a) => `${aff.amazon.tag ? "TAGGED " : "CLEANED"} ${a.from} → ${a.to}`),
   ...report.affiliateMissing.map((a) => `NO TAG  ${a.link}${a.suggested ? ` → ${a.suggested}` : ` (${a.why})`}`),
   ...report.affiliateSuggested.map((a) => `AFFIL?  ${a.link} → ${a.suggested}`),
   ...report.plainUrls.map((u) => `TEXT    ${u} (typed as text, not a link)`),
+  ...(aff.amazon.tag ? [] : ['Amazon affiliate tag is off (none in scripts/affiliates.json): Amazon links are cleaned, not tagged']),
   `${report.ok} links OK`,
 ];
 console.log(lines.join('\n'));
