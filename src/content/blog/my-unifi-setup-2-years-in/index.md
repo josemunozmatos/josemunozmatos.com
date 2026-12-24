@@ -27,7 +27,7 @@ So when we moved, I didn't want another makeshift setup that just makes it work.
 
 ### Finding UniFi
 
-I started by researching mesh systems, because that's what I knew. Then I stumbled upon UniFi, and it unblocked everything. To me, UniFi is the Apple of Wi-Fi systems. You can customize it however you want, and once it's set up, it just works. As a designer, I also love how the products are designed, the website and the whole experience.
+I started by researching mesh systems, because that's what I knew. I was considering Google's newer mesh, the Nest Wifi Pro, TP-Link's Deco and even some gaming routers. Then I stumbled upon UniFi, and it unblocked everything. To me, UniFi is the Apple of Wi-Fi systems. You can customize it however you want, and once it's set up, it just works. As a designer, I also love how the products are designed, the website and the whole experience.
 
 My biggest sell for UniFi was being able to properly use Ethernet to connect everything. I was also searching for a security system, so the fact that UniFi supported cameras was a plus.
 
@@ -47,7 +47,11 @@ Wiring everything was the big challenge. I was lucky here. The newer houses in P
 
 It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make makeshift tape tips to get them through. It was a whole thing.
 
-After that, I was able to connect everything, so here's the full tour.
+### Setting up UniFi
+
+After that, I was able to connect everything, and the setup was very easy. This is the most Apple-like part of UniFi, because it's very plug and play. You open everything, connect it and it just works. You don't have to touch any settings, it does everything for you. Of course, you can get more technical if you want to, but you don't need to.
+
+So here's the full tour.
 
 ## The setup tour
 
@@ -65,7 +69,7 @@ The main rack sits in the living room inside an IKEA BESTÅ under the TV, since 
 
 ![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
 
-After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras.
+After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras. It also gives me the storage for the recordings and UniFi Protect, their security camera system.
 
 {{unifi-dream-machine-se}}
 
@@ -83,11 +87,13 @@ So here's my current main rack. I know it's a mess, but if I waited until I orga
 
 To the left I have most of the power bricks for all of the smart hubs I have. I had to cut holes between each BESTÅ unit so I can pass the cables through easily.
 
-Eventually, when I clean this up, I think I would move all the smart hubs to the unit on the right, because the heat in there could be a problem. I also want to install more fans on each side so the air circulation is better.
+I also have the Apple TV in there, the hubs for my Eufy cameras, my Homebridge and a few other smart hubs. Funny enough, Homebridge lets me have the cameras that aren't from UniFi in HomeKit, and I can also see the UniFi ones there.
+
+Eventually, when I clean this up, I want to move all the smart hubs to the unit on the far right, because I worry they get overheated in there. I also want to install more fans on each side so the air circulation is better.
 
 ### Upstairs and my desk
 
-The second switch, the big one, sits upstairs in another BESTÅ unit. It's connected to the main one with a 10G link. That spot is like the main hub up there, and everything goes from there to the bedroom and the office.
+The second switch sits upstairs in another BESTÅ unit. It's smaller, which was a comfortable size for the second floor, but I still wanted PoE to connect all the rooms. Maybe it's overkill, but it works. It's connected to the main one with a 10G link. That spot is like the main hub up there, and everything goes from there to the bedroom and the office.
 
 <div class="photo-swipe">
 
@@ -117,6 +123,8 @@ I also wanted Ethernet right to my workstation, so I have a simple switch at my 
 There's another small switch in a drawer in my bedroom, and that one is a mess too haha but it gives Ethernet to our Apple TV and our Lutron and IKEA smart hubs.
 
 ![The messy drawer in my bedroom where the other small switch lives](./my-unifi-setup-2-years-in-12.jpg "The messy drawer in my bedroom where the other small switch lives")
+
+The one in my office and the one in my bedroom are both the UniFi Flex Mini. Those don't have PoE, but it doesn't matter there. I also mounted a UniFi Flex outside, so I can connect the camera from there. That one does have PoE, and it's made for outdoors too.
 
 ### The access points
 
@@ -162,12 +170,16 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 
 So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
 
+It's also been much faster. Watching movies, streaming in 4K, work meetings, everything is super fast. And there's basically no dead spot inside the house, not even in the bedroom and the office, which is where the mesh struggled in the apartment.
+
+The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Apart from that, everything has been great.
+
 ![A normal day on the network, 2 years in and no hiccups from UniFi](./my-unifi-setup-2-years-in-20.png "A normal day on the network, 2 years in and no hiccups from UniFi")
 
 I would definitely recommend it to anyone who is a little tech savvy. You don't need to be a network expert, but you need to know the basics of how Ethernet works. It's a great fit if you work from home and want a rock solid system, with the flexibility to have multiple access points and to grow. The cameras and security stuff are an add-on. I know UniFi is meant for offices, but it works for a house too.
 
 ### What's next
 
-Ultimately, I might need another access point for the garage. There are some smart lights in the garage that the Wi-Fi doesn't reach as well, and they require 2.4 GHz. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
+The extender works for now, but ultimately, I might need another access point for the garage. The smart lights there require 2.4 GHz, and the Wi-Fi doesn't reach them as well. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
 
 But yeah, that's the main deal! If you have any questions let me know!
