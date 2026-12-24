@@ -99,7 +99,7 @@ Leave out empty and false fields.
 
 ## 4. Links
 
-A link goes on words already in the text.
+A link goes on words already in the text. Links to his own site are full addresses in the source (`https://www.josemunozmatos.com/blog/…`) and short ones in the post (`/blog/…`).
 
 1. **Link the posts he mentions.** Run `node scripts/publish-links.mjs --index` for every published post, and read the draft looking for places where he points to his own writing: "my last home office update", "I wrote about this", "in a previous post", "my setup", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
 2. **Suggest the rest.** Not added until he says yes: up to 5 other links to his posts or pages where the topic clearly matches, official pages for apps, products and people he names (open each one first, never guess an address), and affiliate links.
