@@ -32,7 +32,6 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 - The body text of /about and /uses is in the `pages` collection (`src/content/pages/<slug>/index.md`). /now shows the newest post in the `now` series; /then lists them all.
 - Markdown images with a title (`![alt](./img.jpg "Caption")`) render as a figure with a caption.
 - Photos inside `<div class="photo-grid">` in Markdown become a grid, and inside `<div class="photo-swipe">` a row to swipe through. The rules are at the top of `src/lib/rehype-photo-groups.mjs`; examples are on /styleguide.
-- Photos inside `<div class="photo-grid">` in Markdown become a grid. The rules are at the top of `src/lib/rehype-photo-groups.mjs`; examples are on /styleguide.
 - A line with only `{{slug}}` in a post becomes the card of that product (`src/content/products/<slug>`) or Lego set (set number or slug), and a link in RSS. A code that matches nothing stops the build. Code: `src/lib/cards.ts`, `src/components/PostBody.astro`.
 
 ## Writing
