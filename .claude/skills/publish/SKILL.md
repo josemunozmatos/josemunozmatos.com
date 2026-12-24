@@ -53,7 +53,7 @@ José gives a link, a title or "the post about X". If several match, list them a
 - **`keep`** is what the photo is about, with some room. Cut empty floor, blank wall and half-visible things at the edges.
 - **`ratio`**: landscape photos `3:2`, portrait photos `4:5`, the same for all of a post's photos.
 - **`light`**: a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
-- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never put one in the recipe: that turns the frame off.
+- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never resize or crop one, and never put one in the recipe: that turns the frame off.
 - **`NOT FRAMED` warnings:** look at each one. If it's a diagram, fine. If it's a device screenshot, the copy was resized or cropped, so the frame can't fit: ask José for the original at the top of the staging message. Never stretch it, force a frame on it or stay quiet about it. The post doesn't go live until he sends it or says to leave it without a frame. If something private was blurred, blur the original the same way, without cropping it.
 - **Other screenshots** (part of a window): only `keep`, to trim uneven empty margins.
 - **Diagrams, drawings, GIFs:** not in the recipe.
