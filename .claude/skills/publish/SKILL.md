@@ -72,10 +72,30 @@ First read `~/Developer/josemunozmatos-rebuild/voice.md` (it's only in the main 
 | H1 in the body / H2, H3, H4 | `##` / `##`, `###`, `####` |
 | Table | a Markdown table; numbers aligned right (`---:`); total row in bold |
 | Image, with a caption | `![Alt text](./<slug>-1.jpg "Caption")`. The caption isn't also a paragraph. |
-| Two images side by side | `<div class="image-pair">` … two images … `</div>`, with blank lines inside |
+| 2 or more photos in a row | A photo grid (below) |
 | Callout | `<div class="callout"><div class="callout-icon">👉🏻</div><div class="callout-content">…</div></div>` (with its own emoji) |
 | `{{product name}}` | `{{slug}}` alone on its line, with blank lines around it (see Product cards) |
 | Bookmark card, embedded video | a plain link on its own line |
+
+**Photo grids.** Two or more photos in the source with no text between them become a grid, without asking. It goes by where José put them, not by photos that look alike.
+
+```
+<div class="photo-grid">
+
+![Alt text](./<slug>-1.jpg)
+![Alt text](./<slug>-2.jpg)
+![Alt text](./<slug>-3.jpg)
+
+One caption for the whole group, if there is one.
+
+</div>
+```
+
+- **Sizes:** the photos' shapes decide, with up to 3 in a row. Nothing is cropped, and the order never changes.
+- **Changing it:** if José asks ("make the second one big", "put these two together"), put a blank line between rows. A photo alone in its row is full width.
+- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption, and device screenshots, unless there are exactly two.
+- List every grid in the staging message, so he can change it.
+- Old posts use `<div class="image-pair">` for two images. Don't use it in new ones.
 
 **Alt text.** Every image needs one: a short, plain description of what's in it. Use the source's alt text or caption if it describes the image, otherwise look and write it.
 
