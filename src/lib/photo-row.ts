@@ -15,8 +15,11 @@ export function connectRow(row: HTMLElement, controls: HTMLElement) {
   const start = (photo: HTMLElement) => photo.offsetLeft - photos[0].offsetLeft;
   const end = () => row.scrollWidth - row.clientWidth;
   let current = -1;
+  let width = row.clientWidth;
 
   const update = () => {
+    // Mid-resize the scroll position still belongs to the old width. The ResizeObserver sorts it out.
+    if (row.clientWidth !== width) return;
     // At the end of the row the last photo is the current one, even if it can't reach the left edge.
     const distance = (photo: HTMLElement) => Math.abs(start(photo) - row.scrollLeft);
     const nearest = photos.reduce((best, photo, i) => (distance(photo) < distance(photos[best]) ? i : best), 0);
@@ -41,6 +44,11 @@ export function connectRow(row: HTMLElement, controls: HTMLElement) {
   new ResizeObserver(() => {
     // Nothing to scroll: no arrows needed.
     controls.toggleAttribute('data-fits', end() <= 1);
+    // The row changed width (a phone unfolds or rotates): stay on the same photo.
+    if (row.clientWidth !== width) {
+      width = row.clientWidth;
+      show(current, 'instant');
+    }
     update();
   }).observe(row);
   return { show, go };
