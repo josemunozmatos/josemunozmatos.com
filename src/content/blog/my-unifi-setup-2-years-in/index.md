@@ -86,34 +86,28 @@ Eventually, when I clean this up, I think I would move all the smart hubs to the
 
 The second switch, the big one, sits upstairs in another BESTÅ unit. It's connected to the main one with a 10G link. That spot is like the main hub up there, and everything goes from there to the bedroom and the office.
 
-<div class="photo-grid">
+<div class="photo-swipe">
 
-![The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit](./my-unifi-setup-2-years-in-6.jpg)
-![A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office](./my-unifi-setup-2-years-in-7.jpg)
-
-The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit. A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office
+![The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit](./my-unifi-setup-2-years-in-6.jpg "The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit")
+![A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office](./my-unifi-setup-2-years-in-7.jpg "A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office")
 
 </div>
 
 The Ethernet runs go into regular 2-gang wall boxes, the same kind you'd use for a light switch or an outlet. I bought a Lutron Decora plate with a single opening in the middle, so I could pass the cable through and keep it looking clean.
 
-<div class="photo-grid">
+<div class="photo-swipe">
 
-![One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy](./my-unifi-setup-2-years-in-8.jpg)
-![This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate](./my-unifi-setup-2-years-in-9.jpg)
-
-One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy. This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate
+![One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy](./my-unifi-setup-2-years-in-8.jpg "One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy")
+![This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate](./my-unifi-setup-2-years-in-9.jpg "This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate")
 
 </div>
 
 I also wanted Ethernet right to my workstation, so I have a simple switch at my desk connected to my CalDigit hub. Each time the laptop is connected, I have Ethernet.
 
-<div class="photo-grid">
+<div class="photo-swipe">
 
-![My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet](./my-unifi-setup-2-years-in-10.jpg)
-![The small UniFi switch under the desk that feeds the CalDigit](./my-unifi-setup-2-years-in-11.jpg)
-
-My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet. The small UniFi switch under the desk that feeds the CalDigit
+![My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet](./my-unifi-setup-2-years-in-10.jpg "My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet")
+![The small UniFi switch under the desk that feeds the CalDigit](./my-unifi-setup-2-years-in-11.jpg "The small UniFi switch under the desk that feeds the CalDigit")
 
 </div>
 
@@ -127,23 +121,9 @@ The living room access point is mounted on the side of the BESTÅ, with the cabl
 
 ![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg "The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet")
 
-<div class="photo-grid">
+![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg "The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle")
 
-![The bedroom access point, a UniFi U7 Pro Wall, wired with Ethernet from the upstairs hub](./my-unifi-setup-2-years-in-14.jpg)
-![Up close: it's attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg)
-
-The bedroom access point, a UniFi U7 Pro Wall, wired with Ethernet from the upstairs hub. Up close: it's attached to the wall plate with Command strips, with the Ethernet cable coming through the middle
-
-</div>
-
-<div class="photo-grid">
-
-![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg)
-![Same trick in the office: Decora plate, Ethernet through the middle and Command strips](./my-unifi-setup-2-years-in-17.jpg)
-
-The office access point, behind my LEGO shelf. Same trick in the office: Decora plate, Ethernet through the middle and Command strips
-
-</div>
+![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg "The office access point, behind my LEGO shelf")
 
 ### The full parts list
 
