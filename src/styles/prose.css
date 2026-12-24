@@ -101,6 +101,52 @@
     margin: var(--space-7) 0;
   }
 
+  /* Tables: light lines between rows, no box. Text wraps to fit phones. Align
+     number columns right in the Markdown (---:). Bold the last row's first cell
+     to make it a total. */
+  .prose table {
+    width: 100%;
+    margin: var(--space-7) 0;
+    border-collapse: collapse;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--leading-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .prose :is(th, td) {
+    padding: var(--space-5) var(--space-5) var(--space-5) 0;
+    border-block-end: var(--border-width) solid var(--border-subtle);
+    text-align: start;
+    vertical-align: baseline;
+
+    &:last-child {
+      padding-inline-end: 0;
+    }
+    &[align='right'] {
+      text-align: end;
+    }
+    &[align='center'] {
+      text-align: center;
+    }
+  }
+  .prose th {
+    padding-block-start: 0;
+    border-block-end-color: var(--border-default);
+    color: var(--text-subtle);
+    font-weight: var(--weight-medium);
+  }
+  .prose td:first-child {
+    color: var(--text-default);
+    font-weight: var(--weight-medium);
+  }
+  .prose tbody tr:last-child td {
+    border-block-end: 0;
+  }
+  .prose tbody tr:last-child:has(> td:first-child > strong) td {
+    border-block-start: var(--border-width) solid var(--border-default);
+    color: var(--text-default);
+  }
+
   /* Code blocks (Shiki adds the colors) */
   .prose pre {
     margin: var(--space-8) 0 var(--space-7);
