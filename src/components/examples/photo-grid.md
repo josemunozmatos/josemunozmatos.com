@@ -1,4 +1,4 @@
-Two or more photos in a row in a post become a grid. The photos' shapes decide the sizes, and nothing is cropped.
+Two or more photos in a row in a post become a grid. The photos' shapes decide the sizes, and nothing is cropped. Click a photo to see it full screen.
 
 ### Two photos
 
