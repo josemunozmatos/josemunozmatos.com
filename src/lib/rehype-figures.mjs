@@ -25,7 +25,7 @@ export default function rehypeFigures() {
 }
 
 // Plain text, with [text](url) turned into links.
-function captionChildren(caption) {
+export function captionChildren(caption) {
   const children = [];
   let last = 0;
   for (const m of caption.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
