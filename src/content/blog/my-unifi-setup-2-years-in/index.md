@@ -136,16 +136,16 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 | Gateway | [UniFi Dream Machine SE](https://store.ui.com/us/en/products/udm-se) | 1 | $499 |
 | Main switch | [UniFi Pro Max 24 PoE](https://store.ui.com/us/en/products/usw-pro-max-24-poe) | 1 | $799 |
 | Patch panel | [Rapink 24-port Cat6 pass-through](https://www.newegg.com/p/3C6-005Y-02CC3) | 1 | $75 |
-| Rack | 4U wall-mount rack (Amazon) | 1 | about $72 |
+| Rack | [StarTech 4U desktop open frame rack](https://www.startech.com/en-us/products/rk4od) | 1 | $68 |
 | Battery backup | [CyberPower S175UC](https://www.cyberpowersystems.com/product/ups/battery-backup/s175uc/) | 1 | $130 |
-| Cabinet fan | [AC Infinity AIRPLATE S7](https://acinfinity.com/categories?page=7) | 1 | $50 |
+| Cabinet fan | [AC Infinity AIRPLATE S7](https://acinfinity.com/airplate-s7-quiet-cabinet-cooling-fan-12-with-speed-controller/) | 1 | $50 |
 | Upstairs switch | [UniFi Enterprise 8 PoE](https://store.ui.com/us/en/category/switching-utility/products/usw-enterprise-8-poe) | 1 | $479 |
 | Access points | [UniFi U7 Pro Wall](https://store.ui.com/us/en/category/all-wifi/products/u7-pro-wall) | 3 | $597 |
 | Room switches | [UniFi Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) | 2 | $58 |
 | Small PoE switch | [UniFi Flex](https://store.ui.com/us/en/products/usw-flex) | 1 | $99 |
 | Camera | [UniFi G5 Bullet](https://store.ui.com/us/en/category/all-physical-security/products/uvc-g5-bullet) | 1 | $129 |
 | Ethernet cable | Cat6, 1000 ft ([Monoprice](https://www.monoprice.com/Product?p_id=8102)) | 1 | $230 |
-| **Total** | | | **about $3,217** |
+| **Total** | | | **about $3,213** |
 
 ![Every UniFi device in the house, from the UniFi app](./my-unifi-setup-2-years-in-18.png "Every UniFi device in the house, from the UniFi app")
 
