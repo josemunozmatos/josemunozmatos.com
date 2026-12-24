@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import PageFooter from '../components/PageFooter.astro';
 import PageHeader from '../components/PageHeader.astro';
+import PostBody from '../components/PostBody.astro';
 import RecentlyWatched from '../components/RecentlyWatched.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ogImage from '../assets/site/og-now.png';
@@ -27,7 +28,7 @@ const updated = now.data.date.toLocaleDateString('en-US', { month: 'long', year:
     <p class="updated">Last updated {updated}</p>
   </PageHeader>
   <div class="container prose body">
-    <Content />
+    <PostBody post={now.id}><Content /></PostBody>
   </div>
   <div class="container watched">
     <RecentlyWatched films={films} />

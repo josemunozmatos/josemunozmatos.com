@@ -331,7 +331,7 @@ const films = await recentFilms(3);
           />
           <MediaCard icon href={app.url ?? '#'} title={app.title} image={app.image} summary={app.summary} action={app.linkText} />
           <MediaCard icon href={shortcut.url ?? '#'} title={shortcut.title} image={shortcut.image} summary={shortcut.summary} action={shortcut.linkText} />
-          <MediaCard href={thing.url ?? '#'} title={thing.title} image={thing.image} imageAlt={thing.imageAlt} summary={thing.summary} action={`Buy on ${thing.linkText}`} />
+          <MediaCard href={thing.url ?? '#'} title={thing.title} image={thing.image} imageAlt={thing.imageAlt} summary={thing.summary} action={thing.linkText} />
         </div>
         <div class="sample">
           <h3>Bookmark</h3>
