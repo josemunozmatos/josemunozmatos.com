@@ -92,8 +92,8 @@ One caption for the whole group, if there is one.
 
 - **Sizes:** the photos' shapes decide, with up to 3 in a row. Nothing is cropped, and the order never changes.
 - **Changing it:** if José asks ("make the second one big", "put these two together"), put a blank line between rows. A photo alone in its row is full width.
-- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption, and device screenshots, unless there are exactly two.
-- **Swipe row:** when José wrote `swipe` on its own line above the photos (the word doesn't go in the post), use `<div class="photo-swipe">` with the same content. It's one row with arrows and a counter. If photos show steps in order, like an unboxing, suggest it in the staging message, but don't pick it for him.
+- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption (fine in a swipe row), and device screenshots, unless there are exactly two.
+- **Swipe row:** when José wrote `swipe` on its own line above the photos (the word doesn't go in the post), use `<div class="photo-swipe">` with the same content. It's one row with arrows and a counter. Here each photo can keep its own caption: `![Alt text](./<slug>-1.jpg "Caption")`. If photos show steps in order, like an unboxing, suggest it in the staging message, but don't pick it for him.
 - List every grid and swipe row in the staging message, so he can change it.
 - Old posts use `<div class="image-pair">` for two images. Don't use it in new ones.
 

@@ -214,7 +214,6 @@
     display: flex;
     gap: var(--space-6);
     overflow-x: auto;
-    border-radius: var(--radius-lg);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 
@@ -222,12 +221,15 @@
       scroll-behavior: smooth;
     }
   }
-  .prose .photo-swipe img {
+  .prose .photo-swipe-photos > * {
     flex: none;
     width: calc(100% * var(--share));
-    height: auto;
-    object-fit: cover;
+    margin: 0;
     scroll-snap-align: start;
+  }
+  .prose .photo-swipe img {
+    width: 100%;
+    height: auto;
   }
   .prose .photo-swipe-controls {
     display: flex;
@@ -238,7 +240,7 @@
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
 
-    &[hidden] {
+    &[data-fits] {
       display: none;
     }
   }

@@ -16,11 +16,13 @@
 // The order never changes, and phones keep the same rows.
 //
 // <div class="photo-swipe"> takes the same content and makes one row to swipe through.
-// The photos share a height and the next one always peeks in. The arrows and the
+// The photos share a height and the next one always peeks in. Each photo can have its
+// own caption, ![alt](./post-1.jpg "Caption"), next to or instead of the group's. The arrows and the
 // counter come from photo-swipe.ts, so feed readers just get the photos.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { imageMetadata } from 'astro/assets/utils';
+import { captionChildren } from './rehype-figures.mjs';
 
 const OPEN = /^<div class="photo-(grid|swipe)">$/;
 const CLOSE = /^<\/div>$/;
@@ -42,16 +44,16 @@ export default function rehypePhotoGroups() {
       if (end < 0) throw new Error(`${file.path}: a photo group needs a closing </div> with a blank line above it.`);
       const kind = tree.children[start].value.trim().match(OPEN)[1];
       const { photos, caption } = await readGroup(tree.children.slice(start + 1, end), file);
-      const figure = kind === 'swipe' ? buildSwipe(photos.flat(), caption) : buildGrid(photos, caption);
+      const figure = kind === 'swipe' ? buildSwipe(photos.flat(), caption) : buildGrid(photos, caption, file);
       tree.children.splice(start, end - start + 1, figure);
     }
   };
 }
 
 const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
-const figure = (kind, properties, photos, caption) =>
+const figure = (kind, properties, children, caption) =>
   element('figure', { className: [`photo-${kind}`] }, [
-    element('div', { className: [`photo-${kind}-photos`], ...properties }, photos.map(({ img }) => img)),
+    element('div', { className: [`photo-${kind}-photos`], ...properties }, children),
     ...(caption ? [element('figcaption', {}, caption)] : []),
   ]);
 
@@ -76,31 +78,35 @@ async function readGroup(blocks, file) {
   return { photos, caption };
 }
 
-function buildGrid(photos, caption) {
+function buildGrid(photos, caption, file) {
   // One group: pick the rows. Several: each one is a row.
   const rows = photos.length === 1 ? pickRows(photos[0]) : photos;
   for (const row of rows) {
     for (const { img, ratio } of row) {
       const share = ratio / sum(row);
-      delete img.properties.title;
+      if (img.properties.title) throw new Error(`${file.path}: photos in a photo-grid can't have their own captions. Use one caption for the group, or a photo-swipe.`);
       img.properties.style = `--share:${floor(share)};--gaps:${row.length - 1}`;
       img.properties.sizes = `(max-width: 767px) ${Math.ceil(share * 100)}vw, ${Math.ceil(share * 630)}px`;
     }
   }
 
-  return figure('grid', {}, photos.flat(), caption);
+  return figure('grid', {}, photos.flat().map(({ img }) => img), caption);
 }
 
 function buildSwipe(photos, caption) {
   const height = Math.min(SWIPE_HEIGHT, SWIPE_WIDTH / Math.max(...photos.map(({ ratio }) => ratio)));
-  for (const { img, ratio } of photos) {
+  const items = photos.map(({ img, ratio }) => {
     const share = height * ratio;
+    const text = img.properties.title;
     delete img.properties.title;
-    img.properties.style = `--share:${floor(share)}`;
     img.properties.sizes = `(max-width: 767px) ${Math.ceil(share * 100)}vw, ${Math.ceil(share * 630)}px`;
-  }
+    const style = `--share:${floor(share)}`;
+    return text
+      ? element('figure', { style }, [img, element('figcaption', {}, captionChildren(String(text)))])
+      : element('div', { style }, [img]);
+  });
   // Focusable, so the arrow keys scroll it.
-  return figure('swipe', { tabIndex: 0, role: 'group', ariaLabel: `${photos.length} photos, scroll sideways` }, photos, caption);
+  return figure('swipe', { tabIndex: 0, role: 'group', ariaLabel: `${photos.length} photos, scroll sideways` }, items, caption);
 }
 
 async function measure(img, file) {
