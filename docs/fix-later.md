@@ -1,6 +1,6 @@
 # Fix later
 
-Small things noticed during the rebuild that were left as they are on the live site, so launch changes only where the site lives. Bigger work is in the phases of `docs/site-migration-brief.md`. Check an item off, or delete it, in the pull request that fixes it.
+Small things noticed during the rebuild that were left as they are on the live site, so launch changes only where the site lives. Bigger work is in GitHub issues. Check an item off, or delete it, in the pull request that fixes it.
 
 ## Technical
 
