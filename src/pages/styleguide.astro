@@ -20,6 +20,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import SignOff from '../components/SignOff.astro';
 import TagList from '../components/TagList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content as PhotoGridExamples } from '../components/examples/photo-grid.md';
 import ogImage from '../assets/site/og-styleguide.png';
 import { getPosts } from '../lib/posts';
 import tokensCss from '../styles/tokens.css?raw';
@@ -366,6 +367,11 @@ const films = await recentFilms(3);
         <div class="callout-icon">💡</div>
         <div class="callout-content">A callout, for side notes and tables of contents.</div>
       </div>
+    </section>
+
+    <section aria-labelledby="sg-photo-grid" class="prose">
+      <SectionHeading id="sg-photo-grid">Photo grid</SectionHeading>
+      <PhotoGridExamples />
     </section>
   </div>
 </BaseLayout>
