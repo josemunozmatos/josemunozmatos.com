@@ -1,0 +1,120 @@
+---
+id: "bfb59e8a-a093-4f80-95e7-a9da7071d901"
+title: "My UniFi Setup, 2 Years In"
+date: 2026-12-23
+excerpt: "Today it runs on 3 UniFi access points, Ethernet to every room and a little rack under the TV."
+image: "./my-unifi-setup-2-years-in-1.png"
+imageAlt: "3D view of both floors with the access points, racks and 10G link"
+tags: ["home-project","smart-home","tech"]
+category: "tech"
+---
+
+Two years ago, we moved into our new house in Puerto Rico, and one of the first projects I wanted to tackle was the network. Today it runs on 3 UniFi access points, Ethernet to every room and a little rack under the TV.
+
+My wife and I both work from home full time, so my day is all Zoom calls and meetings, and I need my connection to be rock solid for my job. We’re also home a lot and love watching TV and movies, so having the best network is a priority for us.
+
+In my last home office update, I mentioned that I went full UniFi on the new house. This is that post. I’ll walk you through the planning, the process and the full setup.
+
+## Planning
+
+### Leaving mesh behind
+
+In our apartment we had Google Wifi, a mesh system. It was a small apartment and we had fiber, but we still had connection drops, and the speeds dropped in the bedroom and the office. Houses in Puerto Rico are made of concrete walls, so even small places are hard for the strongest Wi-Fi setups, and the mesh struggled. I also had very little control over it. It was almost a gated system.
+
+So when we moved, I didn’t want another makeshift setup that just makes it work. I wanted something more reliable.
+
+### Finding UniFi
+
+I started by researching mesh systems, because that’s what I knew. Then I stumbled upon UniFi, and it unblocked everything. To me, UniFi is the Apple of Wi-Fi systems. You can customize it however you want, and once it’s set up, it just works. As a designer, I also love how the products are designed, the website and the whole experience.
+
+My biggest sell for UniFi was being able to properly use Ethernet to connect everything. I was also searching for a security system, so the fact that UniFi supported cameras was a plus.
+
+I spent months researching the gear and watched way too many YouTube videos, as you do when starting a new project lol.
+
+### Planning the access points
+
+I used Figma and FigJam to lay out the house, and UniFi’s own planning tool to decide how many access points I needed and where they should go. Because of the concrete walls, I planned to have every access point wired with Ethernet, in the key places where we use our devices.
+
+Originally I planned 1 for each floor, but I added an extra one for the office, just in case, and to make it easier to run a wired connection to my desk. That’s how I ended up with 3: one for the first floor, one for the bedroom and one for the office.
+
+## The process
+
+### Running Ethernet
+
+Wiring everything was the big challenge. I was lucky here. The newer houses in Puerto Rico usually come pre-wired for cable TV in every room, so I could reuse those runs, which go through the entire house. I bought a cable fish (I had no idea these things existed lol) and fished Ethernet through the whole house to every room. I even extended a run to the outside, to where the cable provider comes in. It took me about 2 weeks.
+
+It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: “Hey, do you see it?” Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make makeshift tape tips to get them through. It was a whole thing.
+
+### Building the two racks
+
+The main rack sits in the living room inside an IKEA BESTÅ under the TV, since the house has no network closet. Finding a rack that fit took some searching, and I went with one from Amazon. Because the cabinet is closed, I added a HomeKit temperature sensor and cut a hole in the bottom to fit a fan.
+
+The second spot is upstairs, in the middle room. It has another switch, connected to the main one with a 10G link, and from there it runs to the access points upstairs. I also wanted Ethernet right to my workstation, so I have a simple switch at my desk connected to my CalDigit hub. Each time the laptop is connected, I have Ethernet.
+
+The cable runs came with wall outlets, so I was able to use them to mount the access points.
+
+## The setup tour
+
+### How it all fits together
+
+These diagrams show how everything connects. Side note, I made them with Claude, which is one of the things I like about it.
+
+![3D view of both floors with the access points, racks and 10G link](./my-unifi-setup-2-years-in-1.png)
+
+![Network map from the internet to every device](./my-unifi-setup-2-years-in-2.png)
+
+### The main rack
+
+![The main rack under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
+
+![The fan I cut into the bottom of the cabinet](./my-unifi-setup-2-years-in-4.jpg "The fan I cut into the bottom of the cabinet")
+
+### Still a mess
+
+So here’s my current main rack. I know it’s a mess, but if I waited until I organized it, I would never post it haha. I told myself I’d get it running and organize it later, and it’s been 2 years. The Ethernet cables are fine. It’s the power, the hubs, the bricks, everything.
+
+![Both cabinet bays open, power bricks and all](./my-unifi-setup-2-years-in-5.jpg "Both cabinet bays open, power bricks and all")
+
+### The access points
+
+![The living room access point on the side of the cabinet](./my-unifi-setup-2-years-in-6.jpg "The living room access point on the side of the cabinet")
+
+### The full parts list
+
+This part was very cool. I sent Claude pictures of my rack and screenshots from the UniFi app, and it found each product, the links and the pricing. This would have taken me a lot of time. These are today’s list prices, not what I paid.
+
+| Part | Model | Qty | Price |
+| --- | --- | ---: | ---: |
+| Gateway | [UniFi Dream Machine SE](https://store.ui.com/us/en/products/udm-se) | 1 | $499 |
+| Main switch | [UniFi Pro Max 24 PoE](https://store.ui.com/us/en/products/usw-pro-max-24-poe) | 1 | $799 |
+| Patch panel | [Rapink 24-port Cat6 pass-through](https://www.newegg.com/p/3C6-005Y-02CC3) | 1 | $75 |
+| Rack | 4U wall-mount rack (Amazon) | 1 | about $72 |
+| Battery backup | [CyberPower S175UC](https://www.cyberpowersystems.com/product/ups/battery-backup/s175uc/) | 1 | $130 |
+| Cabinet fan | [AC Infinity AIRPLATE S7](https://acinfinity.com/categories?page=7) | 1 | $50 |
+| Upstairs switch | [UniFi Enterprise 8 PoE](https://store.ui.com/us/en/category/switching-utility/products/usw-enterprise-8-poe) | 1 | $479 |
+| Access points | [UniFi U7 Pro Wall](https://store.ui.com/us/en/category/all-wifi/products/u7-pro-wall) | 3 | $597 |
+| Room switches | [UniFi Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) | 2 | $58 |
+| Small PoE switch | [UniFi Flex](https://store.ui.com/us/en/products/usw-flex) | 1 | $99 |
+| Camera | [UniFi G5 Bullet](https://store.ui.com/us/en/category/all-physical-security/products/uvc-g5-bullet) | 1 | $129 |
+| Ethernet cable | Cat6, 1000 ft ([Monoprice](https://www.monoprice.com/Product?p_id=8102)) | 1 | $230 |
+| **Total** | | | **about $3,217** |
+
+![Every UniFi device in the house](./my-unifi-setup-2-years-in-7.png "Every UniFi device in the house")
+
+![Everything that can be wired, is](./my-unifi-setup-2-years-in-8.png "Everything that can be wired, is")
+
+## Two years in
+
+### How it’s held up
+
+So far, so good. It’s been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
+
+![A normal day on the network](./my-unifi-setup-2-years-in-9.png "A normal day on the network")
+
+I would definitely recommend it to anyone who is a little tech savvy. You don’t need to be a network expert, but you need to know the basics of how Ethernet works. It’s a great fit if you work from home and want a rock solid system, with the flexibility to have multiple access points and to grow. The cameras and security stuff are an add-on. I know UniFi is meant for offices, but it works for a house too.
+
+### What’s next
+
+Ultimately, I might need another access point for the garage. There are some smart lights in the garage that the Wi-Fi doesn’t reach as well, and they require 2.4 GHz. That can be its own chapter. I’m also adding more cameras little by little, so I can write about that later.
+
+But yeah, that’s the main deal! If you have any questions let me know!
