@@ -3,6 +3,7 @@ import { getEntries, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Kudos from '../../components/Kudos.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import PostBody from '../../components/PostBody.astro';
 import PopularPosts from '../../components/PopularPosts.astro';
 import PrevNext from '../../components/PrevNext.astro';
 import SignOff from '../../components/SignOff.astro';
@@ -56,7 +57,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
     }
 
     <div class="container body prose">
-      <Content />
+      <PostBody post={post.id}><Content /></PostBody>
     </div>
 
     <footer class="container">

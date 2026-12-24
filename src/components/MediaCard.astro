@@ -115,8 +115,17 @@ const external = /^https?:/.test(href);
       text-decoration-color: var(--link-underline);
     }
     @container (width < 440px) {
+      /* The button goes under the text, lined up with it */
       .row {
+        --picture: 6rem;
         flex-wrap: wrap;
+      }
+      .row.icon {
+        --picture: var(--space-11);
+      }
+      .row .action {
+        flex-basis: calc(100% - var(--picture) - var(--space-6));
+        margin-inline-start: calc(var(--picture) + var(--space-6));
       }
     }
   }

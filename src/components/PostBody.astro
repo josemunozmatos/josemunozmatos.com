@@ -1,0 +1,14 @@
+---
+// The text of a post, with {{product}} lines turned into cards (see src/lib/cards.ts).
+// Put the post's <Content /> inside.
+import MediaCard from './MediaCard.astro';
+import { splitCards } from '../lib/cards';
+
+interface Props {
+  post: string; // the post's slug, for error messages
+}
+
+const pieces = await splitCards(await Astro.slots.render('default'), Astro.props.post);
+---
+
+{pieces.map((piece) => (typeof piece === 'string' ? <Fragment set:html={piece} /> : <div class="inline-card"><MediaCard {...piece} /></div>))}
