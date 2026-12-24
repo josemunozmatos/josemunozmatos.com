@@ -23,6 +23,8 @@
 //      no metadata at all (no camera, date or GPS).
 // GIFs are copied as they are; videos are listed but not touched.
 //
+// An image that could be a device screenshot but got no frame is in "warnings".
+//
 // --compare writes a before/after picture of every image in the recipe.
 // Prints one line per image, then a JSON report on the last line. "images" has the
 // final file names for the Markdown; "problems" must be empty before publishing.
@@ -100,13 +102,14 @@ async function publishImage(name, n) {
     const { width, height, orientation } = await sharp(original).metadata();
     if (clean.width < Math.min(SHARP_WIDTH, orientation >= 5 ? height : width)) report.warnings.push(`${slug}-${n}: only ${clean.width}px wide after the crop, it may look soft`);
     if (opt.compare) await sideBySide(original, image, join(opt.compare, `${n}.jpg`));
+    await warnUnframed(n, name, path, original);
   } else if (!opt['no-frame'] && !/-raw\./i.test(name)) {
     const framed = await frame(path, original);
     if (framed) {
       image = framed.output;
       ext = '.png'; // the frame has a transparent background
       did.push(framed.did);
-    }
+    } else await warnUnframed(n, name, path, original);
   }
 
   // rotate() applies the camera's orientation. sharp writes no metadata unless asked.
@@ -159,6 +162,24 @@ async function frame(path, original) {
   if (!info?.device || !shapeFits(info) || (await isCameraPhoto(original))) return undefined;
   const res = JSON.parse(execFileSync('frames', ['--json', 'frame', path, '-o', temp], { encoding: 'utf8' }));
   return { output: await readFile(res.output), did: `framed: ${res.device}, ${res.color}` };
+}
+
+// Say so when an image that could be a device screenshot goes out with no frame. A
+// resized or cropped copy (from Notion, a chat…) has a width no device has.
+async function warnUnframed(n, name, path, original) {
+  if (opt['no-frame'] || /-raw\./i.test(name) || (await isCameraPhoto(original))) return;
+  const info = deviceOf(path);
+  const { width, height } = await sharp(original).metadata();
+  if (info?.device && shapeFits(info)) report.warnings.push(`${slug}-${n}: NOT FRAMED, the recipe turned it off. It's a full ${info.device} screenshot: take it out of the recipe`);
+  else if (extname(name).toLowerCase() === '.png') report.warnings.push(`${slug}-${n}: NOT FRAMED, ${width}x${height} is no device's size. If it's a device screenshot, it was resized or cropped: get the original`);
+}
+
+function deviceOf(path) {
+  try {
+    return [JSON.parse(execFileSync('frames', ['--json', 'info', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))].flat()[0];
+  } catch {
+    return undefined; // not a size it knows, or no frames CLI
+  }
 }
 
 // The frames CLI matches on width alone, so a diagram can pass for a device. A

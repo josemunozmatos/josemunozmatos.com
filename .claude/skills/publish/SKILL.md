@@ -53,7 +53,9 @@ José gives a link, a title or "the post about X". If several match, list them a
 - **`keep`** is what the photo is about, with some room. Cut empty floor, blank wall and half-visible things at the edges.
 - **`ratio`**: landscape photos `3:2`, portrait photos `4:5`, the same for all of a post's photos.
 - **`light`**: a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
-- **Screenshots:** only `keep`, to trim uneven empty margins. Leave a full device screenshot out of the recipe, or it won't be framed.
+- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never put one in the recipe: that turns the frame off.
+- **`NOT FRAMED` warnings:** look at each one. If it's a diagram, fine. If it's a device screenshot, the copy was resized or cropped, so the frame can't fit: ask José for the original at the top of the staging message. Never stretch it, force a frame on it or stay quiet about it. The post doesn't go live until he sends it or says to leave it without a frame. If something private was blurred, blur the original the same way, without cropping it.
+- **Other screenshots** (part of a window): only `keep`, to trim uneven empty margins.
 - **Diagrams, drawings, GIFs:** not in the recipe.
 
 Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), leave the image out and tell José.
@@ -93,8 +95,8 @@ One caption for the whole group, if there is one.
 
 - **Sizes:** the photos' shapes decide, with up to 3 in a row. Nothing is cropped, and the order never changes.
 - **Changing it:** if José asks ("make the second one big", "put these two together"), put a blank line between rows. A photo alone in its row is full width.
-- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption (fine in a swipe row), and device screenshots, unless there are exactly two.
-- **Swipe row:** when José wrote `swipe` on its own line above the photos (the word doesn't go in the post), use `<div class="photo-swipe">` with the same content. It's one row with arrows and a counter. Here each photo can keep its own caption: `![Alt text](./<slug>-1.jpg "Caption")`. If photos show steps in order, like an unboxing, suggest it in the staging message, but don't pick it for him.
+- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption (that's a swipe row), and device screenshots, unless there are exactly two.
+- **Swipe row:** when José wrote `swipe` on its own line above the photos (the word doesn't go in the post), or put photos side by side (Notion columns) with a caption each, use `<div class="photo-swipe">` with the same content. It's one row with arrows and a counter. Here each photo can keep its own caption: `![Alt text](./<slug>-1.jpg "Caption")`. If photos show steps in order, like an unboxing, suggest it in the staging message, but don't pick it for him.
 - List every grid and swipe row in the staging message, so he can change it.
 - Old posts use `<div class="image-pair">` for two images. Don't use it in new ones.
 
