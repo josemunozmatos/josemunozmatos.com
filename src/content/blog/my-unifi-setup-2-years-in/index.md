@@ -49,7 +49,7 @@ It was the most difficult part. I knew the old cable lines existed, but I had no
 
 ### Setting up UniFi
 
-After that, I was able to connect everything, and the setup was very easy. This is the most Apple-like part of UniFi, because it's very plug and play. You open everything, connect it and it just works. You don't have to touch any settings, it does everything for you. Of course, you can get more technical if you want to, but you don't need to.
+After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
 
 So here's the full tour.
 
@@ -69,7 +69,7 @@ The main rack sits in the living room inside an IKEA BESTÅ under the TV, since 
 
 ![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
 
-After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras. It also gives me the storage for the recordings and UniFi Protect, their security camera system.
+After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras, the storage for the recordings and UniFi Protect.
 
 {{unifi-dream-machine-se}}
 
@@ -170,9 +170,9 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 
 So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
 
-It's also been much faster. Watching movies, streaming in 4K, work meetings, everything is super fast. And there's basically no dead spot inside the house, not even in the bedroom and the office, which is where the mesh struggled in the apartment.
+It's also been much faster, and the speeds have been unbelievable. Watching movies, streaming in 4K, work meetings, everything is super fast. There's basically no dead spot in the house, including the bedroom and the office.
 
-The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Apart from that, everything has been great.
+The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Apart from that, everything is perfect.
 
 ![A normal day on the network, 2 years in and no hiccups from UniFi](./my-unifi-setup-2-years-in-20.png "A normal day on the network, 2 years in and no hiccups from UniFi")
 
@@ -180,6 +180,6 @@ I would definitely recommend it to anyone who is a little tech savvy. You don't 
 
 ### What's next
 
-The extender works for now, but ultimately, I might need another access point for the garage. The smart lights there require 2.4 GHz, and the Wi-Fi doesn't reach them as well. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
+I have the extender for now, but ultimately, I might need another access point for the garage. The smart lights there require 2.4 GHz, and the Wi-Fi doesn't reach them as well. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
 
 But yeah, that's the main deal! If you have any questions let me know!
