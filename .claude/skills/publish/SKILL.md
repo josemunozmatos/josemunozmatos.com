@@ -74,9 +74,21 @@ First read `~/Developer/josemunozmatos-rebuild/voice.md` (it's only in the main 
 | Image, with a caption | `![Alt text](./<slug>-1.jpg "Caption")`. The caption isn't also a paragraph. |
 | Two images side by side | `<div class="image-pair">` … two images … `</div>`, with blank lines inside |
 | Callout | `<div class="callout"><div class="callout-icon">👉🏻</div><div class="callout-content">…</div></div>` (with its own emoji) |
+| `{{product name}}` | `{{slug}}` alone on its line, with blank lines around it (see Product cards) |
 | Bookmark card, embedded video | a plain link on its own line |
 
 **Alt text.** Every image needs one: a short, plain description of what's in it. Use the source's alt text or caption if it describes the image, otherwise look and write it.
+
+### Product cards
+
+José types `{{product name}}` where he wants a card, and he may type it wrong. It's a request for a card, not a note to self. Match it by meaning to `src/content/products/` (titles and folder names) or, for Lego, `src/content/lego/` (set number or title), and write the exact `{{slug}}`:
+
+- **One clear match**, typos included (`{{aquara dorbell}}` is `aqara-video-doorbell-g4`): use it, and tell him on staging what it matched.
+- **Two could fit, or it's only a bit similar** (another model, another size): never guess. Leave the card out and ask.
+- **Nothing is close:** leave the card out and ask for the store link. Never create a product because a name didn't match.
+- **Create a product only** when nothing matches and José gave a link or said it's new. Look through the list once more first, then make `src/content/products/<slug>/index.md` following the `products` schema: a new UUID as `id`, `title`, `type`, `summary` (one short line, only from the post or the store page), `url` (Amazon: `https://www.amazon.com/dp/<ASIN>`, with the tag if `affiliates.json` has one) and `linkText` ("Buy on Amazon"). Open the link to check it's the right product. For the picture, use José's photo or the maker's, saved as `1-raw.jpg` and run through `publish-images.mjs` into that folder. Show him the new card on staging.
+
+Codes in the source stay as he typed them. The build stops on a code that matches nothing.
 
 ### Metadata
 
@@ -124,7 +136,7 @@ A link goes on words already in the text. Links to his own site are full address
 
 1. Commit `content: publish "<title>"`, push, and open a pull request. In it: the staging link, the frontmatter, every text fix (before → after), notes left out, what was done to each photo, alt text, and links added and suggested.
 2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long branch names get cut; Cloudflare's comment on the pull request has the exact one). Open it, on desktop and phone sizes, and look at the photos, captions, tables and links before sending it.
-3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, what else you picked, and the suggested links.
+3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, each product card and what it matched, what else you picked, and the suggested links.
 
 When he wants changes, make them in the source and the post, push, and look at the page again. If he edited the source himself, read it again and apply the differences. The staging link stays the same.
 
