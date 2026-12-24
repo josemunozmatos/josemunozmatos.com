@@ -14,15 +14,22 @@
 // Photos on lines right after each other: the rows are picked here (up to 3 per row).
 // Blank lines between photos: each group of lines is its own row, as written.
 // The order never changes, and phones keep the same rows.
+//
+// <div class="photo-swipe"> takes the same content and makes one row to swipe through.
+// The photos share a height and the next one always peeks in. The arrows and the
+// counter come from photo-swipe.ts, so feed readers just get the photos.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { imageMetadata } from 'astro/assets/utils';
 
-const OPEN = /^<div class="photo-grid">$/;
+const OPEN = /^<div class="photo-(grid|swipe)">$/;
 const CLOSE = /^<\/div>$/;
 const MAX_PER_ROW = 3;
 // The row height that looks best, as a share of the grid's width (about 300px of 630).
 const IDEAL_HEIGHT = 0.47;
+// Swipe row: the tallest it gets and the widest a photo gets, as shares of the row's width.
+const SWIPE_HEIGHT = 0.75;
+const SWIPE_WIDTH = 0.85;
 
 const isSpace = (node) => node.type === 'text' && !node.value.trim();
 const isRaw = (node, pattern) => node?.type === 'raw' && pattern.test(node.value.trim());
@@ -32,30 +39,44 @@ export default function rehypePhotoGroups() {
     for (let start = 0; start < tree.children.length; start++) {
       if (!isRaw(tree.children[start], OPEN)) continue;
       const end = tree.children.findIndex((node, i) => i > start && isRaw(node, CLOSE));
-      if (end < 0) throw new Error(`${file.path}: a photo-grid needs a closing </div> with a blank line above it.`);
-      const figure = await buildGrid(tree.children.slice(start + 1, end), file);
+      if (end < 0) throw new Error(`${file.path}: a photo group needs a closing </div> with a blank line above it.`);
+      const kind = tree.children[start].value.trim().match(OPEN)[1];
+      const { photos, caption } = await readGroup(tree.children.slice(start + 1, end), file);
+      const figure = kind === 'swipe' ? buildSwipe(photos.flat(), caption) : buildGrid(photos, caption);
       tree.children.splice(start, end - start + 1, figure);
     }
   };
 }
 
-async function buildGrid(blocks, file) {
+const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
+const figure = (kind, properties, photos, caption) =>
+  element('figure', { className: [`photo-${kind}`] }, [
+    element('div', { className: [`photo-${kind}-photos`], ...properties }, photos.map(({ img }) => img)),
+    ...(caption ? [element('figcaption', {}, caption)] : []),
+  ]);
+
+// The photos, in the groups they were written in, and the caption.
+async function readGroup(blocks, file) {
   const groups = [];
   let caption;
   for (const block of blocks.filter((node) => !isSpace(node))) {
     const kids = (block.children ?? []).filter((node) => !isSpace(node) && node.tagName !== 'br');
     if (block.tagName === 'p' && kids.length && kids.every((node) => node.tagName === 'img')) {
-      if (caption) throw new Error(`${file.path}: the caption of a photo-grid goes after its last photo.`);
+      if (caption) throw new Error(`${file.path}: the caption of a photo group goes after its last photo.`);
       groups.push(kids);
     } else if (block.tagName === 'p' && !caption && !kids.some((node) => node.tagName === 'img')) {
       caption = block.children;
     } else {
-      throw new Error(`${file.path}: a photo-grid can only hold photos and one caption paragraph.`);
+      throw new Error(`${file.path}: a photo group can only hold photos and one caption paragraph.`);
     }
   }
-  if (!groups.length) throw new Error(`${file.path}: a photo-grid has no photos.`);
+  if (!groups.length) throw new Error(`${file.path}: a photo group has no photos.`);
 
   const photos = await Promise.all(groups.map((group) => Promise.all(group.map((img) => measure(img, file)))));
+  return { photos, caption };
+}
+
+function buildGrid(photos, caption) {
   // One group: pick the rows. Several: each one is a row.
   const rows = photos.length === 1 ? pickRows(photos[0]) : photos;
   for (const row of rows) {
@@ -67,16 +88,24 @@ async function buildGrid(blocks, file) {
     }
   }
 
-  const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
-  return element('figure', { className: ['photo-grid'] }, [
-    element('div', { className: ['photo-grid-photos'] }, photos.flat().map(({ img }) => img)),
-    ...(caption ? [element('figcaption', {}, caption)] : []),
-  ]);
+  return figure('grid', {}, photos.flat(), caption);
+}
+
+function buildSwipe(photos, caption) {
+  const height = Math.min(SWIPE_HEIGHT, SWIPE_WIDTH / Math.max(...photos.map(({ ratio }) => ratio)));
+  for (const { img, ratio } of photos) {
+    const share = height * ratio;
+    delete img.properties.title;
+    img.properties.style = `--share:${floor(share)}`;
+    img.properties.sizes = `(max-width: 767px) ${Math.ceil(share * 100)}vw, ${Math.ceil(share * 630)}px`;
+  }
+  // Focusable, so the arrow keys scroll it.
+  return figure('swipe', { tabIndex: 0, role: 'group', ariaLabel: `${photos.length} photos, scroll sideways` }, photos, caption);
 }
 
 async function measure(img, file) {
   const src = decodeURI(String(img.properties.src));
-  if (/^(https?:)?\/\//.test(src)) throw new Error(`${file.path}: photo-grid photos must be files in the post's folder (${src}).`);
+  if (/^(https?:)?\/\//.test(src)) throw new Error(`${file.path}: grouped photos must be files in the post's folder (${src}).`);
   const { width, height } = await imageMetadata(await readFile(path.resolve(path.dirname(file.path), src)), src);
   return { img, ratio: width / height };
 }

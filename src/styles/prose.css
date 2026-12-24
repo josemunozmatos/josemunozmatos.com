@@ -207,4 +207,61 @@
     object-fit: cover;
     border-radius: 0;
   }
+
+  /* Swipe row: one row of photos to swipe through (same file as the grid).
+     photo-swipe.ts adds the arrows and the counter. */
+  .prose .photo-swipe-photos {
+    display: flex;
+    gap: var(--space-6);
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+  .prose .photo-swipe img {
+    flex: none;
+    width: calc(100% * var(--share));
+    height: auto;
+    object-fit: cover;
+    scroll-snap-align: start;
+  }
+  .prose .photo-swipe-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+    color: var(--text-subtle);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  .prose .photo-swipe-controls button {
+    display: grid;
+    place-items: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-default);
+    }
+    &[aria-disabled='true'] {
+      background: none;
+      color: var(--text-bullets);
+      cursor: default;
+    }
+  }
 }

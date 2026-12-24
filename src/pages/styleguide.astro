@@ -21,6 +21,7 @@ import SignOff from '../components/SignOff.astro';
 import TagList from '../components/TagList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Content as PhotoGridExamples } from '../components/examples/photo-grid.md';
+import { Content as PhotoSwipeExamples } from '../components/examples/photo-swipe.md';
 import ogImage from '../assets/site/og-styleguide.png';
 import { getPosts } from '../lib/posts';
 import tokensCss from '../styles/tokens.css?raw';
@@ -373,8 +374,17 @@ const films = await recentFilms(3);
       <SectionHeading id="sg-photo-grid">Photo grid</SectionHeading>
       <PhotoGridExamples />
     </section>
+
+    <section aria-labelledby="sg-photo-swipe" class="prose">
+      <SectionHeading id="sg-photo-swipe">Photo swipe</SectionHeading>
+      <PhotoSwipeExamples />
+    </section>
   </div>
 </BaseLayout>
+
+<script>
+  import '../lib/photo-swipe';
+</script>
 
 <style>
   @layer components {
