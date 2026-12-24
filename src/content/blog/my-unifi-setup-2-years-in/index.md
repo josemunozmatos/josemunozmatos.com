@@ -19,13 +19,13 @@ In [my last home office update](/blog/home-office-update-oct-2024-new-home-new-o
 
 ## Planning
 
-### Leaving mesh behind
+### Goodbye mesh
 
 In our apartment we had Google Wifi, a mesh system. It was a small apartment and we had fiber, but we still had connection drops, and the speeds dropped in the bedroom and the office. Houses in Puerto Rico are made of concrete walls, so even small places are hard for the strongest Wi-Fi setups, and the mesh struggled. I also had very little control over it. It was almost a gated system.
 
 So when we moved, I didn't want another makeshift setup that just makes it work. I wanted something more reliable.
 
-### Finding UniFi
+### Why UniFi
 
 I started by researching mesh systems, because that's what I knew. I was considering Google's newer mesh, the Nest Wifi Pro, TP-Link's Deco and even some gaming routers. Then I stumbled upon UniFi, and it unblocked everything. To me, UniFi is the Apple of Wi-Fi systems. You can customize it however you want, and once it's set up, it just works. As a designer, I also love how the products are designed, the website and the whole experience.
 
@@ -41,21 +41,15 @@ Originally I planned 1 for each floor, but I added an extra one for the office, 
 
 ## The process
 
-### Running Ethernet
-
 Wiring everything was the big challenge. I was lucky here. The newer houses in Puerto Rico usually come pre-wired for cable TV in every room, so I could reuse those runs, which go through the entire house. I bought a cable fish (I had no idea these things existed lol) and fished Ethernet through the whole house to every room. I even extended a run to the outside, to where the cable provider comes in. It took me about 2 weeks.
 
 It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make makeshift tape tips to get them through. It was a whole thing.
-
-### Setting up UniFi
 
 After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
 
 So here's the full tour.
 
 ## The setup tour
-
-### How it all fits together
 
 These diagrams show how everything connects.
 
@@ -165,8 +159,6 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 ![All the devices connected with Ethernet. Everything that can be wired, is](./my-unifi-setup-2-years-in-19.png "All the devices connected with Ethernet. Everything that can be wired, is")
 
 ## Two years in
-
-### How it's held up
 
 So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
 
