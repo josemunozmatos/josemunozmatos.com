@@ -1,0 +1,112 @@
+/* Lightbox: a photo full screen (photo-lightbox.ts). Always dark, so the photo stands out. */
+@layer components {
+  .photo-grid-photos img[role='button'],
+  .photo-swipe-photos img[role='button'] {
+    cursor: zoom-in;
+
+    /* Inside the photo: the grid and the swipe row cut off anything outside */
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--space-2));
+    }
+  }
+
+  .lightbox {
+    color-scheme: dark;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+  }
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
+  .lightbox-photos {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+  .lightbox figure {
+    display: grid;
+    flex: none;
+    grid-template-rows: minmax(0, 1fr) auto;
+    place-items: center;
+    gap: var(--space-5);
+    width: 100%;
+    margin: 0;
+    padding-block: var(--space-11) var(--space-7);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .lightbox img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+  .lightbox figcaption {
+    max-width: var(--width-content);
+    padding-inline: var(--gutter);
+    font-size: var(--font-size-sm);
+    line-height: var(--leading-sm);
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  .lightbox-controls {
+    position: absolute;
+    inset-block-start: var(--space-5);
+    inset-inline: var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+    /* Clicks between the buttons reach the photo */
+    pointer-events: none;
+
+    & [data-close] {
+      margin-inline-end: auto;
+    }
+    & :is([data-previous], [data-next]) {
+      order: 1;
+    }
+    &[data-fits] :is([data-previous], [data-next], [data-counter]) {
+      display: none;
+    }
+    & button {
+      display: grid;
+      place-items: center;
+      width: var(--size-control);
+      height: var(--size-control);
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-full);
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+
+      &:hover {
+        background-color: var(--bg-hover);
+        color: var(--text-default);
+      }
+      &[aria-disabled='true'] {
+        background: none;
+        color: var(--text-bullets);
+        cursor: default;
+      }
+    }
+  }
+}

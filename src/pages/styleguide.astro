@@ -25,6 +25,7 @@ import { Content as PhotoSwipeExamples } from '../components/examples/photo-swip
 import ogImage from '../assets/site/og-styleguide.png';
 import { getPosts } from '../lib/posts';
 import tokensCss from '../styles/tokens.css?raw';
+import '../styles/lightbox.css';
 import '../styles/prose.css';
 
 // tokens.css is three layers (base, purpose, component), each starting with a "== n. Name ==" comment.
@@ -384,6 +385,7 @@ const films = await recentFilms(3);
 
 <script>
   import '../lib/photo-swipe';
+  import '../lib/photo-lightbox';
 </script>
 
 <style>

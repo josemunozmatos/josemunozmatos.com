@@ -10,6 +10,7 @@ import TagList from '../../components/TagList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPosts, isoDate, readingTime, type Post } from '../../lib/posts';
 import { site } from '../../lib/site';
+import '../../styles/lightbox.css';
 import '../../styles/prose.css';
 
 export async function getStaticPaths() {
@@ -83,6 +84,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
 
 <script>
   import '../../lib/photo-swipe';
+  import '../../lib/photo-lightbox';
 </script>
 
 <style>
