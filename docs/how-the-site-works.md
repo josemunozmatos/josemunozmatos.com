@@ -52,7 +52,7 @@ Never commit to `main`.
 ## Design
 
 - Figma, in a team project: **JM Design System** (the library: variables, text styles, components, Read me page) and **Screens** (desktop 1440 and phone 390 for each page, plus a 🌙 Dark mode review page).
-- `DESIGN.md` has the design rules; `docs/design-system-audit.md` has the token structure. Read both before touching styles.
+- `DESIGN.md` has the design rules: read it before touching styles. `docs/design-system-audit.md` has the token structure: read it only when changing the tokens or the design system itself.
 
 ## Where the to-do list lives
 

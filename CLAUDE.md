@@ -1,6 +1,12 @@
 # josemunozmatos.com
 
-José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `docs/how-the-site-works.md` for where everything lives (hosting, accounts, Figma, Notion, to-do lists), `docs/site-migration-brief.md` for the plan and phases, and `docs/design-system-audit.md` before touching styles.
+José Muñoz Matos's personal site, moved from Webflow to Astro and live since December 17, 2026. Read `docs/how-the-site-works.md` for where everything lives (hosting, accounts, Figma, Notion, to-do lists).
+
+Open these only when the task needs them, not at the start of every chat:
+
+- `DESIGN.md`: the design rules. Read before changing styles.
+- `docs/design-system-audit.md`: the background on the design system and token structure. Only for changes to the tokens or the design system itself.
+- `docs/site-migration-brief.md`: the rebuild plan, now mostly history. Only for questions about why something was built the way it was.
 
 ## Stack
 
@@ -45,7 +51,7 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 - **Log everything that ships.** A change isn't done until it's in the Notion Site Log (Website Roadmap → Site Log, data source `43ff839e-95fa-81e1-9c7e-000be92aef67`). Right after a merge goes live, without asking: look for the change's row and update it, or create one if there is none. Fill in Status, Type, Size, Area, Built with, Ship date, the pull request in GitHub link, and one plain line in Notes. Status is Shipped, or stays Building while José is still adding to that feature (each finished piece can have its own Shipped row). Then tell José it's logged. If Notion isn't available, say so. Blog posts and other content don't go in.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
 - Before pushing, check `gh auth status`: the personal account `josemunozmatos` must be active, not the Bold work account.
-- Small issues found along the way go in `docs/fix-later.md`; bigger work goes in the brief's phases.
+- Small issues found along the way go in `docs/fix-later.md`; bigger work goes in GitHub issues.
 - Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
 ## Commands
