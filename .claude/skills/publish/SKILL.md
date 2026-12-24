@@ -123,6 +123,11 @@ José doesn't have to fill in any of this. What the source has always wins; Clau
 - In his voice, first person, saying what's really in the post, with the words someone would search for (the product, the place, the project).
 - Nothing the post doesn't say, no repeating the title, no "In this post", no teaser question.
 
+**The featured image** (`image`) goes at the top of the post and in link previews. José always chooses it, so ask in the staging message, without holding the page back:
+
+- **Notion has a cover:** put it on staging and ask if he wants to keep it or add another one.
+- **No cover:** put the best photo from the post on staging, say which one and why, and ask if he wants to keep it, add his own, or set a cover in Notion. The best photo is sharp, landscape, about the topic and good on its own. Skip the image that opens the post, or it shows twice in a row.
+
 **Tags, category and series:** run `node scripts/publish-links.mjs --index` and copy what his closest posts use. Only pick a tag if the post is really about it.
 
 | Field | Value |
@@ -134,8 +139,9 @@ José doesn't have to fill in any of this. What the source has always wins; Clau
 | `date` | Notion "Date Published", else the day it goes live (today for now, see step 7) |
 | `excerpt` | Notion "Summary", else write it |
 | `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. It replaces the summary in the RSS feed. |
-| `image`, `imageAlt` | Notion's cover, else the first image. `showImage: true` for "Show Main Image in Blog Post?" |
-| `showExcerpt`, `featured` | Notion "Show subtitle in blog post?", "Featured in Homepage?". `featured` puts it in the homepage list: if the source doesn't say, leave it off and ask on staging. |
+| `image`, `imageAlt` | The featured image (below). `showImage: true` for "Show Main Image in Blog Post?" |
+| `showExcerpt` | Notion "Show subtitle in blog post?" |
+| `featured` | Always `true`: every post goes in the homepage list unless José says no. An unchecked "Featured in Homepage?" in Notion is not a no. It also shows the featured image at the top of the post. |
 | `tags` | Notion Tags, else 1–4 from `src/content/tags/` that aren't `draft: true`. A new tag needs José's OK. |
 | `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
 | `designPost` | Only if José says so |
