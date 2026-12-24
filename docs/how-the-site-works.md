@@ -52,19 +52,21 @@ Never commit to `main`.
 ## Design
 
 - Figma, in a team project: **JM Design System** (the library: variables, text styles, components, Read me page) and **Screens** (desktop 1440 and phone 390 for each page, plus a 🌙 Dark mode review page).
-- `DESIGN.md` has the design rules; `docs/design-system-audit.md` has the token structure. Read both before touching styles.
+- `DESIGN.md` has the design rules: read it before touching styles. `docs/design-system-audit.md` has the token structure: read it only when changing the tokens or the design system itself.
 
 ## Where the to-do list lives
 
 - **GitHub issues** in the repo are the working list: labeled `wrap-up`, `new`, `priority` and `later`. Pull requests close them with `Closes #N`.
 - **Notion → Website Roadmap → Site Log** is the overview and the changelog. Views: 🗺️ Roadmap (Now, Next, Later), 💡 Backlog (no timing yet), 🧾 Changelog (shipped, newest first). Fields: Change, Status (Idea, Building, Shipped, Dropped), Type (Feature, Improvement, Fix, Tweak), Size (S, M, L), When, Area, Built with, Ship date, GitHub link, Notes. Blog posts don't go here, only changes to the site.
-- **Keep the two in step:** a new issue gets a Site Log row (Status Idea, GitHub link to the issue). When work starts, set Building. When the pull request merges, set Shipped, the Ship date and the GitHub link to the pull request. Work done outside GitHub (Cloudflare, Figma) still gets a Shipped row.
+- **Keep the two in step:** a new issue gets a Site Log row (Status Idea, GitHub link to the issue). When work starts, set Building. When it goes live, update the row or create it (the rule is in `CLAUDE.md`, How we work). Work done outside GitHub (Cloudflare, Figma) still gets a Shipped row.
 - **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a Site Log row if something got slower.
 - The older **Website Backlog** on the same Notion page is José's 2023 list from the Webflow days. Don't add to it.
 
-## Publishing (planned, issue #35)
+## Publishing a blog post
 
-José writes in Craft (or Notion). A publish command reads the draft, fixes grammar and spelling only (voice from `voice.md`), downloads and shrinks the images, writes the post into `src/content/blog/<slug>/`, builds, and opens a pull request with a preview. Details in the brief's "How publishing works after launch" section. A visual editor (Pages CMS, #43) comes after.
+Say "publish" (or `/publish`) with a Notion, Craft or Claude doc link, a post title or a folder. The steps: read → photos → write → links → check → staging → José looks → live. They're written in one place, `.claude/skills/publish/SKILL.md`.
+
+It uses two scripts: `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS; the photo math is in `publish-photos.mjs`) and `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
 ## Things that are easy to get wrong
 

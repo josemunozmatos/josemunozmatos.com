@@ -101,6 +101,14 @@
     margin: var(--space-7) 0;
   }
 
+  /* Product cards ({{product}} lines) */
+  .prose .inline-card {
+    margin: var(--space-7) 0;
+  }
+  .prose .inline-card img {
+    border-radius: var(--radius-md);
+  }
+
   /* Tables: light lines between rows, no box. Text wraps to fit phones. Align
      number columns right in the Markdown (---:). Bold the last row's first cell
      to make it a total. */
@@ -235,6 +243,83 @@
   @container (width < 440px) {
     .prose .image-pair {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* Photo grid: photos in a row share a height (rehype-photo-groups.mjs works
+     out each one's share of the width). */
+  .prose .photo-grid-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  .prose .photo-grid img {
+    width: calc((100% - var(--gaps) * var(--space-2)) * var(--share));
+    height: auto;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  /* Swipe row: one row of photos to swipe through (same file as the grid).
+     photo-swipe.ts adds the arrows and the counter. */
+  .prose .photo-swipe-photos {
+    display: flex;
+    gap: var(--space-6);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+  .prose .photo-swipe-photos > * {
+    flex: none;
+    width: calc(100% * var(--share));
+    margin: 0;
+    scroll-snap-align: start;
+    /* Same as the page: accessibility checks can't see what's behind a photo that's scrolled out */
+    background-color: var(--bg-page);
+  }
+  .prose .photo-swipe img {
+    width: 100%;
+    height: auto;
+  }
+  .prose .photo-swipe-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+    color: var(--text-subtle);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+
+    &[data-fits] {
+      display: none;
+    }
+  }
+  .prose .photo-swipe-controls button {
+    display: grid;
+    place-items: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-default);
+    }
+    &[aria-disabled='true'] {
+      background: none;
+      color: var(--text-bullets);
+      cursor: default;
     }
   }
 }

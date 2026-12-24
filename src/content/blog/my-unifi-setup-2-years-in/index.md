@@ -54,15 +54,15 @@ After that, I was able to connect everything, so here's the full tour.
 
 These diagrams show how everything connects.
 
-![3D view of both floors with the access points, racks and 10G link](./my-unifi-setup-2-years-in-1.png "3D view of the network, made with Claude")
+![3D view of both floors with the access points, racks and 10G link](./my-unifi-setup-2-years-in-1.png "3D view of the whole network, from the main rack under the TV to the 3 access points, made with Claude")
 
-![Network map from the internet to every device](./my-unifi-setup-2-years-in-2.png "Network map, made with Claude")
+![Network map from the internet to every device](./my-unifi-setup-2-years-in-2.png "Network map showing how everything connects, made with Claude")
 
 ### The main rack
 
 The main rack sits in the living room inside an IKEA BESTÅ under the TV, since the house has no network closet. Finding a rack that fit took some searching, and I went with one from Amazon.
 
-![The main rack under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
+![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
 
 After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras.
 
@@ -70,13 +70,13 @@ I also got the biggest UPS battery available to make sure there are no hiccups. 
 
 Because the cabinet is closed, I added a HomeKit temperature sensor and cut a hole in the bottom to fit a fan.
 
-![The fan I cut into the bottom of the cabinet](./my-unifi-setup-2-years-in-4.jpg "The fan I cut into the bottom of the cabinet")
+![The cabinet is closed, so I cut a hole in the bottom to fit this fan and keep the air moving](./my-unifi-setup-2-years-in-4.jpg "The cabinet is closed, so I cut a hole in the bottom to fit this fan and keep the air moving")
 
 ### Still a mess
 
 So here's my current main rack. I know it's a mess, but if I waited until I organized it, I would never post it haha. I told myself I'd get it running and organize it later, and it's been 2 years. The Ethernet cables are fine. It's the power, the hubs, the bricks, everything.
 
-![Both cabinet bays open, power bricks and all](./my-unifi-setup-2-years-in-5.jpg "Both cabinet bays open, power bricks and all")
+![The main rack with both cabinet doors open, power bricks, smart hubs and all. 2 years later and it's still a mess](./my-unifi-setup-2-years-in-5.jpg "The main rack with both cabinet doors open, power bricks, smart hubs and all. 2 years later and it's still a mess")
 
 To the left I have most of the power bricks for all of the smart hubs I have. I had to cut holes between each BESTÅ unit so I can pass the cables through easily.
 
@@ -84,15 +84,66 @@ Eventually, when I clean this up, I think I would move all the smart hubs to the
 
 ### Upstairs and my desk
 
-My second rack is upstairs, in the middle room. It has another switch, connected to the main one with a 10G link, and from there it runs to the access points upstairs.
+The second switch, the big one, sits upstairs in another BESTÅ unit. It's connected to the main one with a 10G link. That spot is like the main hub up there, and everything goes from there to the bedroom and the office.
+
+<div class="photo-grid">
+
+![The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit](./my-unifi-setup-2-years-in-6.jpg)
+![A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office](./my-unifi-setup-2-years-in-7.jpg)
+
+The upstairs hub: a UniFi Enterprise 8 PoE switch inside another BESTÅ unit. A closer look at the Enterprise 8 PoE. It links to the main rack at 10G and feeds the bedroom and the office
+
+</div>
+
+The Ethernet runs go into regular 2-gang wall boxes, the same kind you'd use for a light switch or an outlet. I bought a Lutron Decora plate with a single opening in the middle, so I could pass the cable through and keep it looking clean.
+
+<div class="photo-grid">
+
+![One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy](./my-unifi-setup-2-years-in-8.jpg)
+![This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate](./my-unifi-setup-2-years-in-9.jpg)
+
+One of the Ethernet runs going into a regular 2-gang wall box, with a cable channel to keep it tidy. This is the run that goes from the upstairs hub to the bedroom, with the cable passing through the wall plate
+
+</div>
 
 I also wanted Ethernet right to my workstation, so I have a simple switch at my desk connected to my CalDigit hub. Each time the laptop is connected, I have Ethernet.
 
+<div class="photo-grid">
+
+![My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet](./my-unifi-setup-2-years-in-10.jpg)
+![The small UniFi switch under the desk that feeds the CalDigit](./my-unifi-setup-2-years-in-11.jpg)
+
+My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet. The small UniFi switch under the desk that feeds the CalDigit
+
+</div>
+
+There's another small switch in a drawer in my bedroom, and that one is a mess too haha but it gives Ethernet to our Apple TV and our Lutron and IKEA smart hubs.
+
+![The messy drawer in my bedroom where the other small switch lives](./my-unifi-setup-2-years-in-12.jpg "The messy drawer in my bedroom where the other small switch lives")
+
 ### The access points
 
-The living room access point is mounted on the side of the BESTÅ, with the cable going through a grommet. For the bedroom and the office, the cable runs came with wall outlets, so I was able to use them to mount the access points.
+The living room access point is mounted on the side of the BESTÅ, with the cable going through a grommet. For the bedroom and the office, the cable comes out of those same 2-gang wall boxes. I passed it through the Decora plate, then used Command strips to attach the access point to the plate, so it looks as sleek as possible.
 
-![The living room access point on the side of the cabinet](./my-unifi-setup-2-years-in-6.jpg "The living room access point on the side of the cabinet")
+![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg "The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet")
+
+<div class="photo-grid">
+
+![The bedroom access point, a UniFi U7 Pro Wall, wired with Ethernet from the upstairs hub](./my-unifi-setup-2-years-in-14.jpg)
+![Up close: it's attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg)
+
+The bedroom access point, a UniFi U7 Pro Wall, wired with Ethernet from the upstairs hub. Up close: it's attached to the wall plate with Command strips, with the Ethernet cable coming through the middle
+
+</div>
+
+<div class="photo-grid">
+
+![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg)
+![Same trick in the office: Decora plate, Ethernet through the middle and Command strips](./my-unifi-setup-2-years-in-17.jpg)
+
+The office access point, behind my LEGO shelf. Same trick in the office: Decora plate, Ethernet through the middle and Command strips
+
+</div>
 
 ### The full parts list
 
@@ -114,9 +165,9 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 | Ethernet cable | Cat6, 1000 ft ([Monoprice](https://www.monoprice.com/Product?p_id=8102)) | 1 | $230 |
 | **Total** | | | **about $3,217** |
 
-![Every UniFi device in the house](./my-unifi-setup-2-years-in-7.png "Every UniFi device in the house")
+![Every UniFi device in the house, from the UniFi app](./my-unifi-setup-2-years-in-18.png "Every UniFi device in the house, from the UniFi app")
 
-![Everything that can be wired, is](./my-unifi-setup-2-years-in-8.png "Everything that can be wired, is")
+![All the devices connected with Ethernet. Everything that can be wired, is](./my-unifi-setup-2-years-in-19.png "All the devices connected with Ethernet. Everything that can be wired, is")
 
 ## Two years in
 
@@ -124,7 +175,7 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 
 So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
 
-![A normal day on the network](./my-unifi-setup-2-years-in-9.png "A normal day on the network")
+![A normal day on the network, 2 years in and no hiccups from UniFi](./my-unifi-setup-2-years-in-20.png "A normal day on the network, 2 years in and no hiccups from UniFi")
 
 I would definitely recommend it to anyone who is a little tech savvy. You don't need to be a network expert, but you need to know the basics of how Ethernet works. It's a great fit if you work from home and want a rock solid system, with the flexibility to have multiple access points and to grow. The cameras and security stuff are an add-on. I know UniFi is meant for offices, but it works for a house too.
 

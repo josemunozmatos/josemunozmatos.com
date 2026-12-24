@@ -1,6 +1,12 @@
 # josemunozmatos.com
 
-José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `docs/how-the-site-works.md` for where everything lives (hosting, accounts, Figma, Notion, to-do lists), `docs/site-migration-brief.md` for the plan and phases, and `docs/design-system-audit.md` before touching styles.
+José Muñoz Matos's personal site, moved from Webflow to Astro and live since December 17, 2026. Read `docs/how-the-site-works.md` for where everything lives (hosting, accounts, Figma, Notion, to-do lists).
+
+Open these only when the task needs them, not at the start of every chat:
+
+- `DESIGN.md`: the design rules. Read before changing styles.
+- `docs/design-system-audit.md`: the background on the design system and token structure. Only for changes to the tokens or the design system itself.
+- `docs/site-migration-brief.md`: the rebuild plan, now mostly history. Only for questions about why something was built the way it was.
 
 ## Stack
 
@@ -31,18 +37,21 @@ José Muñoz Matos's personal site, being rebuilt from Webflow to Astro. Read `d
 - Styles take every color, size, space, radius, line height and duration from a token in `tokens.css`. Only fixed component dimensions (like an avatar's width) and em-based text details (underline offset) are written as raw values.
 - The body text of /about and /uses is in the `pages` collection (`src/content/pages/<slug>/index.md`). /now shows the newest post in the `now` series; /then lists them all.
 - Markdown images with a title (`![alt](./img.jpg "Caption")`) render as a figure with a caption.
+- Photos inside `<div class="photo-grid">` in Markdown become a grid, and inside `<div class="photo-swipe">` a row to swipe through. Photos in both open full screen (`src/lib/photo-lightbox.ts`). The rules are at the top of `src/lib/rehype-photo-groups.mjs`; examples are on /styleguide.
+- A line with only `{{slug}}` in a post becomes the card of that product (`src/content/products/<slug>`) or Lego set (set number or slug), and a link in RSS. A code that matches nothing stops the build. Code: `src/lib/cards.ts`, `src/components/PostBody.astro`.
 
 ## Writing
 
-Anything José writes as himself follows `voice.md` in this folder. For publishing posts, fix grammar and spelling only; never change structure, voice or tone.
+Anything José writes as himself follows `voice.md` in this folder. To publish a post, follow `.claude/skills/publish/SKILL.md`: fix grammar and spelling only; never change structure, voice or tone.
 
 ## How we work
 
 - Never commit to `main`. Every change is a branch, a pull request with a preview link, then a merge after José approves.
 - Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
+- **Log everything that ships.** A change isn't done until it's in the Notion Site Log (Website Roadmap → Site Log, data source `43ff839e-95fa-81e1-9c7e-000be92aef67`). Right after a merge goes live, without asking: look for the change's row and update it, or create one if there is none. Fill in Status, Type, Size, Area, Built with, Ship date, the pull request in GitHub link, and one plain line in Notes. Status is Shipped, or stays Building while José is still adding to that feature (each finished piece can have its own Shipped row). Then tell José it's logged. If Notion isn't available, say so. Blog posts and other content don't go in.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
 - Before pushing, check `gh auth status`: the personal account `josemunozmatos` must be active, not the Bold work account.
-- Small issues found along the way go in `docs/fix-later.md`; bigger work goes in the brief's phases.
+- Small issues found along the way go in `docs/fix-later.md`; bigger work goes in GitHub issues.
 - Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
 ## Commands
