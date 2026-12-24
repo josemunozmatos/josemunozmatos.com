@@ -1,137 +1,169 @@
-// Get a post's images ready for the site, in one run. Used by the publish
+// Turn a post's original images into the ones on the site. Used by the publish
 // command (.claude/skills/publish/SKILL.md).
 //
-//   node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame] [--prepare]
+//   node scripts/publish-images.mjs <originals folder> <post folder>
+//     [--download urls.json] [--recipe recipe.json] [--compare folder] [--no-frame]
 //
-// Steps, in this order (the order matters):
-//   1. --download: fetch each URL in urls.json (a JSON array, in post order) into
-//      the folder as <slug>-1.jpg, <slug>-2.png… The real file type decides the
-//      extension. Craft and Notion links expire, so run this right away.
-//   2. HEIC photos become JPEG (macOS sips), because browsers can't show HEIC.
-//   3. Device screenshots get an Apple device frame (frames CLI). Only unedited
-//      screenshots match a device's size and shape, so this runs before any resizing. A file
-//      whose name ends in -raw is left unframed. Camera photos are never framed.
-//   4. Every image is turned upright, shrunk to 2400px at most on its long
-//      side, and saved with no metadata at all (no camera, date or GPS).
-//   --prepare stops after step 2, so the photos can be looked at and cleaned up
-//   (scripts/publish-photos.mjs) at full size. Then run this again without it.
-//   GIFs are left as they are (resizing would break the animation); videos are
-//   listed but not touched.
+// The originals are named by their place in the post (1.jpg, 2.png, 3-raw.png…)
+// and stay outside the repo. They are only read, never changed, so this can be
+// run again after any change and always starts from the best quality. The results
+// go to the post folder as <slug>-1.jpg, <slug>-2.png…, replacing earlier ones.
 //
-// Prints one line per image, then a JSON report on the last line: renamed
-// files (update the Markdown to match), framed files, sizes, and problems.
+// --download fetches each URL in urls.json (a JSON array, in post order) into the
+// originals folder first. Craft and Notion links expire, so do it right away.
+//
+// Then each image goes through these steps:
+//   1. HEIC becomes JPEG (macOS sips), because browsers can't show HEIC.
+//   2. If the recipe has it: straighten, crop, brighten. recipe.json is
+//      { "3": { "straighten": […], "keep": […], "ratio": "3:2", "light": true } },
+//      by image number; scripts/publish-photos.mjs explains the fields.
+//   3. If not, and it's an unedited device screenshot: an Apple device frame
+//      (frames CLI). Not camera photos, and not files named <number>-raw.
+//   4. Turned upright, shrunk to 2400px at most on the long side, and saved with
+//      no metadata at all (no camera, date or GPS).
+// GIFs are copied as they are; videos are listed but not touched.
+//
+// --compare writes a before/after picture of every image in the recipe.
+// Prints one line per image, then a JSON report on the last line. "images" has the
+// final file names for the Markdown; "problems" must be empty before publishing.
 
 import { execFileSync } from 'node:child_process';
-import { readdir, readFile, rename, rm, writeFile, mkdtemp } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, extname, join } from 'node:path';
+import { basename, extname, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import sharp from 'sharp';
+import { cleanPhoto } from './publish-photos.mjs';
 
 const MAX = 2400;
-const args = process.argv.slice(2);
-const dir = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--download' && args[args.indexOf(a) - 1] !== '--slug');
-const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-if (!dir) {
-  console.error('Usage: node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame] [--prepare]');
+const SHARP_WIDTH = 1260; // the post column (630px) on a sharp screen
+const STILLS = ['.jpg', '.jpeg', '.png', '.webp'];
+const TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/heic': '.heic', 'image/heif': '.heic', 'video/mp4': '.mp4', 'video/quicktime': '.mov' };
+
+const { values: opt, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { download: { type: 'string' }, recipe: { type: 'string' }, compare: { type: 'string' }, 'no-frame': { type: 'boolean' } },
+});
+const [originals, post] = positionals.map((p) => resolve(p));
+if (!post || originals === post) {
+  console.error('Usage: node scripts/publish-images.mjs <originals folder> <post folder> [--download urls.json] [--recipe recipe.json] [--compare folder] [--no-frame]');
   process.exit(1);
 }
-const slug = opt('--slug') ?? basename(dir);
-const report = { downloaded: [], renamed: [], framed: [], notFramed: [], images: [], skipped: [], problems: [] };
+const slug = basename(post);
+const report = { images: [], warnings: [], problems: [] };
+const temp = await mkdtemp(join(tmpdir(), 'publish-images-'));
+for (const dir of [originals, post, opt.compare]) if (dir) await mkdir(dir, { recursive: true });
 
-// 1. Download
-const TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/heic': '.heic', 'image/heif': '.heic', 'video/mp4': '.mp4', 'video/quicktime': '.mov' };
-if (opt('--download')) {
-  const urls = JSON.parse(await readFile(opt('--download'), 'utf8'));
+if (opt.download) await download(JSON.parse(await readFile(opt.download, 'utf8')));
+
+const recipe = opt.recipe ? JSON.parse(await readFile(opt.recipe, 'utf8')) : {};
+const files = (await readdir(originals)).filter((n) => !n.startsWith('.')).sort((a, b) => parseInt(a) - parseInt(b));
+const numbers = files.map((n) => n.match(/^(\d+)(-raw)?\.\w+$/i)?.[1]);
+for (const n of Object.keys(recipe)) if (!numbers.includes(n)) report.problems.push(`The recipe has "${n}", but there is no original with that number`);
+for (const [i, name] of files.entries()) {
+  try {
+    if (!numbers[i]) throw new Error('name it by its place in the post, like 3.jpg or 3-raw.png');
+    if (numbers.indexOf(numbers[i]) !== i) throw new Error(`there are two originals numbered ${numbers[i]}`);
+    await publishImage(name, numbers[i]);
+  } catch (e) {
+    report.problems.push(`${name}: ${e.message.split('\n')[0]}`);
+  }
+}
+await rm(temp, { recursive: true, force: true });
+console.log(JSON.stringify(report));
+process.exitCode = report.problems.length ? 1 : 0;
+
+async function publishImage(name, n) {
+  let path = join(originals, name);
+  let ext = extname(name).toLowerCase();
+  if (['.mp4', '.mov', '.m4v'].includes(ext)) throw new Error('video: not handled, ask José');
+  if (ext === '.gif') {
+    if (recipe[n]) throw new Error('a GIF can\'t be edited, take it out of the recipe');
+    return save(n, ext, await readFile(path), ['GIF left as is']);
+  }
+  const did = [];
+
+  if (['.heic', '.heif'].includes(ext)) {
+    path = join(temp, `${n}.jpg`);
+    execFileSync('sips', ['-s', 'format', 'jpeg', join(originals, name), '--out', path], { stdio: 'ignore' });
+    ext = '.jpg';
+    did.push('HEIC to JPEG');
+  }
+  if (!STILLS.includes(ext)) throw new Error('not an image the site can show');
+
+  const original = await readFile(path);
+  let image = original;
+  if (recipe[n]) {
+    const clean = await cleanPhoto(original, recipe[n]);
+    image = clean.output;
+    did.push(clean.did);
+    const { width, height, orientation } = await sharp(original).metadata();
+    if (clean.width < Math.min(SHARP_WIDTH, orientation >= 5 ? height : width)) report.warnings.push(`${slug}-${n}: only ${clean.width}px wide after the crop, it may look soft`);
+    if (opt.compare) await sideBySide(original, image, join(opt.compare, `${n}.jpg`));
+  } else if (!opt['no-frame'] && !/-raw\./i.test(name)) {
+    const framed = await frame(path, original);
+    if (framed) {
+      image = framed.output;
+      ext = '.png'; // the frame has a transparent background
+      did.push(framed.did);
+    }
+  }
+
+  // rotate() applies the camera's orientation. sharp writes no metadata unless asked.
+  let final = sharp(image).rotate().resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true });
+  if (ext === '.png') final = final.png({ compressionLevel: 9 });
+  else if (ext === '.webp') final = final.webp({ quality: 85 });
+  else final = final.jpeg({ quality: 85, mozjpeg: true });
+  await save(n, ext, await final.toBuffer(), did);
+}
+
+async function save(n, ext, output, did) {
+  // An earlier run may have saved this image as another type.
+  for (const old of await readdir(post)) if (old.startsWith(`${slug}-${n}.`)) await rm(join(post, old));
+  const file = `${slug}-${n}${ext}`;
+  await writeFile(join(post, file), output);
+  const { width, height, exif, xmp, iptc } = await sharp(output).metadata();
+  const kb = Math.round(output.length / 1024);
+  if (ext !== '.gif' && (exif || xmp || iptc)) report.problems.push(`${file}: metadata is still in the file`);
+  if (kb > 1500) report.problems.push(`${file}: still ${kb} KB, check it`);
+  report.images.push({ file, size: `${width}x${height}`, kb, did });
+  console.log(`${file}: ${width}x${height}, ${kb} KB${did.length ? ` (${did.join(', ')})` : ''}`);
+}
+
+async function download(urls) {
   for (const [i, url] of urls.entries()) {
     try {
       const res = await fetch(url, { redirect: 'follow' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = Buffer.from(await res.arrayBuffer());
+      const data = Buffer.from(await res.arrayBuffer());
       const type = (res.headers.get('content-type') ?? '').split(';')[0].trim();
-      const ext = TYPES[type] ?? (await sniff(buf));
+      const ext = TYPES[type] ?? { jpeg: '.jpg', png: '.png', webp: '.webp', gif: '.gif', heif: '.heic' }[(await sharp(data).metadata().catch(() => ({}))).format];
       if (!ext) throw new Error(`unknown file type "${type}"`);
-      const name = `${slug}-${i + 1}${ext}`;
-      await writeFile(join(dir, name), buf);
-      report.downloaded.push({ n: i + 1, url, file: name });
-      console.log(`downloaded ${name}`);
+      await writeFile(join(originals, `${i + 1}${ext}`), data);
     } catch (e) {
-      report.problems.push(`Image ${i + 1} (${url}) did not download: ${e.message}`);
+      report.problems.push(`Image ${i + 1} did not download: ${e.message}`);
     }
   }
 }
 
-async function sniff(buf) {
+// Put an unedited device screenshot in its device's frame; nothing for the rest.
+async function frame(path, original) {
+  let info;
   try {
-    const { format } = await sharp(buf).metadata();
-    return { jpeg: '.jpg', png: '.png', webp: '.webp', gif: '.gif', heif: '.heic' }[format];
-  } catch {
+    info = [JSON.parse(execFileSync('frames', ['--json', 'info', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))].flat()[0];
+  } catch (e) {
+    if (e.code !== 'ENOENT') return undefined; // not a size it knows
+    if (!report.warnings.includes('Framing skipped: the frames CLI is missing')) report.warnings.push('Framing skipped: the frames CLI is missing');
     return undefined;
   }
+  if (!info?.device || !shapeFits(info) || (await isCameraPhoto(original))) return undefined;
+  const res = JSON.parse(execFileSync('frames', ['--json', 'frame', path, '-o', temp], { encoding: 'utf8' }));
+  return { output: await readFile(res.output), did: `framed: ${res.device}, ${res.color}` };
 }
 
-// 2. HEIC to JPEG
-for (const name of await readdir(dir)) {
-  if (!['.heic', '.heif'].includes(extname(name).toLowerCase())) continue;
-  const jpg = name.replace(/\.(heic|heif)$/i, '.jpg');
-  try {
-    execFileSync('sips', ['-s', 'format', 'jpeg', join(dir, name), '--out', join(dir, jpg)], { stdio: 'ignore' });
-    await rm(join(dir, name));
-    report.renamed.push({ from: name, to: jpg, why: 'HEIC to JPEG' });
-  } catch {
-    report.problems.push(`${name}: could not convert HEIC to JPEG`);
-  }
-}
-
-if (args.includes('--prepare')) {
-  console.log(JSON.stringify(report));
-  process.exit(0);
-}
-
-// 3. Frame device screenshots
-const stills = async () => (await readdir(dir)).filter((n) => ['.jpg', '.jpeg', '.png', '.webp'].includes(extname(n).toLowerCase())).sort(byNumber);
-if (!args.includes('--no-frame')) {
-  let info = [];
-  try {
-    const files = (await stills()).map((n) => join(dir, n));
-    if (files.length) info = [JSON.parse(execFileSync('frames', ['--json', 'info', ...files], { encoding: 'utf8' }))].flat();
-  } catch (e) {
-    report.problems.push(`Framing skipped: the frames CLI is missing or failed (${e.message.split('\n')[0]})`);
-  }
-  const out = await mkdtemp(join(tmpdir(), 'frames-'));
-  for (const item of info) {
-    const name = basename(item.file);
-    if (!item.device) continue;
-    const stem = name.slice(0, -extname(name).length);
-    if (/-raw$/i.test(stem)) {
-      report.notFramed.push({ file: name, why: 'name ends in -raw' });
-      continue;
-    }
-    if (!shapeFits(item)) {
-      report.notFramed.push({ file: name, why: `as wide as ${item.device}, but not its shape` });
-      continue;
-    }
-    if (await isCameraPhoto(join(dir, name))) {
-      report.notFramed.push({ file: name, why: `camera photo that happens to match ${item.device}` });
-      continue;
-    }
-    try {
-      const res = JSON.parse(execFileSync('frames', ['--json', 'frame', join(dir, name), '-o', out], { encoding: 'utf8' }));
-      const png = `${stem}.png`;
-      await rm(join(dir, name));
-      await rename(res.output, join(dir, png));
-      report.framed.push({ file: png, device: res.device, color: res.color });
-      if (png !== name) report.renamed.push({ from: name, to: png, why: 'framed (transparent PNG)' });
-      console.log(`framed ${png} (${res.device}, ${res.color})`);
-    } catch (e) {
-      report.problems.push(`${name}: framing failed (${e.message.split('\n')[0]})`);
-    }
-  }
-  await rm(out, { recursive: true, force: true });
-}
-
-// The frames CLI matches on width alone, so a diagram or a cropped photo can pass
-// for a device. A real screenshot also has the screen's shape (long side / short
-// side) and direction.
+// The frames CLI matches on width alone, so a diagram can pass for a device. A
+// real screenshot also has the screen's shape (long side / short side) and
+// direction.
 function shapeFits({ device, width, height }) {
   const shape = Math.max(width, height) / Math.min(width, height);
   const between = (min, max) => shape >= min && shape <= max;
@@ -144,55 +176,18 @@ function shapeFits({ device, width, height }) {
   return width > height && between(1.52, 1.8); // Macs
 }
 
-// A camera photo has exposure data in its EXIF; a screenshot doesn't.
-async function isCameraPhoto(path) {
-  const { exif } = await sharp(path).metadata();
-  if (!exif) return false;
-  if (exif.includes(Buffer.from('Screenshot'))) return false;
-  return exif.includes(Buffer.from([0x82, 0x9a])) || exif.includes(Buffer.from([0x9a, 0x82])); // ExposureTime tag
+// A camera photo has an exposure time in its EXIF; a screenshot doesn't.
+async function isCameraPhoto(data) {
+  const { exif } = await sharp(data).metadata();
+  if (!exif || exif.includes(Buffer.from('Screenshot'))) return false;
+  return exif.includes(Buffer.from([0x82, 0x9a])) || exif.includes(Buffer.from([0x9a, 0x82]));
 }
 
-// 4. Upright, shrink, strip metadata
-for (const name of await stills()) {
-  const path = join(dir, name);
-  const ext = extname(name).toLowerCase();
-  try {
-    const input = await readFile(path);
-    const before = await sharp(input).metadata();
-    // rotate() applies the EXIF orientation. sharp writes no metadata unless asked.
-    let image = sharp(input).rotate().resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true });
-    if (ext === '.png') image = image.png({ compressionLevel: 9 });
-    else if (ext === '.webp') image = image.webp({ quality: 85 });
-    else image = image.jpeg({ quality: 85, mozjpeg: true });
-    const output = await image.toBuffer();
-    await writeFile(path, output);
-    const after = await sharp(output).metadata();
-    const row = {
-      file: name,
-      from: `${before.width}x${before.height}`,
-      to: `${after.width}x${after.height}`,
-      kb: Math.round(output.length / 1024),
-      gpsRemoved: Boolean(before.exif && (before.exif.includes(Buffer.from([0x88, 0x25])) || before.exif.includes(Buffer.from([0x25, 0x88])))),
-      metadataLeft: Boolean(after.exif || after.xmp || after.iptc),
-    };
-    if (row.metadataLeft) report.problems.push(`${name}: metadata is still in the file`);
-    if (row.kb > 1500) report.problems.push(`${name}: still ${row.kb} KB, check it`);
-    report.images.push(row);
-    console.log(`${name}: ${row.from} → ${row.to}, ${row.kb} KB${row.gpsRemoved ? ', GPS removed' : ''}`);
-  } catch (e) {
-    report.problems.push(`${name}: could not process (${e.message})`);
-  }
+async function sideBySide(before, after, file) {
+  const height = 700;
+  const [a, b] = await Promise.all([before, after].map((x) => sharp(x).rotate().flatten({ background: '#fff' }).resize({ height }).toBuffer({ resolveWithObject: true })));
+  await sharp({ create: { width: a.info.width + b.info.width + 24, height, channels: 3, background: '#fff' } })
+    .composite([{ input: a.data, left: 0, top: 0 }, { input: b.data, left: a.info.width + 24, top: 0 }])
+    .jpeg({ quality: 85 })
+    .toFile(file);
 }
-
-for (const name of await readdir(dir)) {
-  const ext = extname(name).toLowerCase();
-  if (ext === '.gif') report.skipped.push({ file: name, why: 'GIF left as is' });
-  if (['.mp4', '.mov', '.m4v'].includes(ext)) report.skipped.push({ file: name, why: 'video: not handled, ask José' });
-}
-
-function byNumber(a, b) {
-  const n = (s) => Number(s.match(/-(\d+)(?:-raw)?\.\w+$/)?.[1] ?? 0);
-  return n(a) - n(b) || a.localeCompare(b);
-}
-
-console.log(JSON.stringify(report));

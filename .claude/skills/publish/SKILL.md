@@ -1,146 +1,127 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Craft doc, a Claude doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, straightens, crops and brightens the photos, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft, Claude doc or Notion link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Notion page, a Craft doc, a Claude doc or a folder of Markdown and photos. Puts it on a staging page first, then live when José says so. Fixes grammar and spelling only, cleans up the photos, frames device screenshots, links the older posts he mentions and checks every link. Also updates a post on staging or already live. Use when José says "publish", "/publish", "post this", "put it on staging", "make it live", or shares a Notion, Craft or Claude doc link to put on his blog.
 ---
 
 # Publish a blog post
 
-José writes; Claude publishes. The repo is the only real copy of a post: Craft, Claude docs and Notion are only places to write, and nothing on the site reads from them later. Blog posts only for now (not bookmarks, Now updates or the changelog).
+José writes; Claude publishes. The steps always go in this order, and José decides at one point only, looking at the real page:
 
-Follow `CLAUDE.md` for git (branch, pull request, merge only after José's OK, `gh auth status` shows `josemunozmatos`). Explain anything git-related in plain words; José is learning.
+**read → photos → write → links → check → staging → José looks → live**
 
-## 1. Find the source
+Rules for the whole thing:
 
-José may give a link, a title or just "the post about X". Work out which source it is:
+- **His words don't change.** Only typos get fixed (step 3).
+- **One source.** Every post has one place where José writes it. If he moves it (say, from a Claude doc to Notion), the new place wins and the post is rebuilt from it. Never mix two.
+- **The source leads until the post is live.** While it's on staging, a text change or new link José asks for goes into the source too, as the smallest edit possible, so the two never drift. Once it's live, the repo is the real copy and nothing on the site reads from the source.
+- **Staging first, always.** Don't hold the page back to ask about details: pick the best option, put it on staging, and list what you picked. Only his OK on the page makes it live.
+- Git follows `CLAUDE.md`. Say it in plain words: José is learning.
+- Blog posts only (not bookmarks, Now updates or the changelog).
 
-- **Craft** (his main writing app). Posts live in the **Blog** folder (`7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`). A craft.do link: `documents resolve-link <url>`. A title: `search "<words>"` or `documents list --folder 7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`. Read with `blocks get <id> --depth -1 --format json` and follow `nextCursor` until there is none, so long posts aren't cut off.
-- **Claude doc** (a `claude.ai/artifact/…` link, or "the doc we're writing"). Uses the Claude Docs tools and the Claude artifacts tools. No link: find it by title with `list_artifacts`.
-  1. `read` the doc (`{"object":"project","id":"<link or id>"}`) to list its tabs. A doc often holds notes and several drafts next to the real post: use the tab José names, or the one called "Final draft", and say which one you used. If it isn't clear, ask. Never mix tabs.
-  2. `read` that tab's `content` node (`engine: "prose"`), repeating with `next` until `complete` is true. Write the post from this read. Don't use the Markdown export for it: it drops every image and leaves "Image: …" text in its place.
-  3. `<ins>` or `<del>` in the read are suggestions José hasn't accepted yet, and a pending block is an unfinished section. Stop and ask about both.
-  4. Images are `<media blob alt>`. Step 6 says how to get the files.
-- **Notion**: the Blog CMS data source is `0bcee222-3ee2-44cf-9fb9-62e9f075d32c`. Fetch the page; its properties map to frontmatter (table below).
-- **A folder** of a Markdown file and photos (the fallback when a connector fails). The first `# Heading` is the title.
+## 1. Read the source
 
-If more than one doc matches, list them and ask. If the connector fails, say so and offer the folder route; don't guess the content.
+José gives a link, a title or "the post about X". If several match, list them and ask. If a connector fails, say so and offer the folder route; never guess the content.
 
-## 2. Read the rules first
+| Source | Read the text | Get the images |
+| --- | --- | --- |
+| **Notion** (Blog CMS, data source `0bcee222-3ee2-44cf-9fb9-62e9f075d32c`) | `notion-fetch` the page. Its properties fill the frontmatter (step 3). | `notion-get-file-content` with each `notion-file-block://` reference. The result names the saved file. |
+| **Craft** (Blog folder `7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`) | Link: `documents resolve-link <url>`. Title: `search "<words>"` or `documents list --folder <id>`. Then `blocks get <id> --depth -1 --format json`, following `nextCursor` to the end. | The image URLs, in post order, as a JSON array for `--download`. They expire, so right away. |
+| **Claude doc** (`claude.ai/artifact/…`) | `read` the doc for its tabs. Use the tab José names, or "Final draft", and say which. `read` that tab's `content` (`engine: "prose"`), with `next` until `complete`. Not the Markdown export: it drops images. | For each `<media>`: `read` its blob for the `asset` id, then `read_asset` (`max_bytes: 4194304`, in parts if bigger). The result names the saved file. |
+| **A folder** | The Markdown file. Its first `# Heading` is the title. | The photos in it. |
 
-- `voice.md` in the repo root: how José writes. Use it to tell a typo from his style, never to rewrite.
-- The blog schema in `src/content.config.ts` (`blog`).
+**Unfinished parts.** Look for notes to self ("TODO", "[ ]", "add pic here", colored or bracketed notes, "Notes for Jose"), empty headings, sections that are only bullet notes, comments, and changes suggested but not accepted. None of it ever shows on the page, not even on staging. Leave each one out, never fill it in with something made up, and list them for José. If leaving one out breaks a sentence, use his own words from the note or cut that sentence, and say so. A post with open notes can go on staging, but not live, until he answers.
 
-## 3. Turn it into Markdown
+## 2. Photos
 
-Map the source to the Markdown that existing posts use (look at one or two in `src/content/blog/` if unsure):
+1. Save the originals in a scratchpad folder, named by their place in the post: `1.jpg`, `2.png`, `3.heic`. A screenshot José wants without a device frame is `3-raw.png` (he ends its name or caption in `-raw`). Craft: skip this, add `--download <urls.json>` to the command below. Keep the folder until the post is live.
+2. Look at every image and write a recipe for the ones that need it (below).
+3. Run it. One command does everything: cleans up the photos in the recipe, frames unedited device screenshots, turns HEIC into JPEG, shrinks, and removes GPS and all other metadata.
+   ```
+   node scripts/publish-images.mjs <originals> src/content/blog/<slug> --recipe <recipe.json> --compare <scratchpad folder>
+   ```
+4. Look at every before/after picture. Check that **each** long edge is level, top and bottom, not just the one you picked. To fix something, change the recipe and run the same command again: originals are never touched.
+5. The last line of the output has the final file names and `problems`. Fix every problem. Never publish with a missing image.
+
+### The recipe
+
+`{ "5": { "straighten": […], "keep": […], "ratio": "3:2", "light": true } }`, by image number. Positions are pixels in the full-size original; zoom in on a crop to read them exactly.
+
+- **`straighten`** for photos that look crooked. Pick by comparing two edges that should be parallel, like the top and bottom of a cabinet:
+  - both lean the same amount: the camera was tilted. Give 2 points on one edge.
+  - they lean differently: the photo was taken from an angle, and turning it only fixes one. Give the 4 corners of the thing that is really a rectangle.
+  - Leave it out when the angle is the point of the photo.
+- **`keep`** is what the photo is about, with some room. Cut empty floor, blank wall and half-visible things at the edges.
+- **`ratio`**: landscape photos `3:2`, portrait photos `4:5`, the same for all of a post's photos.
+- **`light`**: a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
+- **Screenshots:** only `keep`, to trim uneven empty margins. Leave a full device screenshot out of the recipe, or it won't be framed.
+- **Diagrams, drawings, GIFs:** not in the recipe.
+
+Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), leave the image out and tell José.
+
+## 3. Write the post
+
+First read `voice.md` (to tell a typo from his style, never to rewrite) and the `blog` schema in `src/content.config.ts`. Work on a branch `content/<slug>` from an up-to-date `main`, in a separate worktree if another chat is using the main folder. The file is `src/content/blog/<slug>/index.md` (`<slug>.md` if there are no images).
+
+**Fix only** typos, spelling, names (iPhone, HomeKit, PlayStation), a missing word that makes a sentence unreadable, and obvious punctuation slips. Keep structure, headings, word choice, tone, slang, emoji and his "lol". No added or removed sentences, no em dashes. Not sure if it's a typo? Leave it and list it.
+
+**Markdown**
 
 | Source | Markdown |
 | --- | --- |
-| Title (page title / Name) | `title` in frontmatter, not in the body |
-| H1 inside the body | `##` (the page already has the title as its only h1) |
-| H2, H3, H4 | `##`, `###`, `####` |
-| Paragraph, bold, italic, link, list, quote, code | the same in Markdown |
-| Divider | `---` |
-| Table | a Markdown table |
-| Image | `![Alt text](./slug-1.jpg)`, or with a caption `![Alt text](./slug-1.jpg "Caption")` (renders as a figure) |
-| Two images in a row that José wants side by side (Craft: in one row; or he says so) | `<div class="image-pair">` … two images … `</div>`, with blank lines inside, as in existing posts |
-| A picture's caption (Claude doc: the `figure` caption, or an italic line right under the picture that repeats its alt text) | the image's title, `"Caption"`, and not a paragraph as well |
-| Callout | `<div class="callout"><div class="callout-icon">👉🏻</div><div class="callout-content">…</div></div>` (use the callout's own emoji if it has one) |
-| Rich link / bookmark card | a plain Markdown link on its own line |
-| Embedded video (YouTube etc.) | a plain link on its own line, and mention it in the pull request |
+| Title | `title` in the frontmatter, not in the body |
+| H1 in the body / H2, H3, H4 | `##` / `##`, `###`, `####` |
+| Table | a Markdown table; numbers aligned right (`---:`); total row in bold |
+| Image, with a caption | `![Alt text](./<slug>-1.jpg "Caption")`. The caption isn't also a paragraph. |
+| Two images side by side | `<div class="image-pair">` … two images … `</div>`, with blank lines inside |
+| Callout | `<div class="callout"><div class="callout-icon">👉🏻</div><div class="callout-content">…</div></div>` (with its own emoji) |
+| Bookmark card, embedded video | a plain link on its own line |
 
-Stop and ask before publishing if the draft still looks unfinished: unchecked to-dos, notes to self ("add pic here", "TODO", "[ ]"), empty headings, or a section that is only bullet notes. Show José what you found. Don't delete or fill them in yourself.
+**Alt text.** Every image needs one: a short, plain description of what's in it. Use the source's alt text or caption if it describes the image, otherwise look and write it.
 
-Never publish notes meant for José or Claude, like a "Notes for Jose" section, "Lines I wrote, to check", or source notes at the end. Leave them out of the post and mention them in the pull request. If they list open questions ("Still needed: …", "Check before publishing: …"), ask about them first. If they suggest publishing details (SEO title, meta description, URL slug), use them as the proposed frontmatter in step 5.
+**Frontmatter.** Use what the source has, pick the rest.
 
-## 4. Fix grammar and spelling only
-
-Fix typos, spelling, capitalization of names (iPhone, HomeKit, PlayStation), missing words that make a sentence unreadable, and obvious punctuation slips. Keep everything else exactly as written: structure, order, headings, word choice, tone, sentence length, slang, emoji, his "lol". Don't add or remove sentences, don't add em dashes, don't "improve" anything. When unsure whether something is a typo or his style, leave it and list it under "Not changed, check" in the pull request.
-
-Keep a list of every change (before → after) for the pull request.
-
-## 5. Frontmatter
-
-Propose every field in one message, together with the link suggestions from step 7, and ask José to confirm or change them before writing files. Fill in what the source has, suggest the rest:
-
-| Field | Where it comes from |
+| Field | Value |
 | --- | --- |
-| `id` | Craft: the document's root block id. Claude doc: the doc's id (`frame.slug`). Notion: the page id. Folder: a new `crypto.randomUUID()`. Never changes later. |
-| `notionId` | Notion only: the page id. |
-| `title` | Page title / Name. |
-| slug (the folder name, and the URL `/blog/<slug>`) | Title in lowercase, words joined by `-`, no punctuation or emoji. Must not match an existing folder in `src/content/blog/`. |
-| `date` | Notion "Date Published", else today. `YYYY-MM-DD`. |
-| `excerpt` | Notion "Summary", else suggest one plain sentence from his own words. Shown on the blog list and in link previews. |
-| `rssDescription` | Notion "RSS Text", else leave it out (the excerpt is used). |
-| `image`, `imageAlt` | The cover: Notion's cover image, else suggest the first image. `showImage: true` only if José wants it shown at the top of the post. |
-| `showExcerpt` | Notion "Show subtitle in blog post?". Leave out when false. |
-| `featured` | Notion "Featured in Homepage?". Leave out when false. |
-| `tags` | Notion Tags, matched to files in `src/content/tags/` by title. Suggest 1–4 from the existing tags. A new tag needs José's OK, then a file `src/content/tags/<slug>.md` with `id` (new UUID) and `title`. |
-| `category` | One of `src/content/categories/` (gaming, hobbies, links, lists, meta, personal, shortcuts, software, tech). Optional. |
-| `series` | One of `src/content/series/` if it belongs to one. Optional. |
-| `designPost` | Leave out unless José says it's a design post. |
+| `id` | Notion page id, Craft root block id, Claude doc id, or a new UUID for a folder. Never changes once live. |
+| `notionId` | Notion only: the page id |
+| `title` | The page title |
+| slug (folder name and URL) | The title in lowercase with `-`, no punctuation or emoji, not already used |
+| `date` | Notion "Date Published", else today |
+| `excerpt` | Notion "Summary", else one plain sentence from his own words |
+| `rssDescription` | Notion "RSS Text", if it's different from the excerpt |
+| `image`, `imageAlt` | Notion's cover, else the first image. `showImage: true` for "Show Main Image in Blog Post?" |
+| `showExcerpt`, `featured` | Notion "Show subtitle in blog post?", "Featured in Homepage?" |
+| `tags` | Notion Tags, else 1–4 that exist in `src/content/tags/`. A new tag needs José's OK. |
+| `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
+| `designPost` | Only if José says so |
 
-False booleans and empty fields are left out of the file (they default in the schema). Quote strings with double quotes like the existing posts.
+Leave out empty and false fields.
 
-## 6. Images
+## 4. Links
 
-Do this as soon as the source is read: Craft and Notion image links expire.
+A link goes on words already in the text.
 
-1. Make the post folder `src/content/blog/<slug>/`. Write every image URL from the source, in post order, to a temporary JSON file (an array of strings) in the scratchpad.
-2. Run `node scripts/publish-images.mjs src/content/blog/<slug> --download <that file> --prepare`. It downloads everything and turns HEIC into JPEG, then stops so the photos can be cleaned up at full size.
-3. **Clean up the photos** (next section).
-4. Run the script again with only the folder: `node scripts/publish-images.mjs src/content/blog/<slug>`. Together, the two runs:
-   - download each image as `<slug>-1.jpg`, `<slug>-2.png`… (the real file type sets the extension)
-   - turn HEIC photos into JPEG
-   - put unedited iPhone, iPad, Mac and Watch screenshots in an Apple device frame (frames CLI), before anything is resized, because only the original size matches a device. Camera photos are never framed. To keep a screenshot unframed, José ends its name or caption in `-raw`: rename that file to end in `-raw` before this step (or pass `--no-frame` to frame nothing)
-   - turn photos upright, shrink everything to 2400px at most, and remove all metadata, including GPS location
-   - leave GIFs alone and list videos (ask José what to do with a video)
-5. Read the JSON report on its last line. Use `renamed` and `framed` to write the right file names in the Markdown. Anything in `problems` (an image that didn't download, framing that failed, a file still too big) is fixed or told to José before going on. Never publish with a missing image.
-6. **Claude doc images** have no web address, so skip steps 1 and 2. For each `<media>`, in post order: `read` its blob (`{"object":"blob","id":"blob/…"}`) to get the `asset` id, then `read_asset` with the doc's slug, that id and `max_bytes: 4194304` (bigger files come in parts with `byte_offset`). The result names the file it was saved to. Check its sha256 against the one in the result, copy it into the post folder as `<slug>-N.ext`, then do steps 3 to 5. Only take the images the chosen tab uses: `list_assets` also shows old versions and copies. If a file isn't saved to disk, ask José for the originals instead of using a screenshot.
-7. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext`, run the script with `--prepare` if any are HEIC, then do steps 3 to 5.
-8. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
+1. **Link the posts he mentions.** Run `node scripts/publish-links.mjs --index` for every published post, and read the draft looking for places where he points to his own writing: "my last home office update", "I wrote about this", "in a previous post", "my setup", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
+2. **Suggest the rest.** Not added until he says yes: up to 5 other links to his posts or pages where the topic clearly matches, official pages for apps, products and people he names (open each one first, never guess an address), and affiliate links.
+3. **Affiliate links** are set in `scripts/affiliates.json`. With an Amazon tag there, suggest Amazon links for physical products he bought; with no tag, suggest none. Suggest his Notion link for links to Notion's home or pricing page. If the post has any, remind him about a disclosure line.
+4. **Check them all:** `node scripts/publish-links.mjs src/content/blog/<slug>/index.md --fix` (`--fix` cleans Amazon links and adds his tag). `BROKEN` and `MISSING`: fix them, or ask. `MOVED`: use the new address. `UNSURE`: the site blocks checks, open it yourself. `TEXT`: an address typed as text, ask.
 
-### Clean up the photos
+## 5. Check
 
-Look at every image and write a recipe for `scripts/publish-photos.mjs` (its first lines explain the fields) in the scratchpad. Then run `node scripts/publish-photos.mjs src/content/blog/<slug> <recipe.json> --compare <scratchpad folder>`.
+`npm run check`, then `npm run build`. If one fails, fix what the post caused, or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
 
-- **Photos: straighten.** `level` is two points on an edge that should be perfectly level or upright (a shelf, a table, a door frame, the horizon). Read the points off the full-size image. Pick the edge of the main subject. Leave it out when the photo is shot at an angle on purpose, or when the left and right edges lean opposite ways (that's perspective, not a crooked photo).
-- **Photos: crop and ratio.** `keep` is what the photo is about, with some room around it. Cut empty floor, blank wall and half-visible things at the edges. Landscape photos are `3:2`, portrait photos `4:5`, and all the landscape photos of a post have the same ratio. Leave a photo alone if it's already well framed.
-- **Photos: light.** `"light": true` for a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
-- **Screenshots** are never turned or brightened. Only trim uneven empty margins with `keep`, and never cut a full, unedited iPhone, iPad, Mac or Watch screenshot, or it can't be framed.
-- **Diagrams, GIFs and drawings:** leave them alone.
-- **Never redraw a photo.** Nothing is added, removed, swapped or made up, and no AI image tool is used: the post shows José's real things. If something private is visible (an address, a face, a serial number, a Wi-Fi password), tell him instead of publishing it.
-- Look at every before/after picture in the compare folder and fix the recipe if anything important is cut or still crooked. The script writes over the files, so copy the originals back in before running it again (keep a copy in the scratchpad until the post is live).
-- A warning about a narrow photo means it may look soft: use a wider `keep` when you can.
-- List what changed on each photo in the pull request. If José doesn't like one, use the original.
+## 6. Staging
 
-## 7. Links
+1. Commit `content: publish "<title>"`, push, and open a pull request. In it: the staging link, the frontmatter, every text fix (before → after), notes left out, what was done to each photo, alt text, and links added and suggested.
+2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long branch names get cut; Cloudflare's comment on the pull request has the exact one). Open it, on desktop and phone sizes, and look at the photos, captions, tables and links before sending it.
+3. Send José a short message: the link, what you need from him (open notes first), what you picked, and the suggested links.
 
-Links are where a post breaks quietly, so this step is never skipped. José's words never change: a link goes on words already in the text.
+When he wants changes, make them in the source and the post, push, and look at the page again. If he edited the source himself, read it again and apply the differences. The staging link stays the same.
 
-1. **Links between Craft docs.** Craft writes a link to another doc as `[Title]` with no address. Find the published post with that title in `src/content/blog/` and link to `/blog/<slug>`. If it isn't published yet, ask José whether to publish it first, drop the link, or keep it as plain text.
-2. **Suggest internal links.** Run `node scripts/publish-links.mjs --index` for every published post (slug, title, date, tags, excerpt). Where the new post mentions something José has written about before (a product he reviewed, his /uses page, a past trip, an earlier part of a series), suggest a link to that post or page. At most 3 to 5, only clear matches, each the first mention. Pages like `/uses`, `/now` and `/about` count too.
-3. **Suggest external links.** For apps, products, people, sites, articles and podcasts he names without a link, find the official page (the app's App Store or own site, the maker's product page, the person's site, the article itself) with a web search and open it to make sure it's the right one. Never guess an address. Skip things everybody knows (Apple, Disneyland) unless he's talking about a specific product or page.
-4. **Affiliate links.** José earns from Amazon and Notion links; the settings are in `scripts/affiliates.json`. If it has an Amazon tag, every Amazon link he wrote gets it (point 5 below does it), and for a physical product he bought and talks about, suggest an Amazon link with his tag if Amazon sells it; never for apps or services. If the Amazon tag is empty (his account is being renewed), Amazon links are only cleaned and no Amazon affiliate links are suggested. For a link to Notion's home or pricing page, suggest his Notion affiliate link. Don't add an affiliate link he didn't approve, and if a post has any affiliate links, tell José so he can decide on a disclosure line (don't write one yourself).
-5. **Check every link.** After the post file is written, run `node scripts/publish-links.mjs src/content/blog/<slug>/index.md --fix`. `--fix` turns every Amazon link into a clean `https://www.amazon.com/dp/<id>` link with his tag when there is one (short amzn.to links included, old expired tags dropped). Then fix or ask about what it reports: `BROKEN` and `MISSING` must be fixed or removed with José's OK before the pull request; `MOVED` can be updated to the new address; `UNSURE` means the site refused the check, so open it yourself; `TEXT` is an address typed as plain text, ask whether to make it a link.
+## 7. Live
 
-Show the suggestions from 2, 3 and 4 as one short list (the words, the link, why) with the frontmatter in step 5, and use only the ones José approves.
+Only after José says OK to the page and no notes are open: check that the pull request's checks passed, merge it, open `https://www.josemunozmatos.com/blog/<slug>` and tell him it's live. Posts don't go in the Notion Site Log.
 
-## 8. Write, check, ship
+## Changing a post that's already live
 
-1. Branch from an up-to-date `main`: `content/<slug>` (if another chat is using the main folder, make a separate worktree instead of switching its branch).
-2. Write `src/content/blog/<slug>/index.md` (or `<slug>.md` if there are no images).
-3. Run the links check from step 7.5. Then `npm run check` and `npm run build`. If either fails, fix what the post caused, or stop and tell José what broke. Never publish a post that doesn't build.
-4. Look at the built page (`dist/blog/<slug>.html`) or the dev server: headings, images, captions, links. Fix anything that looks broken.
-5. Commit `content: publish "<title>"`, push, and open a pull request with:
-   - the preview link: `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (Cloudflare also comments one on the pull request; long branch names get cut, so use Cloudflare's link if they differ)
-   - the frontmatter as a short table
-   - every grammar and spelling change (before → after), and "Not changed, check" items
-   - the images: which were straightened, cropped or brightened, which were framed, their sizes, and the alt text of each
-   - the links: which were added (internal, external, affiliate) and anything the links check reported
-6. Send José the preview link and ask him to look. Merge only after he says OK. Then tell him it's live at `https://www.josemunozmatos.com/blog/<slug>`.
-
-Blog posts don't go in the Notion Site Log (that's for changes to the site itself).
-
-## Updating a post that's already published
-
-Find it by title in `src/content/blog/`. Make only the changes José asks for, on a `content/<slug>-update` branch, with the same checks and pull request. Never change a published post's slug or `id`: the URL would break.
+Same steps, only for what José asks to change, on a `content/<slug>-update` branch. Edit the file in the repo, not the old draft. Never change its slug or `id`.

@@ -20,16 +20,9 @@ Move my personal site off Webflow to a coded site that Claude and I control toge
 
 ## How publishing works after launch
 
-The publish command is source-agnostic:
+Say "publish" with a Notion page, a Craft doc, a Claude doc or a folder. The steps are in one place only: `.claude/skills/publish/SKILL.md`.
 
-1. **Read the source.** Any one of:
-   - a Craft doc (main writing app), through the Craft connector
-   - a Notion page (supported from launch, reusing the field mapping in my existing notion-to-webflow-publish skill)
-   - a folder of Markdown and photos (fallback if a connector fails)
-2. **Normalize it.** Fix grammar and spelling only, using the my-writing-style skill. Never change structure, voice or tone. Download every image immediately (Craft and Notion image links expire), resize originals to a max of about 2400px, strip EXIF/GPS data, and save them in the post's image folder. Write the post as Markdown with frontmatter.
-3. **Check and ship.** Run the full Astro build; stop and report if it fails. Commit on a branch, send me the preview link, merge when I approve.
-
-Notion is only ever a place to write. The site never reads from Notion at build time. Posts are copied into the repo once, at publish time, and the repo is the single source of truth.
+The site never reads from Notion, Craft or Claude docs at build time. While a post is a draft, the place where José writes it leads. Once it's live, the repo is the single source of truth.
 
 Bigger changes (new components, layout, features) go through Claude in the code.
 
