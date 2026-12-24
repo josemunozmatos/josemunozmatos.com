@@ -101,6 +101,14 @@
     margin: var(--space-7) 0;
   }
 
+  /* Product cards ({{product}} lines) */
+  .prose .inline-card {
+    margin: var(--space-7) 0;
+  }
+  .prose .inline-card img {
+    border-radius: var(--radius-md);
+  }
+
   /* Code blocks (Shiki adds the colors) */
   .prose pre {
     margin: var(--space-8) 0 var(--space-7);
