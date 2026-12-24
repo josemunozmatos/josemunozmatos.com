@@ -4,8 +4,9 @@ notionId: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 title: "My UniFi Setup, 2 Years In"
 date: 2026-12-24
 excerpt: "How I planned, wired and set up UniFi in our new house in Puerto Rico, plus a full setup tour and parts list after 2 years."
-image: "./my-unifi-setup-2-years-in-1.png"
-imageAlt: "3D view of both floors with the access points, racks and 10G link"
+image: "./my-unifi-setup-2-years-in-16.jpg"
+imageAlt: "The office access point on the wall, behind a shelf with books and LEGO sets"
+featured: true
 tags: ["home-project","smart-home","tech"]
 category: "tech"
 ---
@@ -54,7 +55,7 @@ After that, I was able to connect everything, so here's the full tour.
 
 These diagrams show how everything connects.
 
-![3D view of both floors with the access points, racks and 10G link](./my-unifi-setup-2-years-in-1.png "3D view of the whole network, from the main rack under the TV to the 3 access points, made with Claude")
+![3D view of both floors with the main rack, the upstairs switch, 3 access points and the 10G link](./my-unifi-setup-2-years-in-1.png "3D view of the whole network, from the main rack under the TV to the 3 access points, made with Claude")
 
 ![Network map from the internet to every device](./my-unifi-setup-2-years-in-2.png "Network map showing how everything connects, made with Claude")
 
@@ -124,8 +125,8 @@ The living room access point is mounted on the side of the BESTÅ, with the cabl
 <div class="photo-swipe">
 
 ![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg "The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet")
-![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg "The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle")
 ![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg "The office access point, behind my LEGO shelf")
+![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg "The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle")
 
 </div>
 
