@@ -21,7 +21,9 @@
     background-color: var(--bg-page);
     color: var(--text-secondary);
   }
+  /* The page behind turns dark too, because Safari colors its bars from the page */
   html:has(.lightbox[open]) {
+    color-scheme: dark;
     overflow: hidden;
   }
 
@@ -49,11 +51,12 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+  /* The image box fills the space and the photo fits inside it. Sizing it from the
+     file instead leaves it small in Safari after a phone unfolds. */
   .lightbox img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
   .lightbox figcaption {
     max-width: var(--width-content);

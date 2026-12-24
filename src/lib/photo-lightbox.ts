@@ -47,6 +47,11 @@ function open(photos: HTMLImageElement[], index: number) {
 
   document.body.append(dialog);
   dialog.showModal();
+  // Browsers that color their bars from theme-color
+  const themeColor = document.createElement('meta');
+  themeColor.name = 'theme-color';
+  themeColor.content = getComputedStyle(dialog).backgroundColor;
+  document.head.append(themeColor);
   const { show, go } = connectRow(row, controls);
   show(index, 'instant');
 
@@ -57,11 +62,25 @@ function open(photos: HTMLImageElement[], index: number) {
   });
   // A click on the dark area around a photo closes it too.
   row.addEventListener('click', (event) => {
-    if (event.target instanceof HTMLElement && event.target.matches('.lightbox-photos, figure')) dialog.close();
+    const { target } = event;
+    if (target instanceof HTMLImageElement ? !isOnPhoto(target, event) : target instanceof HTMLElement && target.matches('.lightbox-photos, figure')) {
+      dialog.close();
+    }
   });
   dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     dialog.remove();
+    themeColor.remove();
     photos[index].focus({ preventScroll: true });
   });
+}
+
+// The image box is bigger than the photo inside it (object-fit: contain), so work out where the photo is.
+function isOnPhoto(image: HTMLImageElement, { clientX, clientY }: MouseEvent) {
+  const box = image.getBoundingClientRect();
+  const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+  return (
+    Math.abs(clientX - (box.left + box.width / 2)) <= (image.naturalWidth * scale) / 2 &&
+    Math.abs(clientY - (box.top + box.height / 2)) <= (image.naturalHeight * scale) / 2
+  );
 }
