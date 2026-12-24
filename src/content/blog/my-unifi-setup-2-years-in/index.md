@@ -66,6 +66,8 @@ The main rack sits in the living room inside an IKEA BESTÅ under the TV, since 
 
 After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras.
 
+{{unifi-dream-machine-se}}
+
 I also got the biggest UPS battery available to make sure there are no hiccups. The power goes out a lot, and even though we have a Tesla Powerwall, I don't want the Dream Machine to ever go down.
 
 Because the cabinet is closed, I added a HomeKit temperature sensor and cut a hole in the bottom to fit a fan.
@@ -126,6 +128,8 @@ The living room access point is mounted on the side of the BESTÅ, with the cabl
 ![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg "The office access point, behind my LEGO shelf")
 
 </div>
+
+{{unifi-u7-pro-wall}}
 
 ### The full parts list
 
