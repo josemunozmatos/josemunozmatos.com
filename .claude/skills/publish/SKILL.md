@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Notion page, a Craft doc, a Claude doc or a folder of Markdown and photos. Puts it on a staging page first, then live when José says so. Fixes grammar and spelling only, cleans up the photos, frames device screenshots, links the older posts he mentions and checks every link. Also updates a post on staging or already live. Use when José says "publish", "/publish", "post this", "put it on staging", "make it live", or shares a Notion, Craft or Claude doc link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Notion page, a Craft doc, a Claude doc or a folder of Markdown and photos. Puts it on a staging page first, then live when José says so. Fixes grammar and spelling only, fills in the date, tags and summary, cleans up the photos, frames device screenshots, links the older posts he mentions and checks every link. Also updates a post on staging or already live. Use when José says "publish", "/publish", "post this", "put it on staging", "make it live", or shares a Notion, Craft or Claude doc link to put on his blog.
 ---
 
 # Publish a blog post
@@ -11,7 +11,7 @@ José writes; Claude publishes. The steps always go in this order, and José dec
 
 Rules for the whole thing:
 
-- **His words don't change.** Only typos get fixed (step 3).
+- **His words don't change.** Only typos get fixed. The summary and the alt text are the only things Claude writes (step 3).
 - **One source.** Every post has one place where José writes it. If he moves it (say, from a Claude doc to Notion), the new place wins and the post is rebuilt from it. Never mix two.
 - **The source leads until the post is live.** While it's on staging, a text change or new link José asks for goes into the source too, as the smallest edit possible, so the two never drift. Once it's live, the repo is the real copy and nothing on the site reads from the source.
 - **Staging first, always.** Don't hold the page back to ask about details: pick the best option, put it on staging, and list what you picked. Only his OK on the page makes it live.
@@ -60,7 +60,7 @@ Never redraw a photo: no AI image tools, nothing added, removed or made up. If s
 
 ## 3. Write the post
 
-First read `voice.md` (to tell a typo from his style, never to rewrite) and the `blog` schema in `src/content.config.ts`. Work on a branch `content/<slug>` from an up-to-date `main`, in a separate worktree if another chat is using the main folder. The file is `src/content/blog/<slug>/index.md` (`<slug>.md` if there are no images).
+First read `~/Developer/josemunozmatos-rebuild/voice.md` (it's only in the main folder, not in git; use it to tell a typo from his style and to write the summary, never to rewrite the post) and the `blog` schema in `src/content.config.ts`. Work on a branch `content/<slug>` from an up-to-date `main`, in a separate worktree if another chat is using the main folder. The file is `src/content/blog/<slug>/index.md` (`<slug>.md` if there are no images).
 
 **Fix only** typos, spelling, names (iPhone, HomeKit, PlayStation), a missing word that makes a sentence unreadable, and obvious punctuation slips. Keep structure, headings, word choice, tone, slang, emoji and his "lol". No added or removed sentences, no em dashes. Not sure if it's a typo? Leave it and list it.
 
@@ -78,7 +78,17 @@ First read `voice.md` (to tell a typo from his style, never to rewrite) and the 
 
 **Alt text.** Every image needs one: a short, plain description of what's in it. Use the source's alt text or caption if it describes the image, otherwise look and write it.
 
-**Frontmatter.** Use what the source has, pick the rest.
+### Metadata
+
+José doesn't have to fill in any of this. What the source has always wins; Claude fills in the rest, and he sees it all in the staging message. Every post goes out with a date, a summary, 1–4 tags and, if it has images, a main image with alt text. When the post is rebuilt from the source, keep what was already filled in unless the source now has its own value.
+
+**The summary** (`excerpt`) is one text used everywhere: Google, link previews, the RSS feed and the post cards. Write it after reading the whole post:
+
+- 1 or 2 sentences, 100 to 155 characters, so Google doesn't cut it.
+- In his voice, first person, saying what's really in the post, with the words someone would search for (the product, the place, the project).
+- Nothing the post doesn't say, no repeating the title, no "In this post", no teaser question.
+
+**Tags, category and series:** run `node scripts/publish-links.mjs --index` and copy what his closest posts use. Only pick a tag if the post is really about it.
 
 | Field | Value |
 | --- | --- |
@@ -86,12 +96,12 @@ First read `voice.md` (to tell a typo from his style, never to rewrite) and the 
 | `notionId` | Notion only: the page id |
 | `title` | The page title |
 | slug (folder name and URL) | The title in lowercase with `-`, no punctuation or emoji, not already used |
-| `date` | Notion "Date Published", else today |
-| `excerpt` | Notion "Summary", else one plain sentence from his own words |
-| `rssDescription` | Notion "RSS Text", if it's different from the excerpt |
+| `date` | Notion "Date Published", else the day it goes live (today for now, see step 7) |
+| `excerpt` | Notion "Summary", else write it |
+| `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. It replaces the summary in the RSS feed. |
 | `image`, `imageAlt` | Notion's cover, else the first image. `showImage: true` for "Show Main Image in Blog Post?" |
-| `showExcerpt`, `featured` | Notion "Show subtitle in blog post?", "Featured in Homepage?" |
-| `tags` | Notion Tags, else 1–4 that exist in `src/content/tags/`. A new tag needs José's OK. |
+| `showExcerpt`, `featured` | Notion "Show subtitle in blog post?", "Featured in Homepage?". `featured` puts it in the homepage list: if the source doesn't say, leave it off and ask on staging. |
+| `tags` | Notion Tags, else 1–4 from `src/content/tags/` that aren't `draft: true`. A new tag needs José's OK. |
 | `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
 | `designPost` | Only if José says so |
 
@@ -101,7 +111,7 @@ Leave out empty and false fields.
 
 A link goes on words already in the text. Links to his own site are full addresses in the source (`https://www.josemunozmatos.com/blog/…`) and short ones in the post (`/blog/…`).
 
-1. **Link the posts he mentions.** Run `node scripts/publish-links.mjs --index` for every published post, and read the draft looking for places where he points to his own writing: "my last home office update", "I wrote about this", "in a previous post", "my setup", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
+1. **Link the posts he mentions.** Use the list of published posts from step 3 (`--index`), and read the draft looking for places where he points to his own writing: "my last home office update", "I wrote about this", "in a previous post", "my setup", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
 2. **Suggest the rest.** Not added until he says yes: up to 5 other links to his posts or pages where the topic clearly matches, official pages for apps, products and people he names (open each one first, never guess an address), and affiliate links.
 3. **Affiliate links** are set in `scripts/affiliates.json`. With an Amazon tag there, suggest Amazon links for physical products he bought; with no tag, suggest none. Suggest his Notion link for links to Notion's home or pricing page. If the post has any, remind him about a disclosure line.
 4. **Check them all:** `node scripts/publish-links.mjs src/content/blog/<slug>/index.md --fix` (`--fix` cleans Amazon links and adds his tag). `BROKEN` and `MISSING`: fix them, or ask. `MOVED`: use the new address. `UNSURE`: the site blocks checks, open it yourself. `TEXT`: an address typed as text, ask.
@@ -114,13 +124,13 @@ A link goes on words already in the text. Links to his own site are full address
 
 1. Commit `content: publish "<title>"`, push, and open a pull request. In it: the staging link, the frontmatter, every text fix (before → after), notes left out, what was done to each photo, alt text, and links added and suggested.
 2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long branch names get cut; Cloudflare's comment on the pull request has the exact one). Open it, on desktop and phone sizes, and look at the photos, captions, tables and links before sending it.
-3. Send José a short message: the link, what you need from him (open notes first), what you picked, and the suggested links.
+3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, what else you picked, and the suggested links.
 
 When he wants changes, make them in the source and the post, push, and look at the page again. If he edited the source himself, read it again and apply the differences. The staging link stays the same.
 
 ## 7. Live
 
-Only after José says OK to the page and no notes are open: check that the pull request's checks passed, merge it, open `https://www.josemunozmatos.com/blog/<slug>` and tell him it's live. Posts don't go in the Notion Site Log.
+Only after José says OK to the page and no notes are open: if you picked the date and it's no longer today, change it to today and push. Then check that the pull request's checks passed, merge it, open `https://www.josemunozmatos.com/blog/<slug>` and tell him it's live. Posts don't go in the Notion Site Log.
 
 ## Changing a post that's already live
 

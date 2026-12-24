@@ -15,8 +15,9 @@
 // find the product first). With no tag in affiliates.json, the link is cleaned
 // and any old tag is dropped. Nothing else is changed automatically.
 //
-// --index prints every published post (slug, title, date, tags) as JSON, so the
-// publish command can suggest links to José's older posts.
+// --index prints every published post (slug, title, date, tags, category, series,
+// excerpt) as JSON, so the publish command can link José's older posts and pick
+// the same tags as similar ones.
 //
 // Prints a readable list, then a JSON report on the last line.
 
@@ -149,7 +150,7 @@ async function postIndex() {
     const fm = (await readFile(path, 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
     const get = (k) => fm.match(new RegExp(`^${k}: (.*)$`, 'm'))?.[1]?.replace(/^"|"$/g, '');
     if (get('draft') === 'true' || !get('date')) continue;
-    posts.push({ slug: entry.name.replace(/\.md$/, ''), title: get('title'), date: get('date'), tags: JSON.parse(get('tags') ?? '[]'), excerpt: get('excerpt') });
+    posts.push({ slug: entry.name.replace(/\.md$/, ''), title: get('title'), date: get('date'), tags: JSON.parse(get('tags') ?? '[]'), category: get('category'), series: get('series'), excerpt: get('excerpt') });
   }
   return posts.sort((a, b) => b.date.localeCompare(a.date));
 }
