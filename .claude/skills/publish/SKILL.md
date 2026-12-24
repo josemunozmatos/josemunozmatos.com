@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Craft doc, a Claude doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft, Claude doc or Notion link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Craft doc, a Claude doc, a Notion page or a folder of Markdown and photos. Fixes grammar and spelling only, saves and shrinks the images, straightens, crops and brightens the photos, frames device screenshots, suggests internal, external and affiliate links and checks every link, writes the post into src/content/blog, builds, and opens a pull request with a preview link. Use when José says "publish", "/publish", "post this", or shares a Craft, Claude doc or Notion link to put on his blog.
 ---
 
 # Publish a blog post
@@ -86,16 +86,32 @@ False booleans and empty fields are left out of the file (they default in the sc
 Do this as soon as the source is read: Craft and Notion image links expire.
 
 1. Make the post folder `src/content/blog/<slug>/`. Write every image URL from the source, in post order, to a temporary JSON file (an array of strings) in the scratchpad.
-2. Run `node scripts/publish-images.mjs src/content/blog/<slug> --download <that file>`. In one go it:
-   - downloads each image as `<slug>-1.jpg`, `<slug>-2.png`… (the real file type sets the extension)
-   - turns HEIC photos into JPEG
-   - puts unedited iPhone, iPad, Mac and Watch screenshots in an Apple device frame (frames CLI), before anything is resized, because only the original size matches a device. Camera photos are never framed. To keep a screenshot unframed, José ends its name or caption in `-raw`: rename that file to end in `-raw` before this step (or pass `--no-frame` to frame nothing)
-   - turns photos upright, shrinks everything to 2400px at most, and removes all metadata, including GPS location
-   - leaves GIFs alone and lists videos (ask José what to do with a video)
-3. Read the JSON report on its last line. Use `renamed` and `framed` to write the right file names in the Markdown. Anything in `problems` (an image that didn't download, framing that failed, a file still too big) is fixed or told to José before going on. Never publish with a missing image.
-4. **Claude doc images** have no web address, so skip `--download`. For each `<media>`, in post order: `read` its blob (`{"object":"blob","id":"blob/…"}`) to get the `asset` id, then `read_asset` with the doc's slug, that id and `max_bytes: 4194304` (bigger files come in parts with `byte_offset`). The result names the file it was saved to. Check its sha256 against the one in the result, copy it into the post folder as `<slug>-N.ext`, and run the script without `--download`. Only take the images the chosen tab uses: `list_assets` also shows old versions and copies. If a file isn't saved to disk, ask José for the originals instead of using a screenshot.
-5. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext` and run the same script without `--download`.
-6. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
+2. Run `node scripts/publish-images.mjs src/content/blog/<slug> --download <that file> --prepare`. It downloads everything and turns HEIC into JPEG, then stops so the photos can be cleaned up at full size.
+3. **Clean up the photos** (next section).
+4. Run the script again with only the folder: `node scripts/publish-images.mjs src/content/blog/<slug>`. Together, the two runs:
+   - download each image as `<slug>-1.jpg`, `<slug>-2.png`… (the real file type sets the extension)
+   - turn HEIC photos into JPEG
+   - put unedited iPhone, iPad, Mac and Watch screenshots in an Apple device frame (frames CLI), before anything is resized, because only the original size matches a device. Camera photos are never framed. To keep a screenshot unframed, José ends its name or caption in `-raw`: rename that file to end in `-raw` before this step (or pass `--no-frame` to frame nothing)
+   - turn photos upright, shrink everything to 2400px at most, and remove all metadata, including GPS location
+   - leave GIFs alone and list videos (ask José what to do with a video)
+5. Read the JSON report on its last line. Use `renamed` and `framed` to write the right file names in the Markdown. Anything in `problems` (an image that didn't download, framing that failed, a file still too big) is fixed or told to José before going on. Never publish with a missing image.
+6. **Claude doc images** have no web address, so skip steps 1 and 2. For each `<media>`, in post order: `read` its blob (`{"object":"blob","id":"blob/…"}`) to get the `asset` id, then `read_asset` with the doc's slug, that id and `max_bytes: 4194304` (bigger files come in parts with `byte_offset`). The result names the file it was saved to. Check its sha256 against the one in the result, copy it into the post folder as `<slug>-N.ext`, then do steps 3 to 5. Only take the images the chosen tab uses: `list_assets` also shows old versions and copies. If a file isn't saved to disk, ask José for the originals instead of using a screenshot.
+7. For images that are already in a local folder (the folder route), copy them in as `<slug>-N.ext`, run the script with `--prepare` if any are HEIC, then do steps 3 to 5.
+8. **Alt text.** Every image needs alt text (the accessibility check fails without it, and screen readers need it). Use the source's alt text or caption when it has one. Otherwise look at each image and write a short, plain description of what's in it. List them all in the pull request so José can correct them.
+
+### Clean up the photos
+
+Look at every image and write a recipe for `scripts/publish-photos.mjs` (its first lines explain the fields) in the scratchpad. Then run `node scripts/publish-photos.mjs src/content/blog/<slug> <recipe.json> --compare <scratchpad folder>`.
+
+- **Photos: straighten.** `level` is two points on an edge that should be perfectly level or upright (a shelf, a table, a door frame, the horizon). Read the points off the full-size image. Pick the edge of the main subject. Leave it out when the photo is shot at an angle on purpose, or when the left and right edges lean opposite ways (that's perspective, not a crooked photo).
+- **Photos: crop and ratio.** `keep` is what the photo is about, with some room around it. Cut empty floor, blank wall and half-visible things at the edges. Landscape photos are `3:2`, portrait photos `4:5`, and all the landscape photos of a post have the same ratio. Leave a photo alone if it's already well framed.
+- **Photos: light.** `"light": true` for a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
+- **Screenshots** are never turned or brightened. Only trim uneven empty margins with `keep`, and never cut a full, unedited iPhone, iPad, Mac or Watch screenshot, or it can't be framed.
+- **Diagrams, GIFs and drawings:** leave them alone.
+- **Never redraw a photo.** Nothing is added, removed, swapped or made up, and no AI image tool is used: the post shows José's real things. If something private is visible (an address, a face, a serial number, a Wi-Fi password), tell him instead of publishing it.
+- Look at every before/after picture in the compare folder and fix the recipe if anything important is cut or still crooked. The script writes over the files, so copy the originals back in before running it again (keep a copy in the scratchpad until the post is live).
+- A warning about a narrow photo means it may look soft: use a wider `keep` when you can.
+- List what changed on each photo in the pull request. If José doesn't like one, use the original.
 
 ## 7. Links
 
@@ -119,7 +135,7 @@ Show the suggestions from 2, 3 and 4 as one short list (the words, the link, why
    - the preview link: `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (Cloudflare also comments one on the pull request; long branch names get cut, so use Cloudflare's link if they differ)
    - the frontmatter as a short table
    - every grammar and spelling change (before → after), and "Not changed, check" items
-   - the images: which were framed, their sizes, and the alt text of each
+   - the images: which were straightened, cropped or brightened, which were framed, their sizes, and the alt text of each
    - the links: which were added (internal, external, affiliate) and anything the links check reported
 6. Send José the preview link and ask him to look. Merge only after he says OK. Then tell him it's live at `https://www.josemunozmatos.com/blog/<slug>`.
 

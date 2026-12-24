@@ -1,7 +1,7 @@
 // Get a post's images ready for the site, in one run. Used by the publish
 // command (.claude/skills/publish/SKILL.md).
 //
-//   node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame]
+//   node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame] [--prepare]
 //
 // Steps, in this order (the order matters):
 //   1. --download: fetch each URL in urls.json (a JSON array, in post order) into
@@ -9,10 +9,12 @@
 //      extension. Craft and Notion links expire, so run this right away.
 //   2. HEIC photos become JPEG (macOS sips), because browsers can't show HEIC.
 //   3. Device screenshots get an Apple device frame (frames CLI). Only unedited
-//      screenshots match a device size, so this runs before any resizing. A file
+//      screenshots match a device's size and shape, so this runs before any resizing. A file
 //      whose name ends in -raw is left unframed. Camera photos are never framed.
 //   4. Every image is turned upright, shrunk to 2400px at most on its long
 //      side, and saved with no metadata at all (no camera, date or GPS).
+//   --prepare stops after step 2, so the photos can be looked at and cleaned up
+//   (scripts/publish-photos.mjs) at full size. Then run this again without it.
 //   GIFs are left as they are (resizing would break the animation); videos are
 //   listed but not touched.
 //
@@ -30,7 +32,7 @@ const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--download' && args[args.indexOf(a) - 1] !== '--slug');
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 if (!dir) {
-  console.error('Usage: node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame]');
+  console.error('Usage: node scripts/publish-images.mjs <post folder> [--download urls.json] [--slug name] [--no-frame] [--prepare]');
   process.exit(1);
 }
 const slug = opt('--slug') ?? basename(dir);
@@ -80,6 +82,11 @@ for (const name of await readdir(dir)) {
   }
 }
 
+if (args.includes('--prepare')) {
+  console.log(JSON.stringify(report));
+  process.exit(0);
+}
+
 // 3. Frame device screenshots
 const stills = async () => (await readdir(dir)).filter((n) => ['.jpg', '.jpeg', '.png', '.webp'].includes(extname(n).toLowerCase())).sort(byNumber);
 if (!args.includes('--no-frame')) {
@@ -99,6 +106,10 @@ if (!args.includes('--no-frame')) {
       report.notFramed.push({ file: name, why: 'name ends in -raw' });
       continue;
     }
+    if (!shapeFits(item)) {
+      report.notFramed.push({ file: name, why: `as wide as ${item.device}, but not its shape` });
+      continue;
+    }
     if (await isCameraPhoto(join(dir, name))) {
       report.notFramed.push({ file: name, why: `camera photo that happens to match ${item.device}` });
       continue;
@@ -116,6 +127,21 @@ if (!args.includes('--no-frame')) {
     }
   }
   await rm(out, { recursive: true, force: true });
+}
+
+// The frames CLI matches on width alone, so a diagram or a cropped photo can pass
+// for a device. A real screenshot also has the screen's shape (long side / short
+// side) and direction.
+function shapeFits({ device, width, height }) {
+  const shape = Math.max(width, height) / Math.min(width, height);
+  const between = (min, max) => shape >= min && shape <= max;
+  if (/portrait/i.test(device) && width > height) return false;
+  if (/landscape/i.test(device) && height > width) return false;
+  if (/duo/i.test(device)) return true; // folds, so it has several shapes
+  if (/iphone/i.test(device)) return between(1.7, 2.3);
+  if (/ipad/i.test(device)) return between(1.3, 1.56);
+  if (/watch/i.test(device)) return height > width && between(1.1, 1.35);
+  return width > height && between(1.52, 1.8); // Macs
 }
 
 // A camera photo has exposure data in its EXIF; a screenshot doesn't.
