@@ -226,6 +226,8 @@
     width: calc(100% * var(--share));
     margin: 0;
     scroll-snap-align: start;
+    /* Same as the page: accessibility checks can't see what's behind a photo that's scrolled out */
+    background-color: var(--bg-page);
   }
   .prose .photo-swipe img {
     width: 100%;
