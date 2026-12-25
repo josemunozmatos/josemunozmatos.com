@@ -158,7 +158,7 @@ So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi
 
 It's also been much faster, and the speeds have been unbelievable. Watching movies, streaming in 4K, work meetings, everything is super fast. There's basically no dead spot in the house, including the bedroom and the office.
 
-The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Apart from that, everything is perfect.
+The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Ultimately, I might need another access point there. Apart from that, everything is perfect.
 
 Here's how it all looks in the UniFi app:
 
@@ -172,8 +172,6 @@ Here's how it all looks in the UniFi app:
 
 I would definitely recommend it to anyone who is a little tech savvy. You don't need to be a network expert, but you need to know the basics of how Ethernet works. It's a great fit if you work from home and want a rock solid system, with the flexibility to have multiple access points and to grow. The cameras and security stuff are an add-on. I know UniFi is meant for offices, but it works for a house too.
 
-### What's next
-
-I have the extender for now, but ultimately, I might need another access point for the garage. The smart lights there require 2.4 GHz, and the Wi-Fi doesn't reach them as well. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
+I'm adding more cameras little by little, so I can write about that later.
 
 But yeah, that's the main deal! If you need help or have any questions, let me know!
