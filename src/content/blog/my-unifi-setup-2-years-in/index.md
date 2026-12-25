@@ -122,11 +122,13 @@ The one in my office and the one in my bedroom are both the UniFi Flex Mini. Tho
 
 The living room access point is mounted on the side of the BESTÅ, with the cable going through a grommet. For the bedroom and the office, the cable comes out of those same 2-gang wall boxes. I passed it through the Decora plate, then used Command strips to attach the access point to the plate, so it looks as sleek as possible.
 
-<div class="photo-swipe">
+<div class="photo-grid">
 
-![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg "The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet")
-![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg "The office access point, behind my LEGO shelf")
-![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg "The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle")
+![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg)
+![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg)
+![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg)
+
+From left to right: the living room, the office (behind my LEGO shelf) and the bedroom.
 
 </div>
 
