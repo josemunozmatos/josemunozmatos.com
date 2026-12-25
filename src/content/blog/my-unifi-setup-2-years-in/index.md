@@ -1,7 +1,7 @@
 ---
 id: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 notionId: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
-title: "My UniFi Setup, 2 Years In"
+title: "My UniFi Home Network Setup, 2 Years In"
 date: 2026-12-24
 excerpt: "How I planned, wired and set up UniFi in our new house in Puerto Rico, plus a full setup tour and parts list after 2 years."
 image: "./my-unifi-setup-2-years-in-16.jpg"

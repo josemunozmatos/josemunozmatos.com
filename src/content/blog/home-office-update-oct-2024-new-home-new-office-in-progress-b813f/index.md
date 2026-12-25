@@ -66,7 +66,7 @@ I also want to add a small TV and a small couch to see if I can create a small g
 
 ![](./image-5.jpg)
 
-This is a sneak peek for another blog post. I went full Unifi on the new house, and this is one of the 3 Access Points I have around the house. I also have a direct Ethernet connection going to a small switch below my desk, providing 1 GB speed to my laptop. Stay tuned for more on this!
+This is a sneak peek for [another blog post](/blog/my-unifi-setup-2-years-in). I went full Unifi on the new house, and this is one of the 3 Access Points I have around the house. I also have a direct Ethernet connection going to a small switch below my desk, providing 1 GB speed to my laptop. Stay tuned for more on this!
 
 I hope you enjoyed this update! I will post a more final look once I finish up and will also update my [Uses](/uses) page with the new gear. If you have any questions let me know!
 
