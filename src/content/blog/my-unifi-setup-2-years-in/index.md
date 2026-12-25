@@ -57,11 +57,25 @@ These diagrams show how everything connects.
 
 ![Network map from the internet to every device](./my-unifi-setup-2-years-in-2.png "Network map showing how everything connects, made with Claude")
 
-### The main rack
+### First floor: The main rack
 
-The main rack sits in the living room inside an IKEA BESTÅ under the TV, since the house has no network closet. Finding a rack that fit took some searching, and I went with one from Amazon.
+The main rack sits in the living room inside an IKEA BESTÅ under the TV, since the house has no network closet.
+
+<div class="photo-swipe">
+
+![The living room with the BESTÅ closed. One of the access points is mounted on the side](./my-unifi-setup-2-years-in-24.jpg "The living room with the BESTÅ closed. One of the access points is mounted on the side")
+![Same BESTÅ with the door open, and there's the rack](./my-unifi-setup-2-years-in-23.jpg "Same BESTÅ with the door open, and there's the rack")
+
+</div>
+
+Finding a rack that fit took some searching, and I went with one from Amazon.
+
+<div class="photo-swipe">
 
 ![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
+![A closer look at the Pro Max 24 PoE on top, the patch panel in the middle and the Dream Machine SE at the bottom](./my-unifi-setup-2-years-in-22.jpg "A closer look at the Pro Max 24 PoE on top, the patch panel in the middle and the Dream Machine SE at the bottom")
+
+</div>
 
 After a lot of decision paralysis, I ended up spending a little bit more and going with the Dream Machine SE, because it had the ports for the cameras, the storage for the recordings and UniFi Protect.
 
@@ -85,7 +99,7 @@ I also have the Apple TV in there, the hubs for my Eufy cameras, my Homebridge a
 
 Eventually, when I clean this up, I want to move all the smart hubs to the unit on the far right, because I worry they get overheated in there. I also want to install more fans on each side so the air circulation is better.
 
-### Upstairs and my desk
+### Upstairs: My office and bedroom
 
 The second switch sits upstairs in another BESTÅ unit. It's smaller, which was a comfortable size for the second floor, but I still wanted PoE to connect all the rooms. Maybe it's overkill, but it works. It's connected to the main one with a 10G link. That spot is like the main hub up there, and everything goes from there to the bedroom and the office.
 
@@ -106,6 +120,10 @@ The Ethernet runs go into regular 2-gang wall boxes, the same kind you'd use for
 </div>
 
 I also wanted Ethernet right to my workstation, so I have a simple switch at my desk connected to my CalDigit hub. Each time the laptop is connected, I have Ethernet.
+
+![My desk today, with the CalDigit hub mounted under it on the left](./my-unifi-setup-2-years-in-25.jpg "My desk today, with the CalDigit hub mounted under it on the left")
+
+An updated desk setup post is coming soon. For now, you can check out [the old one from October 2024](/blog/home-office-update-oct-2024-new-home-new-office-in-progress-b813f).
 
 <div class="photo-swipe">
 
