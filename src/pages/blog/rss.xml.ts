@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getImage } from 'astro:assets';
 import { cardsAsLinks } from '../../lib/cards';
+import { feedImages } from '../../lib/feed-images';
 import { getPosts } from '../../lib/posts';
 import { site } from '../../lib/site';
 
@@ -23,7 +24,7 @@ export async function GET(context: APIContext) {
         link,
         pubDate: date,
         description: rssDescription ?? excerpt ?? '',
-        content: absolute(await cardsAsLinks(post.rendered?.html ?? '', post.id)) + reply,
+        content: absolute(await feedImages(await cardsAsLinks(post.rendered?.html ?? '', post.id), post.filePath ?? '')) + reply,
         customData: media,
       };
     }),
