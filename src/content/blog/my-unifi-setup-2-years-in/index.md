@@ -181,7 +181,7 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 
 ## Two years in
 
-So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
+So far, so good. It's been 2 years, no hiccups. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccups at all.
 
 It's also been much faster, and the speeds have been unbelievable. Watching movies, streaming in 4K, work meetings, everything is super fast. There's basically no dead spot in the house, including the bedroom and the office.
 
