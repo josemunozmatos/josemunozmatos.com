@@ -161,6 +161,19 @@ A link goes on words already in the text. Links to his own site are full address
 
 `npm run check`, then `npm run build`. If one fails, fix what the post caused, or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
 
+### SEO pass
+
+Every post, on the built page (`dist/blog/<slug>.html`). It never changes his words: fix what Claude writes (summary, alt text), and suggest the rest in the staging message, in plain words.
+
+- **Title:** says what the post is about with the words someone would search for, under about 60 characters. If not, suggest 2 or 3 in his style. He picks.
+- **Summary:** follows the rules in step 3, and has the main product, place or project in it.
+- **Headings:** in order (no `####` right after a `##`), and a few name the topic. Suggest, don't change.
+- **Images:** all have alt text, and the featured image shows in the link preview (`og:image`).
+- **Links to this post:** search `src/content/blog/` for older posts about the same thing, above all ones that promised it ("stay tuned"). Suggest up to 3, on words already there. After his yes, add them in the same pull request.
+- **Article details:** the page has a `BlogPosting` block with the right title and date, and the canonical address is `https://www.josemunozmatos.com/blog/<slug>`. The site adds both by itself; if one is missing, something broke.
+
+No keyword stuffing, and no text added only for Google.
+
 ## 6. Staging
 
 1. Commit `content: publish "<title>"`, push, and open a pull request. In it: the staging link, the frontmatter, every text fix (before → after), notes left out, what was done to each photo, alt text, and links added and suggested.

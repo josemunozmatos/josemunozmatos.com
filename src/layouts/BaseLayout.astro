@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+import { isoDate } from '../lib/posts';
 import { feeds, pagePath, site } from '../lib/site';
 import { Font, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -13,11 +14,25 @@ interface Props {
   description?: string;
   image?: ImageMetadata;
   type?: 'website' | 'article';
+  /** Blog posts: the publish date, for the article details search engines read. */
+  published?: Date;
 }
 
-const { title, description, image = defaultOg, type = 'website' } = Astro.props;
+const { title, description, image = defaultOg, type = 'website', published } = Astro.props;
 const canonical = new URL(pagePath(Astro.url.pathname), site.url).href;
 const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', quality: 80 })).src, site.url).href;
+
+// Structured data (schema.org): tells Google this is a post, who wrote it and when.
+const article = published && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title.replace(/\s+/g, ' ').trim(),
+  description,
+  image: og,
+  datePublished: isoDate(published),
+  author: { '@type': 'Person', name: site.name, url: new URL('/about', site.url).href },
+  mainEntityOfPage: canonical,
+};
 ---
 
 <!doctype html>
@@ -52,6 +67,7 @@ const og = new URL((await getImage({ src: image, width: 1200, format: 'jpeg', qu
     <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
     {feeds.map((f) => <link rel="alternate" type="application/rss+xml" title={f.title} href={new URL(f.href, site.url)} />)}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {article && <script is:inline type="application/ld+json" set:html={JSON.stringify(article).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
   <body>
