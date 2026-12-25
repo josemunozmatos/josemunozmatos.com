@@ -125,7 +125,7 @@ The living room access point is mounted on the side of the BESTÅ, with the cabl
 <div class="photo-grid">
 
 ![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg)
-![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg)
+![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-21.jpg)
 ![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg)
 
 From left to right: the living room, the office (behind my LEGO shelf) and the bedroom.
