@@ -116,8 +116,6 @@ I also wanted Ethernet right to my workstation, so I have a simple switch at my 
 
 There's another small switch in a drawer in my bedroom, and that one is a mess too haha but it gives Ethernet to our Apple TV and our Lutron and IKEA smart hubs.
 
-![The messy drawer in my bedroom where the other small switch lives](./my-unifi-setup-2-years-in-12.jpg "The messy drawer in my bedroom where the other small switch lives")
-
 The one in my office and the one in my bedroom are both the UniFi Flex Mini. Those don't have PoE, but it doesn't matter there. I also mounted a UniFi Flex outside, so I can connect the camera from there. That one does have PoE, and it's made for outdoors too.
 
 ### The access points
@@ -154,10 +152,6 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 | Ethernet cable | Cat6, 1000 ft ([Monoprice](https://www.monoprice.com/Product?p_id=8102)) | 1 | $230 |
 | **Total** | | | **about $3,213** |
 
-![Every UniFi device in the house, from the UniFi app](./my-unifi-setup-2-years-in-18.png "Every UniFi device in the house, from the UniFi app")
-
-![All the devices connected with Ethernet. Everything that can be wired, is](./my-unifi-setup-2-years-in-19.png "All the devices connected with Ethernet. Everything that can be wired, is")
-
 ## Two years in
 
 So far, so good. It's been 2 years, no hiccup. Literally the few times the Wi-Fi has gone bad were because of the provider. UniFi has had no hiccup at all.
@@ -166,7 +160,15 @@ It's also been much faster, and the speeds have been unbelievable. Watching movi
 
 The only weak area is outside, like the garage. Some of the smart lights barely got any signal, so I had to add an extender. Apart from that, everything is perfect.
 
+Here's how it all looks in the UniFi app:
+
+<div class="photo-swipe">
+
 ![A normal day on the network, 2 years in and no hiccups from UniFi](./my-unifi-setup-2-years-in-20.png "A normal day on the network, 2 years in and no hiccups from UniFi")
+![Every UniFi device in the house, from the UniFi app](./my-unifi-setup-2-years-in-18.png "Every UniFi device in the house, from the UniFi app")
+![All the devices connected with Ethernet. Everything that can be wired, is](./my-unifi-setup-2-years-in-19.png "All the devices connected with Ethernet. Everything that can be wired, is")
+
+</div>
 
 I would definitely recommend it to anyone who is a little tech savvy. You don't need to be a network expert, but you need to know the basics of how Ethernet works. It's a great fit if you work from home and want a rock solid system, with the flexibility to have multiple access points and to grow. The cameras and security stuff are an add-on. I know UniFi is meant for offices, but it works for a house too.
 
@@ -174,4 +176,4 @@ I would definitely recommend it to anyone who is a little tech savvy. You don't 
 
 I have the extender for now, but ultimately, I might need another access point for the garage. The smart lights there require 2.4 GHz, and the Wi-Fi doesn't reach them as well. That can be its own chapter. I'm also adding more cameras little by little, so I can write about that later.
 
-But yeah, that's the main deal! If you have any questions let me know!
+But yeah, that's the main deal! If you need help or have any questions, let me know!
