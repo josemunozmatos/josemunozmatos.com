@@ -66,7 +66,7 @@ The main rack sits in the living room inside an IKEA BESTÅ under the TV, since 
 ![The living room with the BESTÅ closed. One of the access points is mounted on the side](./my-unifi-setup-2-years-in-24.jpg)
 ![Same BESTÅ with the door open, and there's the rack](./my-unifi-setup-2-years-in-23.jpg)
 
-The living room with the BESTÅ closed, and the same BESTÅ with the door open. There's the rack!
+The living room with the BESTÅ closed, and with the door open so you can see the rack
 
 </div>
 
