@@ -53,7 +53,7 @@ José gives a link, a title or "the post about X". If several match, list them a
 - **`keep`** is what the photo is about, with some room. Cut empty floor, blank wall and half-visible things at the edges.
 - **`ratio`**: landscape photos `3:2`, portrait photos `4:5`, the same for all of a post's photos.
 - **`light`**: a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
-- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never put one in the recipe: that turns the frame off.
+- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never resize or crop one, and never put one in the recipe: that turns the frame off.
 - **`NOT FRAMED` warnings:** look at each one. If it's a diagram, fine. If it's a device screenshot, the copy was resized or cropped, so the frame can't fit: ask José for the original at the top of the staging message. Never stretch it, force a frame on it or stay quiet about it. The post doesn't go live until he sends it or says to leave it without a frame. If something private was blurred, blur the original the same way, without cropping it.
 - **Other screenshots** (part of a window): only `keep`, to trim uneven empty margins.
 - **Diagrams, drawings, GIFs:** not in the recipe.
@@ -123,6 +123,11 @@ José doesn't have to fill in any of this. What the source has always wins; Clau
 - In his voice, first person, saying what's really in the post, with the words someone would search for (the product, the place, the project).
 - Nothing the post doesn't say, no repeating the title, no "In this post", no teaser question.
 
+**The featured image** (`image`) goes at the top of the post and in link previews. José always chooses it, so ask in the staging message, without holding the page back:
+
+- **Notion has a cover:** put it on staging and ask if he wants to keep it or add another one.
+- **No cover:** put the best photo from the post on staging, say which one and why, and ask if he wants to keep it, add his own, or set a cover in Notion. The best photo is sharp, landscape, about the topic and good on its own. Skip the image that opens the post, or it shows twice in a row.
+
 **Tags, category and series:** run `node scripts/publish-links.mjs --index` and copy what his closest posts use. Only pick a tag if the post is really about it.
 
 | Field | Value |
@@ -134,8 +139,9 @@ José doesn't have to fill in any of this. What the source has always wins; Clau
 | `date` | Notion "Date Published", else the day it goes live (today for now, see step 7) |
 | `excerpt` | Notion "Summary", else write it |
 | `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. It replaces the summary in the RSS feed. |
-| `image`, `imageAlt` | Notion's cover, else the first image. `showImage: true` for "Show Main Image in Blog Post?" |
-| `showExcerpt`, `featured` | Notion "Show subtitle in blog post?", "Featured in Homepage?". `featured` puts it in the homepage list: if the source doesn't say, leave it off and ask on staging. |
+| `image`, `imageAlt` | The featured image (below). `showImage: true` for "Show Main Image in Blog Post?" |
+| `showExcerpt` | Notion "Show subtitle in blog post?" |
+| `featured` | Always `true`: every post goes in the homepage list unless José says no. An unchecked "Featured in Homepage?" in Notion is not a no. It also shows the featured image at the top of the post. |
 | `tags` | Notion Tags, else 1–4 from `src/content/tags/` that aren't `draft: true`. A new tag needs José's OK. |
 | `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
 | `designPost` | Only if José says so |
@@ -154,6 +160,19 @@ A link goes on words already in the text. Links to his own site are full address
 ## 5. Check
 
 `npm run check`, then `npm run build`. If one fails, fix what the post caused, or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
+
+### SEO pass
+
+Every post, on the built page (`dist/blog/<slug>.html`). It never changes his words: fix what Claude writes (summary, alt text), and suggest the rest in the staging message, in plain words.
+
+- **Title:** says what the post is about with the words someone would search for, under about 60 characters. If not, suggest 2 or 3 in his style. He picks.
+- **Summary:** follows the rules in step 3, and has the main product, place or project in it.
+- **Headings:** in order (no `####` right after a `##`), and a few name the topic. Suggest, don't change.
+- **Images:** all have alt text, and the featured image shows in the link preview (`og:image`).
+- **Links to this post:** search `src/content/blog/` for older posts about the same thing, above all ones that promised it ("stay tuned"). Suggest up to 3, on words already there. After his yes, add them in the same pull request.
+- **Article details:** the page has a `BlogPosting` block with the right title and date, and the canonical address is `https://www.josemunozmatos.com/blog/<slug>`. The site adds both by itself; if one is missing, something broke.
+
+No keyword stuffing, and no text added only for Google.
 
 ## 6. Staging
 
