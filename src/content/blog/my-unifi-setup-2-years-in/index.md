@@ -61,19 +61,23 @@ These diagrams show how everything connects.
 
 The main rack sits in the living room inside an IKEA BESTÅ under the TV, since the house has no network closet.
 
-<div class="photo-swipe">
+<div class="photo-grid">
 
-![The living room with the BESTÅ closed. One of the access points is mounted on the side](./my-unifi-setup-2-years-in-24.jpg "The living room with the BESTÅ closed. One of the access points is mounted on the side")
-![Same BESTÅ with the door open, and there's the rack](./my-unifi-setup-2-years-in-23.jpg "Same BESTÅ with the door open, and there's the rack")
+![The living room with the BESTÅ closed. One of the access points is mounted on the side](./my-unifi-setup-2-years-in-24.jpg)
+![Same BESTÅ with the door open, and there's the rack](./my-unifi-setup-2-years-in-23.jpg)
+
+The living room with the BESTÅ closed, and the same BESTÅ with the door open. There's the rack!
 
 </div>
 
 Finding a rack that fit took some searching, and I went with one from Amazon.
 
-<div class="photo-swipe">
+<div class="photo-grid">
 
-![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg "The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE")
-![A closer look at the Pro Max 24 PoE on top, the patch panel in the middle and the Dream Machine SE at the bottom](./my-unifi-setup-2-years-in-22.jpg "A closer look at the Pro Max 24 PoE on top, the patch panel in the middle and the Dream Machine SE at the bottom")
+![The main rack, inside an IKEA BESTÅ under the TV: Pro Max 24 PoE, Cat6 patch panel and Dream Machine SE](./my-unifi-setup-2-years-in-3.jpg)
+![A closer look at the Pro Max 24 PoE on top, the patch panel in the middle and the Dream Machine SE at the bottom](./my-unifi-setup-2-years-in-22.jpg)
+
+The main rack up close: Pro Max 24 PoE on top, Cat6 patch panel in the middle and Dream Machine SE at the bottom
 
 </div>
 
@@ -121,16 +125,18 @@ The Ethernet runs go into regular 2-gang wall boxes, the same kind you'd use for
 
 I also wanted Ethernet right to my workstation, so I have a simple switch at my desk connected to my CalDigit hub. Each time the laptop is connected, I have Ethernet.
 
-![My desk today, with the CalDigit hub mounted under it on the left](./my-unifi-setup-2-years-in-25.jpg "My desk today, with the CalDigit hub mounted under it on the left")
+<div class="photo-grid">
 
-An updated desk setup post is coming soon. For now, you can check out [the old one from October 2024](/blog/home-office-update-oct-2024-new-home-new-office-in-progress-b813f).
+![My desk today, with the CalDigit hub mounted under it on the left](./my-unifi-setup-2-years-in-25.jpg)
 
-<div class="photo-swipe">
+![My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet](./my-unifi-setup-2-years-in-10.jpg)
+![The small UniFi switch under the desk that feeds the CalDigit](./my-unifi-setup-2-years-in-11.jpg)
 
-![My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet](./my-unifi-setup-2-years-in-10.jpg "My CalDigit hub, mounted under the desk. I plug in the laptop and I have Ethernet")
-![The small UniFi switch under the desk that feeds the CalDigit](./my-unifi-setup-2-years-in-11.jpg "The small UniFi switch under the desk that feeds the CalDigit")
+My desk today, and below it, the CalDigit hub mounted under the desk and the small UniFi switch that feeds it
 
 </div>
+
+An updated desk setup post is coming soon. For now, you can check out [the old one from October 2024](/blog/home-office-update-oct-2024-new-home-new-office-in-progress-b813f).
 
 There's another small switch in a drawer in my bedroom, and that one is a mess too haha but it gives Ethernet to our Apple TV and our Lutron and IKEA smart hubs.
 
@@ -143,10 +149,11 @@ The living room access point is mounted on the side of the BESTÅ, with the cabl
 <div class="photo-grid">
 
 ![The living room access point, mounted on the side of the BESTÅ with the cable going through a grommet](./my-unifi-setup-2-years-in-13.jpg)
-![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-21.jpg)
+
+![The office access point, behind my LEGO shelf](./my-unifi-setup-2-years-in-16.jpg)
 ![The bedroom access point, a UniFi U7 Pro Wall, attached to the wall plate with Command strips, with the Ethernet cable coming through the middle](./my-unifi-setup-2-years-in-15.jpg)
 
-From left to right: the living room, the office (behind my LEGO shelf) and the bedroom.
+The living room access point on top. Below, the office (behind my LEGO shelf) and the bedroom.
 
 </div>
 
