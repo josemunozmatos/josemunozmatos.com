@@ -67,9 +67,12 @@ The food was amazing and better than I remembered! Everything was fresh and flav
 
 Here are some pics at the restaurant:
 
-![](./resized-images-4-2.png)
+<div class="photo-grid">
 
+![](./resized-images-4-2.png)
 ![](./resized-images-27.png)
+
+</div>
 
 ### Monorail Resort Hopping
 
@@ -107,13 +110,14 @@ We walked to our favorite ride at Disney to get to Epcot: the Skyliner! It's jus
 
 ### Epcot
 
+<div class="photo-grid">
+
 ![](./epcot.png)
-
 ![](./resized-images-2.png)
-
 ![](./resized-images-3-2.png)
-
 ![](./resized-images-5.png)
+
+</div>
 
 We spent the entire day in Epcot, and it was terrific. Because there were not many rides in Epcot that we wanted to ride, we had time to take it slow and enjoy the view and activities that the Festival of the Arts had to offer. We were lucky to see the start of the setup for the Flower Festival, which had beautiful flower beds and topiaries!
 
