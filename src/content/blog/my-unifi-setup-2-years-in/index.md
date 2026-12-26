@@ -2,7 +2,7 @@
 id: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 notionId: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 title: "My UniFi Home Network Setup, 2 Years In"
-date: 2026-12-24
+date: 2026-12-25
 excerpt: "How I planned, wired and set up UniFi in our new house in Puerto Rico, plus a full setup tour and parts list after 2 years."
 image: "./my-unifi-setup-2-years-in-16.jpg"
 imageAlt: "The office access point on the wall, behind a shelf with books and LEGO sets"
@@ -43,7 +43,7 @@ Originally I planned 1 for each floor, but I added an extra one for the office, 
 
 Wiring everything was the big challenge. I was lucky here. The newer houses in Puerto Rico usually come pre-wired for cable TV in every room, so I could reuse those runs, which go through the entire house. I bought a cable fish (I had no idea these things existed lol) and fished Ethernet through the whole house to every room. I even extended a run to the outside, to where the cable provider comes in. It took me about 2 weeks.
 
-It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make makeshift tape tips to get them through. It was a whole thing.
+It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make my own tape tips to get them through. It was a whole thing.
 
 After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
 
@@ -85,7 +85,7 @@ After a lot of decision paralysis, I ended up spending a little bit more and goi
 
 {{unifi-dream-machine-se}}
 
-I also got the biggest UPS battery available to make sure there are no hiccups. The power goes out a lot, and even though we have a Tesla Powerwall, I don't want the Dream Machine to ever go down.
+I also got a UPS battery to make sure there are no hiccups. The power goes out a lot, and even though we have a Tesla Powerwall, I don't want the Dream Machine to ever go down.
 
 Because the cabinet is closed, I added a HomeKit temperature sensor and cut a hole in the bottom to fit a fan.
 
@@ -93,7 +93,7 @@ Because the cabinet is closed, I added a HomeKit temperature sensor and cut a ho
 
 ### Still a mess
 
-So here's my current main rack. I know it's a mess, but if I waited until I organized it, I would never post it haha. I told myself I'd get it running and organize it later, and it's been 2 years. The Ethernet cables are fine. It's the power, the hubs, the bricks, everything.
+So here's my main rack before I tidied it up a little for the photos. I know it's a mess, but if I waited until I organized it, I would never post it haha. I told myself I'd get it running and organize it later, and it's been 2 years. The Ethernet cables are fine. It's the power, the hubs, the bricks, everything.
 
 ![The main rack with both cabinet doors open, power bricks, smart hubs and all. 2 years later and it's still a mess](./my-unifi-setup-2-years-in-5.jpg "The main rack with both cabinet doors open, power bricks, smart hubs and all. 2 years later and it's still a mess")
 
@@ -161,7 +161,7 @@ The living room access point on top. Below, the office (behind my LEGO shelf) an
 
 ### The full parts list
 
-This part was very cool. I sent Claude pictures of my rack and screenshots from the UniFi app, and it found each product, the links and the pricing. This would have taken me a lot of time. These are today's list prices, not what I paid.
+This part was very cool. I sent Claude pictures of my rack and screenshots from the UniFi app, and it found each product, the links and the pricing. This would have taken me a lot of time. These are the list prices as of December 2026, not what I paid.
 
 | Part | Model | Qty | Price |
 | --- | --- | ---: | ---: |
