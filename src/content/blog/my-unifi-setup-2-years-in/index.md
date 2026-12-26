@@ -43,20 +43,20 @@ Originally I planned 1 for each floor, but I added an extra one for the office, 
 
 Wiring everything was the big challenge. I was lucky here. The newer houses in Puerto Rico usually come pre-wired for cable TV in every room, so I could reuse those runs, which go through the entire house. I bought a cable fish (I had no idea these things existed lol) and fished Ethernet through the whole house to every room. I even extended a run to the outside, to where the cable provider comes in. It took me about 2 weeks.
 
-It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make my own tape tips to get them through. It was a whole thing.
-
-After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
-
 <div class="photo-grid">
 
-![Me on the living room floor, behind a pile of UniFi boxes](./my-unifi-setup-2-years-in-26.jpg)
+![The BESTÅ under construction, with the doors open, cables on the floor and tools around](./my-unifi-setup-2-years-in-28.jpg)
 
 ![Our dog Max next to the UniFi switch and the Dream Machine SE, with cables everywhere](./my-unifi-setup-2-years-in-27.jpg)
-![The BESTÅ under construction, with the doors open, cables on the floor and tools around](./my-unifi-setup-2-years-in-28.jpg)
+![Me on the living room floor, behind a pile of UniFi boxes](./my-unifi-setup-2-years-in-26.jpg)
 
 Setting everything up, with Max supervising
 
 </div>
+
+It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make my own tape tips to get them through. It was a whole thing.
+
+After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
 
 So here's the full tour.
 
