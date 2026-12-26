@@ -2,7 +2,7 @@
 // command (.claude/skills/publish/SKILL.md).
 //
 //   node scripts/publish-links.mjs src/content/blog/<slug>/index.md [--fix]
-//   node scripts/publish-links.mjs --index
+//   node scripts/publish-links.mjs --index [words…]
 //
 // For a post it reports:
 //   - external links that are broken (4xx, 5xx, no answer) or redirect elsewhere
@@ -17,7 +17,8 @@
 //
 // --index prints every published post (slug, title, date, tags, category, series,
 // excerpt) as JSON, so the publish command can link José's older posts and pick
-// the same tags as similar ones.
+// the same tags as similar ones. With words, only the posts that have at least one
+// of them, best match first, 15 at most: --index unifi "home office" network
 //
 // Prints a readable list, then a JSON report on the last line.
 
@@ -30,7 +31,16 @@ const aff = JSON.parse(await readFile(join(root, 'scripts/affiliates.json'), 'ut
 const args = process.argv.slice(2);
 
 if (args.includes('--index')) {
-  console.log(JSON.stringify(await postIndex()));
+  const words = args.filter((a) => !a.startsWith('--')).map(plain);
+  const all = await postIndex();
+  if (!words.length) console.log(JSON.stringify(all));
+  else {
+    // A word in the title, address or tags says more than one in the summary.
+    const score = (p) => words.reduce((sum, w) => sum + (plain([p.slug, p.title, p.series, p.category, ...p.tags].join(' ')).includes(w) ? 3 : plain(p.excerpt ?? '').includes(w) ? 1 : 0), 0);
+    const found = all.map((p) => [score(p), p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]);
+    console.log(found.slice(0, 15).map(([, p]) => JSON.stringify(p)).join('\n'));
+    console.log(`${found.length} of ${all.length} posts match${found.length > 15 ? ', showing the best 15' : ''}`);
+  }
   process.exit(0);
 }
 
@@ -139,6 +149,11 @@ async function internalExists(path) {
     return existsSync(join(base, `${slug}.md`)) || existsSync(join(base, slug, 'index.md'));
   }
   return existsSync(join(root, 'src/pages', `${p || '/index'}.astro`)) || existsSync(join(root, 'src/pages', p, 'index.astro')) || existsSync(join(root, 'public', p));
+}
+
+// Lowercase, no accents, and dashes as spaces, so "home office" finds home-office.
+function plain(text) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/-/g, ' ');
 }
 
 async function postIndex() {
