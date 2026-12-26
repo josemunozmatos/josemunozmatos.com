@@ -1,0 +1,106 @@
+---
+name: share
+description: Turn one of José's blog posts into posts for his social accounts (Threads, his professional Instagram and LinkedIn), each written for what that account is for, and only where the post fits. Writes the text, makes the Instagram pictures and hands everything over for José to post. Use when José says "/share", "share this post", "help me share it", "posts for my social", "make the Instagram for this post", or right after a post goes live.
+---
+
+# Share a blog post
+
+Claude writes and makes the pictures. **José posts.** Never post, schedule or log in to an account for him.
+
+**find the post → decide where it fits → write → pictures → hand over → save the links**
+
+## 0. Read first
+
+- `~/Developer/josemunozmatos-rebuild/social.md`: what each account is for, its language, his real posts. It wins over this file.
+- `~/Developer/josemunozmatos-rebuild/voice.md`: his voice in English.
+- `~/Desktop/ux-consulting/VOICE.md`: his voice in Spanish, for Instagram.
+
+The first two aren't in git. If one is missing, say so and stop: don't guess his goals or his voice. If only the third is missing, use what `social.md` says about it.
+
+Never quote these files in the repo, a commit or a pull request: the repo is public.
+
+## 1. The post
+
+The one José names, else the newest in `src/content/blog/`. Read all of it. The page has to be live before he posts, or the link preview comes out empty: open `https://www.josemunozmatos.com/blog/<slug>`. If it's only on staging, make the drafts and tell him to wait.
+
+Everything comes from the post: facts, numbers, opinions, photos. Nothing made up, nothing "improved". If a draft needs something the post doesn't say, ask or leave it out.
+
+## 2. Where it fits
+
+Decide before writing, one line of why for each:
+
+| Account | Share it when |
+| --- | --- |
+| Threads | Always |
+| Instagram | It shows design work or process, **or** it shows him as a person and has good photos. The mix in `social.md` is for the whole account, so a personal post is fine; mention it if the last few shared were all personal. |
+| LinkedIn | There's a real work angle, and it's a main part of the post. One sentence about work in a gadget post isn't one. |
+
+Skipping is a good answer. Say it in one line and don't write a draft "just in case". If José wants it anyway, write it.
+
+## 3. Write
+
+Start from the most real moment in the post (something funny, annoying or that he loved), not from a summary. Each account gets its own idea: never the same text cut to three sizes.
+
+**Threads.** 2 different options, one or two short sentences each, then the link. If it sounds like a post *about* a post, make it plainer. It's fine if it's almost nothing.
+
+**Instagram.** One caption, 2 to 5 short sentences, written in the account's language from zero, not translated. The first line has to work alone, because the rest is cut. Links don't work in captions: say the full post is at the link in his bio, once, and that it's in English if the caption isn't. Hashtags at the end. Add alt text for each picture.
+
+**LinkedIn.** One post, 60 to 150 words, about one thing he did or decided at work or in a project, and why. Plain first line. The link goes at the end.
+
+**Read every draft again** next to his real posts in `social.md`. Take out hooks, questions made to get replies, lists of three, em dashes, "it's not X, it's Y", lessons at the end, and any word he wouldn't say out loud.
+
+## 4. Instagram pictures
+
+Three kinds. Make the ones that fit, and recommend one:
+
+- **`photos`**, a photo carousel: the post is about something you can see. 3 to 8 photos, the best one first (not always the featured image), in an order that tells the story. Leave out photos that repeat.
+- **`slides`**, designed slides: the post explains something, like a process, a decision or a how-to. 4 to 8 slides, one idea each, few words. Mix in real photos and screenshots with `fit`.
+- **`story`**: one picture with an empty spot at the bottom for the link sticker. Always make it: it's the only one with a link people can tap, and it goes with either of the others.
+
+Work in `~/Developer/josemunozmatos-rebuild/.cache/share/<slug>/` (not in git). Write `slides.json` there and run, from the repo:
+
+```
+node scripts/share-slides.mjs <folder>/slides.json
+```
+
+```json
+{
+  "photos": "src/content/blog/<slug>",
+  "sets": {
+    "photos": [{ "tpl": "photo", "img": "<slug>-3.jpg", "pos": "60% 50%" }],
+    "slides": [{ "tpl": "text", "theme": "light", "kicker": "EL PROBLEMA", "title": "Una casa de\n==concreto==.", "body": "…" }],
+    "story": [{ "tpl": "card", "kicker": "NUEVO EN EL BLOG", "img": "<slug>-3.jpg", "title": "…", "body": "…" }]
+  }
+}
+```
+
+| Template | What it is |
+| --- | --- |
+| `photo` | One photo, full bleed, cut to 4:5. `pos` moves the cut. For portrait and square photos, or a landscape one where only the middle matters. |
+| `stack` | Two landscape photos, one above the other (`imgs`, and `pos` as a list). The best way to show his 3:2 photos: almost nothing is cut. |
+| `fit` | The whole picture on the dotted background, with a `kicker` and maybe a `title`. **Always for screenshots and diagrams**, which are never cropped. |
+| `card` | Story only: photo, `title`, `body`. `"whole": true` shows a screenshot without cropping it. |
+| `text`, `list`, `quote`, `step`, `check`, `cards`, `cta` | Text slides. `list` takes `items`; `quote` takes `quote` and `who`; `step` takes `num` and `total`; `cards` takes 4 `cards` with `h` and `b`; `cta` takes `button`. |
+| `fig`, `duo` | One or two drawings in a dashed frame, like his patent slides. |
+
+`theme` is `light`, `paper`, `navy` or `blue`. In text, `==words==` is the selection box (once per set, on the cover), `*words*` is blue, and `\n` breaks the line. Break titles yourself.
+
+- Photos have no text on them. The words go in the caption.
+- Use only the pictures in the post's folder: private things are already blurred there. Never the originals.
+- Blue slides are for the end, and there's no sales line on them.
+
+Look at everything before showing it: `node scripts/publish-look.mjs sheet <folder>/photos <scratchpad>/photos.jpg`, and the same for the other sets. Check that nothing important was cut, no photo looks blurry, nobody is cut in half, no address, serial number, stranger's face or plan of the house shows (fine in a blog post isn't always fine on Instagram), small text can be read on a phone, and there's no red "TOO MUCH TEXT" bar.
+
+## 5. Hand over
+
+Save all the text in `<folder>/share.md`, then send José one message:
+
+1. One line per account: yes or skipped, and why.
+2. Each text in its own code block, ready to copy, link included.
+3. The pictures, and which kind you'd go with and why. Use `SendUserFile` if it's there, so he can save them from his phone.
+
+He picks, edits and posts. If he changes a text, save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
+
+## 6. Save the links
+
+Threads posts show as a reply link at the bottom of the blog post. When José sends the link to his, put it in the post's `threadsUrl`, without anything after `?`, on a `content/<slug>-links` branch and pull request. Don't chase him for it.

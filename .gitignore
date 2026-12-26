@@ -31,5 +31,8 @@ pnpm-debug.log*
 voice.md
 voice-test-samples.md
 
+# What each social account is for (kept local)
+social.md
+
 # Webflow export image cache
 .cache/
