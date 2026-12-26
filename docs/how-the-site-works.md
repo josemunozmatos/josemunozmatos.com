@@ -64,9 +64,9 @@ Never commit to `main`.
 
 ## Publishing a blog post
 
-Say "publish" (or `/publish`) with a Notion, Craft or Claude doc link, a post title or a folder. The steps: find the post → read → photos (ask) → write → links → check → staging → José looks → live → update the source. Changes on staging happen only on the site; Notion (or wherever he wrote it) is updated once, after it's live. Each round of changes can be a new chat: the pull request has what it needs. The steps are written in one place, `.claude/skills/publish/SKILL.md`.
+Say "publish" (or `/publish`) with a Notion, Craft or Claude doc link, a post title or a folder. The steps: find the post → read → photos (ask) → write → links → check → staging → José looks → live → update the source. Changes on staging happen only on the site; Notion (or wherever he wrote it) is updated once, after it's live. Each round of changes can be a new chat: the pull request has what it needs. The steps are in `.claude/skills/publish/SKILL.md`; the parts only some posts need (going live, fixing photos, product cards, Craft and Claude docs) are in files next to it.
 
-It uses four scripts: `scripts/publish-look.mjs` (all the photos on one sheet, or a zoom on one), `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS; the photo math is in `publish-photos.mjs`), `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`) and `scripts/publish-staging.mjs` (check, build, push, wait for staging and look at the page; it never merges). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
+It uses four scripts: `scripts/publish-look.mjs` (all the photos on one sheet, or a zoom on one), `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS, and only for photos that are new or changed; the photo math is in `publish-photos.mjs`), `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`) and `scripts/publish-staging.mjs` (check, build, push, wait for staging and look at the page; it never merges). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
 ## Things that are easy to get wrong
 
