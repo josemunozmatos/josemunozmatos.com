@@ -76,7 +76,7 @@ One short message, so the layout is settled once. Skip it only if the post has n
 - **Other screenshots** (part of a window): only `keep`, to trim uneven empty margins.
 - **Diagrams, drawings, GIFs:** not in the recipe.
 
-Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), leave the image out and tell José.
+Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), blur it in place in the original, never cropping or resizing a screenshot for it, and tell José what was blurred. Leave the image out only if blurring isn't enough.
 
 ## 3. Write the post
 
