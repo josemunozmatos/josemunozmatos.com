@@ -107,7 +107,7 @@ One caption for the whole group, if there is one.
 - **Side by side with a caption each** (Notion columns), or `swipe` on its own line above the photos (the word doesn't go in the post): a swipe row, `<div class="photo-swipe">` with the same content, because a grid has one caption for the whole group. Never join two captions into one. If photos show steps in order, like an unboxing, suggest it, but don't pick it for him.
 - `<div class="image-pair">` is only for old posts.
 
-**Alt text.** Every image needs a short, plain description. Use the source's alt text or caption if it describes the image, otherwise write it.
+**Alt text.** Every image needs a short, plain description. Use the source's alt text or caption if it describes the image, otherwise write it. For the featured image, start with Notion "Image Alt Text".
 
 ### Metadata
 
@@ -132,9 +132,9 @@ What the source has always wins; Claude fills in the rest.
 | `date` | Notion "Date Published", else the day it goes live (today for now, see step 7) |
 | `excerpt` | Notion "Summary", else write it |
 | `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. |
-| `image`, `imageAlt` | The featured image (above). `showImage: true` for "Show Main Image in Blog Post?" |
-| `showExcerpt` | Notion "Show subtitle in blog post?" |
-| `featured` | Always `true` (homepage list, and the featured image at the top) unless José says no. An unchecked "Featured in Homepage?" in Notion is not a no. |
+| `image`, `imageAlt` | The featured image (above). `showImage: true` for Notion "Show Main Image" |
+| `showExcerpt` | Notion "Show Subtitle" |
+| `featured` | Always `true` (homepage list, and the featured image at the top) unless José says no |
 | `tags` | Notion Tags, else 1–4 from `src/content/tags/` that aren't `draft: true`. A new tag needs José's OK. |
 | `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
 | `designPost` | Only if José says so |
