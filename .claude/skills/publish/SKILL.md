@@ -33,7 +33,7 @@ José gives a link, a title or "the post about X". If several match, list them a
 
 | Source | Read the text | Get the images |
 | --- | --- | --- |
-| **Notion** (Blog CMS, data source `0bcee222-3ee2-44cf-9fb9-62e9f075d32c`) | `notion-fetch` the page. Its properties fill the frontmatter (step 3). | `notion-get-file-content` with each `notion-file-block://` reference. The result names the saved file. |
+| **Notion** (Blog CMS, data source `0bcee222-3ee2-44cf-9fb9-62e9f075d32c`) | `notion-fetch` the page. Its properties fill the frontmatter (step 3). | `notion-get-file-content` with each `notion-file-block://` reference. The result names the saved file. This also puts each photo in the chat at full size, and Notion has no other way to save one. With more than about 5 new photos, ask José for a folder with the originals instead, and match them to their spots by looking at the sheet (step 2). |
 | **Craft** (Blog folder `7B794E26-F5C8-4FA6-B01E-07101F3BB9F6`) | Link: `documents resolve-link <url>`. Title: `search "<words>"` or `documents list --folder <id>`. Then `blocks get <id> --depth -1 --format json`, following `nextCursor` to the end. | The image URLs, in post order, as a JSON array for `--download`. They expire, so right away. |
 | **Claude doc** (`claude.ai/artifact/…`) | `read` the doc for its tabs. Use the tab José names, or "Final draft", and say which. `read` that tab's `content` (`engine: "prose"`), with `next` until `complete`. Not the Markdown export: it drops images. | For each `<media>`: `read` its blob for the `asset` id, then `read_asset` (`max_bytes: 4194304`, in parts if bigger). The result names the saved file. |
 | **A folder** | The Markdown file. Its first `# Heading` is the title. | The photos in it. |
@@ -43,12 +43,16 @@ José gives a link, a title or "the post about X". If several match, list them a
 ## 2. Photos
 
 1. Save the originals in `~/Developer/josemunozmatos-rebuild/.cache/publish/<slug>/originals/` (the main folder; not in git, so any chat can find them), named by their place in the post: `1.jpg`, `2.png`, `3.heic`. A photo added later takes the next free number. A screenshot José wants without a device frame is `3-raw.png` (he ends its name or caption in `-raw`). Craft: skip this, add `--download <urls.json>` to the command below. Keep the folder until the source is updated (step 7).
-2. Look at every image, then ask the photo question (below) and wait for the answer.
+2. Look at every image on one sheet, never one by one at full size. It shows each one's number and full size in pixels:
+   ```
+   node scripts/publish-look.mjs sheet <originals> <scratchpad>/sheet.jpg
+   ```
+   Then zoom in on every photo that needs straightening or could show something private (labels, serial numbers, addresses, screens): `node scripts/publish-look.mjs zoom <photo> <left,top,width,height> <out.jpg>`. Not sure? Zoom. Then ask the photo question (below) and wait for the answer.
 3. Write `recipe.json` next to `originals/` for the ones that need it (below), and run this. It does everything: recipe, device frames, HEIC to JPEG, shrinking, removing GPS and all other metadata.
    ```
    node scripts/publish-images.mjs <originals> src/content/blog/<slug> --recipe <recipe.json> --compare <scratchpad folder>
    ```
-4. Look at every before/after picture. Check that **each** long edge is level, top and bottom, not just the one you picked. To fix something, change the recipe and run it again: originals are never touched.
+4. Look at every before/after picture, two per row: `node scripts/publish-look.mjs sheet <compare folder> <out.jpg> --size 760`, and zoom in on the edges of the straightened ones in `src/content/blog/<slug>/`. Look at the framed screenshots the same way, with `--only 3,5`. Check that **each** long edge is level, top and bottom, not just the one you picked. To fix something, change the recipe and run it again: originals are never touched.
 5. The last line of the output has the final file names and `problems`. Fix every problem. Never publish with a missing image.
 
 ### The photo question
@@ -62,7 +66,7 @@ One short message, so the layout is settled once. Skip it only if the post has n
 
 ### The recipe
 
-`{ "5": { "straighten": […], "keep": […], "ratio": "3:2", "light": true } }`, by image number. Positions are pixels in the full-size original; zoom in on a crop to read them exactly.
+`{ "5": { "straighten": […], "keep": […], "ratio": "3:2", "light": true } }`, by image number. Positions are pixels in the full-size original; read them with `zoom`, which prints how to turn a spot in the zoom into them.
 
 - **`straighten`** for photos that look crooked. Compare two edges that should be parallel, like the top and bottom of a cabinet:
   - both lean the same amount: the camera was tilted. Give 2 points on one edge.
@@ -172,33 +176,39 @@ A link goes on words already in the text. Links to his own site are full address
 
 ## 5. Check
 
-`npm run check`, then `npm run build`. If one fails, fix it or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
+The staging script (step 6) runs the type check and the build, and stops before pushing if one fails: fix it or say what broke. To see the page first without pushing, add `--local` to it. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
 
 ### SEO pass
 
-Every post, on the built page (`dist/blog/<slug>.html`). Never change his words for it: fix what Claude writes (summary, alt text) and suggest the rest in the staging message.
+The script reports the title and summary with their lengths, the date and the preview image, and flags skipped headings, a wrong canonical address and missing article details. You judge the rest. Never change his words for it: fix what Claude writes (summary, alt text) and suggest the rest in the staging message.
 
 - **Title:** says what the post is about in words people search for, under about 60 characters. If not, suggest 2 or 3 in his style.
-- **Headings:** in order (no `####` right after a `##`), and a few name the topic.
-- **Images:** the featured image shows in the link preview (`og:image`).
+- **Headings:** a few name the topic.
+- **Images:** the link preview is the featured image.
 - **Links to this post:** search `src/content/blog/` for older posts about the same thing, above all ones that promised it ("stay tuned"). Suggest up to 3, on words already there. After his yes, add them in the same pull request.
-- **Article details:** the page has a `BlogPosting` block with the right title and date, and the canonical address is `https://www.josemunozmatos.com/blog/<slug>`. If one is missing, something broke.
 
 ## 6. Staging
 
-1. Commit `content: publish "<title>"`, push, and open a pull request. Its description is the hand-over to the next chat, so keep it current every round:
+1. Write the pull request's description in a scratchpad file. It is the hand-over to the next chat, so keep it current every round:
    - the staging link, where the source is (its id, never a share link), `Source read: <time with time zone>` and `Source updated: no`
    - open notes and questions for José, and what he already decided
    - the frontmatter, every text fix (before → after), alt text, what was done to each photo, links added and suggested
    - **To copy to the source:** every change on the site that the source doesn't have (text, links, photos, captions, order)
 
    The repo is public: never write what a blurred or left-out part said, or anything else private.
-2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long names get cut; Cloudflare's comment on the pull request has the exact one). Before sending it, look at the photos, captions, tables and links on desktop and phone sizes.
+2. Run this on the post's branch, with a 10-minute time limit. It checks, builds, commits, pushes, opens or updates the pull request, waits for staging and its checks, and looks at the page. It never merges.
+   ```
+   node scripts/publish-staging.mjs <slug> --body <description.md>
+   ```
+   - It stops if a file outside the post changed. If the file belongs to the post (a new product, an older post that links here, `.pa11yci.json`), add `--also <path>`. Never use it to get past a file you don't recognize.
+   - Fix every `PROBLEM` and run it again. If it ran out of time, use `--look`.
+   - Look at all the pictures it lists, desktop and phone: photos, captions, tables, cards.
+   - The `Staging:` line is the link for José. If it's not in the description yet, add it with `gh pr edit <number> --body-file`.
 3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, each product card and what it matched, what else you picked, and the suggested links. End with: send all the changes in one message, and a new chat is fine, just name the post.
 
 ### Changes
 
-Make everything José asked for in the site's file, run step 5 (and step 4 for new links), push once, look at the page again, update the description, and send him the link with only what changed and the same ending.
+Make everything José asked for in the site's file, check new links (step 4), update the description file, run the staging script once with `--message "content: <what changed>"`, look at the page again, and send him the link with only what changed and the same ending.
 
 **Edits José made in the source meanwhile.** Look for them when he mentions one, and always before going live. Notion: `notion-get-version-changes` with `Source read` as the start time. Others: read the source again and compare it with the post as it was at that time. Apply them to the site's file and move `Source read` forward. If the same part also changed on the site, show him both and ask. Never pick one quietly.
 
