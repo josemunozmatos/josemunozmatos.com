@@ -1,26 +1,35 @@
 ---
 name: publish
-description: Publish a blog post on josemunozmatos.com from a Notion page, a Craft doc, a Claude doc or a folder of Markdown and photos. Puts it on a staging page first, then live when José says so. Fixes grammar and spelling only, fills in the date, tags and summary, cleans up the photos, frames device screenshots, links the older posts he mentions and checks every link. Also updates a post on staging or already live. Use when José says "publish", "/publish", "post this", "put it on staging", "make it live", or shares a Notion, Craft or Claude doc link to put on his blog.
+description: Publish a blog post on josemunozmatos.com from a Notion page, a Craft doc, a Claude doc or a folder of Markdown and photos. Staging page first, then live when José says so. Fixes grammar and spelling only, fills in the details, cleans up photos and checks links. Also updates a post on staging or already live. Use when José says "publish", "/publish", "post this", "put it on staging", "make it live", or shares a Notion, Craft or Claude doc link to put on his blog.
 ---
 
 # Publish a blog post
 
-José writes; Claude publishes. The steps always go in this order, and José decides at one point only, looking at the real page:
+José writes; Claude publishes. Always in this order. José is asked twice: about the photos, and looking at the real page.
 
-**read → photos → write → links → check → staging → José looks → live**
+**find the post → read → photos (ask) → write → links → check → staging → José looks → live → update the source**
 
 Rules for the whole thing:
 
 - **His words don't change.** Only typos get fixed. The summary and the alt text are the only things Claude writes (step 3).
-- **One source.** Every post has one place where José writes it. If he moves it (say, from a Claude doc to Notion), the new place wins and the post is rebuilt from it. Never mix two.
-- **The source leads until the post is live.** While it's on staging, a text change or new link José asks for goes into the source too, as the smallest edit possible, so the two never drift. Once it's live, the repo is the real copy and nothing on the site reads from the source.
-- **Staging first, always.** Don't hold the page back to ask about details: pick the best option, put it on staging, and list what you picked. Only his OK on the page makes it live.
+- **One source.** Every post has one place where José writes it (Notion, Craft, a Claude doc or a folder). Never mix two. If he moves it, the new place wins; if the post is already on staging, handle the differences as edits in the source (step 6).
+- **One place to edit at a time.** While the post is on staging, change only the site's file. The source is updated once, after the post goes live (step 7). From then on the repo is the real copy.
+- **Staging first, always.** Apart from the photo question, don't hold the page back to ask: pick the best option and list what you picked. Only his plain yes on the page makes it live.
+- **One chat per round.** Long chats cost the most, so everything the next chat needs goes in the pull request (step 6).
 - Git follows `CLAUDE.md`. Say it in plain words: José is learning.
 - Blog posts only (not bookmarks, Now updates or the changelog).
 
+## 0. Find the post
+
+Always first: `gh pr list --state all --limit 20 --search "head:content/ sort:updated-desc" --json number,title,headRefName,state`.
+
+- **An open one for this post:** read its description and the post's file, get on its branch (`git worktree list` shows if a worktree already has it; if another chat is working there, stop and say so), and go to "Changes" in step 6, or step 7 if he says it can go live. Don't reread the source or redo finished steps. If José didn't say which post and several are open, ask.
+- **Merged, but its description says `Source updated: no`:** finish step 7.
+- **None:** start at step 1. If the post is already live, see the end of this file.
+
 ## 1. Read the source
 
-José gives a link, a title or "the post about X". If several match, list them and ask. If a connector fails, say so and offer the folder route; never guess the content.
+José gives a link, a title or "the post about X". If several match, list them and ask. Note the time just before you read it. If a connector fails, say so and offer the folder route; never guess the content.
 
 | Source | Read the text | Get the images |
 | --- | --- | --- |
@@ -29,40 +38,49 @@ José gives a link, a title or "the post about X". If several match, list them a
 | **Claude doc** (`claude.ai/artifact/…`) | `read` the doc for its tabs. Use the tab José names, or "Final draft", and say which. `read` that tab's `content` (`engine: "prose"`), with `next` until `complete`. Not the Markdown export: it drops images. | For each `<media>`: `read` its blob for the `asset` id, then `read_asset` (`max_bytes: 4194304`, in parts if bigger). The result names the saved file. |
 | **A folder** | The Markdown file. Its first `# Heading` is the title. | The photos in it. |
 
-**Unfinished parts.** Look for notes to self ("TODO", "[ ]", "add pic here", colored or bracketed notes, "Notes for Jose"), empty headings, sections that are only bullet notes, comments, and changes suggested but not accepted. None of it ever shows on the page, not even on staging. Leave each one out, never fill it in with something made up, and list them for José. If leaving one out breaks a sentence, use his own words from the note or cut that sentence, and say so. A post with open notes can go on staging, but not live, until he answers.
+**Unfinished parts.** Look for notes to self ("TODO", "[ ]", "add pic here", colored or bracketed notes, "Notes for Jose"), empty headings, sections that are only bullet notes, comments, and changes suggested but not accepted. None of it ever shows on the page, not even on staging. Leave each one out, never make something up, and list them for José. If that breaks a sentence, use his own words from the note or cut the sentence, and say so. A post with open notes can go on staging, but not live, until he answers.
 
 ## 2. Photos
 
-1. Save the originals in a scratchpad folder, named by their place in the post: `1.jpg`, `2.png`, `3.heic`. A screenshot José wants without a device frame is `3-raw.png` (he ends its name or caption in `-raw`). Craft: skip this, add `--download <urls.json>` to the command below. Keep the folder until the post is live.
-2. Look at every image and write a recipe for the ones that need it (below).
-3. Run it. One command does everything: cleans up the photos in the recipe, frames unedited device screenshots, turns HEIC into JPEG, shrinks, and removes GPS and all other metadata.
+1. Save the originals in `~/Developer/josemunozmatos-rebuild/.cache/publish/<slug>/originals/` (the main folder; not in git, so any chat can find them), named by their place in the post: `1.jpg`, `2.png`, `3.heic`. A photo added later takes the next free number. A screenshot José wants without a device frame is `3-raw.png` (he ends its name or caption in `-raw`). Craft: skip this, add `--download <urls.json>` to the command below. Keep the folder until the source is updated (step 7).
+2. Look at every image, then ask the photo question (below) and wait for the answer.
+3. Write `recipe.json` next to `originals/` for the ones that need it (below), and run this. It does everything: recipe, device frames, HEIC to JPEG, shrinking, removing GPS and all other metadata.
    ```
    node scripts/publish-images.mjs <originals> src/content/blog/<slug> --recipe <recipe.json> --compare <scratchpad folder>
    ```
-4. Look at every before/after picture. Check that **each** long edge is level, top and bottom, not just the one you picked. To fix something, change the recipe and run the same command again: originals are never touched.
+4. Look at every before/after picture. Check that **each** long edge is level, top and bottom, not just the one you picked. To fix something, change the recipe and run it again: originals are never touched.
 5. The last line of the output has the final file names and `problems`. Fix every problem. Never publish with a missing image.
+
+### The photo question
+
+One short message, so the layout is settled once. Skip it only if the post has no photos and no spot for one.
+
+- **Missing photos:** ask for all of them now, at full size: empty spots ("add pic here"), things he describes but doesn't show, screenshots that aren't the original size.
+- **Layout:** for each group, the photo numbers, what they show, and 2 or 3 options with your pick first: grid or swipe row, which one is big, one shared caption or one each.
+- **Featured image:** your pick and why (step 3).
+- Ask for everything in one answer. "You pick" is fine too.
 
 ### The recipe
 
 `{ "5": { "straighten": […], "keep": […], "ratio": "3:2", "light": true } }`, by image number. Positions are pixels in the full-size original; zoom in on a crop to read them exactly.
 
-- **`straighten`** for photos that look crooked. Pick by comparing two edges that should be parallel, like the top and bottom of a cabinet:
+- **`straighten`** for photos that look crooked. Compare two edges that should be parallel, like the top and bottom of a cabinet:
   - both lean the same amount: the camera was tilted. Give 2 points on one edge.
-  - they lean differently: the photo was taken from an angle, and turning it only fixes one. Give the 4 corners of the thing that is really a rectangle.
+  - they lean differently: the photo was taken from an angle. Give the 4 corners of something that is really a rectangle.
   - Leave it out when the angle is the point of the photo.
 - **`keep`** is what the photo is about, with some room. Cut empty floor, blank wall and half-visible things at the edges.
 - **`ratio`**: landscape photos `3:2`, portrait photos `4:5`, the same for all of a post's photos.
 - **`light`**: a gentle brightness fix. Not for photos that are dark on purpose (night, a lit TV, a sunset).
-- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never resize or crop one, and never put one in the recipe: that turns the frame off.
-- **`NOT FRAMED` warnings:** look at each one. If it's a diagram, fine. If it's a device screenshot, the copy was resized or cropped, so the frame can't fit: ask José for the original at the top of the staging message. Never stretch it, force a frame on it or stay quiet about it. The post doesn't go live until he sends it or says to leave it without a frame. If something private was blurred, blur the original the same way, without cropping it.
+- **Device screenshots** (iPhone, iPhone Duo, iPad, Mac, Watch) always get a frame, unless José marked them `-raw`. Never resize, crop or put one in the recipe: that turns the frame off.
+- **`NOT FRAMED` warnings:** look at each one. If it's a diagram, fine. If it's a device screenshot, the copy was resized or cropped: ask José for the original, in the photo question or at the top of the staging message. Never stretch it, force a frame on it or stay quiet about it. The post doesn't go live until he sends it or says to leave it without a frame. If something private was blurred, blur the original the same way, without cropping it.
 - **Other screenshots** (part of a window): only `keep`, to trim uneven empty margins.
 - **Diagrams, drawings, GIFs:** not in the recipe.
 
-Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), leave the image out and tell José.
+Never redraw a photo: no AI image tools, nothing added, removed or made up. If something private is visible (an address, a face, a serial number, a Wi-Fi password), blur it in place in the original, never cropping or resizing a screenshot for it, and tell José what was blurred. Leave the image out only if blurring isn't enough.
 
 ## 3. Write the post
 
-First read `~/Developer/josemunozmatos-rebuild/voice.md` (it's only in the main folder, not in git; use it to tell a typo from his style and to write the summary, never to rewrite the post) and the `blog` schema in `src/content.config.ts`. Work on a branch `content/<slug>` from an up-to-date `main`, in a separate worktree if another chat is using the main folder. The file is `src/content/blog/<slug>/index.md` (`<slug>.md` if there are no images).
+First read `~/Developer/josemunozmatos-rebuild/voice.md` (not in git; it's for telling a typo from his style and writing the summary, never for rewriting) and the `blog` schema in `src/content.config.ts`. Work on a branch `content/<slug>` from an up-to-date `main`, in a separate worktree if another chat is using the main folder. The file is `src/content/blog/<slug>/index.md` (`<slug>.md` if there are no images).
 
 **Fix only** typos, spelling, names (iPhone, HomeKit, PlayStation), a missing word that makes a sentence unreadable, and obvious punctuation slips. Keep structure, headings, word choice, tone, slang, emoji and his "lol". No added or removed sentences, no em dashes. Not sure if it's a typo? Leave it and list it.
 
@@ -79,14 +97,13 @@ First read `~/Developer/josemunozmatos-rebuild/voice.md` (it's only in the main 
 | `{{product name}}` | `{{slug}}` alone on its line, with blank lines around it (see Product cards) |
 | Bookmark card, embedded video | a plain link on its own line |
 
-**Photo grids.** Two or more photos in the source with no text between them become a grid, without asking. It goes by where José put them, not by photos that look alike.
+**Photo grids.** José's answer to the photo question decides. Where he left it to you, two or more photos in the source with no text between them become a grid. It goes by where he put them, not by photos that look alike.
 
 ```
 <div class="photo-grid">
 
 ![Alt text](./<slug>-1.jpg)
 ![Alt text](./<slug>-2.jpg)
-![Alt text](./<slug>-3.jpg)
 
 One caption for the whole group, if there is one.
 
@@ -94,39 +111,35 @@ One caption for the whole group, if there is one.
 ```
 
 - **Sizes:** the photos' shapes decide, with up to 3 in a row. Nothing is cropped, and the order never changes.
-- **Changing it:** if José asks ("make the second one big", "put these two together"), put a blank line between rows. A photo alone in its row is full width.
-- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption (that's a swipe row), and device screenshots, unless there are exactly two.
-- **Swipe row:** when José wrote `swipe` on its own line above the photos (the word doesn't go in the post), or put photos side by side (Notion columns) with a caption each, use `<div class="photo-swipe">` with the same content. It's one row with arrows and a counter. Here each photo can keep its own caption: `![Alt text](./<slug>-1.jpg "Caption")`. If photos show steps in order, like an unboxing, suggest it in the staging message, but don't pick it for him.
-- List every grid and swipe row in the staging message, so he can change it.
-- Old posts use `<div class="image-pair">` for two images. Don't use it in new ones.
+- **Rows:** a blank line between photos starts a new row. A photo alone in its row is full width ("make the second one big").
+- **Not a grid:** when José wrote `separate` on its own line above the photos (the word doesn't go in the post), when each photo has its own caption, and device screenshots, unless there are exactly two.
+- **Swipe row:** when José wrote `swipe` above the photos the same way, or put photos side by side (Notion columns) with a caption each, use `<div class="photo-swipe">` with the same content. Here each photo can keep its own caption. If photos show steps in order, like an unboxing, suggest it, but don't pick it for him.
+- `<div class="image-pair">` is only for old posts.
 
-**Alt text.** Every image needs one: a short, plain description of what's in it. Use the source's alt text or caption if it describes the image, otherwise look and write it.
+**Alt text.** Every image needs a short, plain description. Use the source's alt text or caption if it describes the image, otherwise write it.
 
 ### Product cards
 
-José types `{{product name}}` where he wants a card, and he may type it wrong. It's a request for a card, not a note to self. Match it by meaning to `src/content/products/` (titles and folder names) or, for Lego, `src/content/lego/` (set number or title), and write the exact `{{slug}}`:
+José types `{{product name}}` where he wants a card (it's not a note to self). Match it by meaning to `src/content/products/` (titles and folder names) or, for Lego, `src/content/lego/` (set number or title), and write the exact `{{slug}}`:
 
 - **One clear match**, typos included (`{{aquara dorbell}}` is `aqara-video-doorbell-g4`): use it, and tell him on staging what it matched.
 - **Two could fit, or it's only a bit similar** (another model, another size): never guess. Leave the card out and ask.
-- **Nothing is close:** leave the card out and ask for the store link. Never create a product because a name didn't match.
-- **Create a product only** when nothing matches and José gave a link or said it's new. Look through the list once more first, then make `src/content/products/<slug>/index.md` following the `products` schema: a new UUID as `id`, `title`, `type`, `summary` (one short line, only from the post or the store page), `url` (Amazon: `https://www.amazon.com/dp/<ASIN>`, with the tag if `affiliates.json` has one) and `linkText` ("Buy on Amazon"). Open the link to check it's the right product. For the picture, use José's photo or the maker's, saved as `1-raw.jpg` and run through `publish-images.mjs` into that folder. Show him the new card on staging.
+- **Nothing is close:** leave the card out and ask for the store link.
+- **Create a product only** when nothing matches and José gave a link or said it's new, never just because a name didn't match. Make `src/content/products/<slug>/index.md` following the `products` schema: a new UUID as `id`, `title`, `type`, `summary` (one short line, only from the post or the store page), `url` (Amazon: `https://www.amazon.com/dp/<ASIN>`, with the tag if `affiliates.json` has one) and `linkText` ("Buy on Amazon"). Open the link to check it's the right product. For the picture, use José's photo or the maker's, saved as `1-raw.jpg` and run through `publish-images.mjs` into that folder. Show him the new card on staging.
 
 Codes in the source stay as he typed them. The build stops on a code that matches nothing.
 
 ### Metadata
 
-José doesn't have to fill in any of this. What the source has always wins; Claude fills in the rest, and he sees it all in the staging message. Every post goes out with a date, a summary, 1–4 tags and, if it has images, a main image with alt text. When the post is rebuilt from the source, keep what was already filled in unless the source now has its own value.
+What the source has always wins; Claude fills in the rest.
 
-**The summary** (`excerpt`) is one text used everywhere: Google, link previews, the RSS feed and the post cards. Write it after reading the whole post:
+**The summary** (`excerpt`) is used everywhere: Google, link previews, RSS and the post cards. Write it after reading the whole post:
 
 - 1 or 2 sentences, 100 to 155 characters, so Google doesn't cut it.
 - In his voice, first person, saying what's really in the post, with the words someone would search for (the product, the place, the project).
 - Nothing the post doesn't say, no repeating the title, no "In this post", no teaser question.
 
-**The featured image** (`image`) goes at the top of the post and in link previews. José always chooses it, so ask in the staging message, without holding the page back:
-
-- **Notion has a cover:** put it on staging and ask if he wants to keep it or add another one.
-- **No cover:** put the best photo from the post on staging, say which one and why, and ask if he wants to keep it, add his own, or set a cover in Notion. The best photo is sharp, landscape, about the topic and good on its own. Skip the image that opens the post, or it shows twice in a row.
+**The featured image** (`image`) goes at the top of the post and in link previews. José always chooses it, in the photo question. Suggest the Notion cover, or else the best photo from the post: sharp, landscape, about the topic and good on its own. Not the image that opens the post, or it shows twice in a row.
 
 **Tags, category and series:** run `node scripts/publish-links.mjs --index` and copy what his closest posts use. Only pick a tag if the post is really about it.
 
@@ -138,10 +151,10 @@ José doesn't have to fill in any of this. What the source has always wins; Clau
 | slug (folder name and URL) | The title in lowercase with `-`, no punctuation or emoji, not already used |
 | `date` | Notion "Date Published", else the day it goes live (today for now, see step 7) |
 | `excerpt` | Notion "Summary", else write it |
-| `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. It replaces the summary in the RSS feed. |
-| `image`, `imageAlt` | The featured image (below). `showImage: true` for "Show Main Image in Blog Post?" |
+| `rssDescription` | Only if Notion "RSS Text" is different from the excerpt. |
+| `image`, `imageAlt` | The featured image (above). `showImage: true` for "Show Main Image in Blog Post?" |
 | `showExcerpt` | Notion "Show subtitle in blog post?" |
-| `featured` | Always `true`: every post goes in the homepage list unless José says no. An unchecked "Featured in Homepage?" in Notion is not a no. It also shows the featured image at the top of the post. |
+| `featured` | Always `true` (homepage list, and the featured image at the top) unless José says no. An unchecked "Featured in Homepage?" in Notion is not a no. |
 | `tags` | Notion Tags, else 1–4 from `src/content/tags/` that aren't `draft: true`. A new tag needs José's OK. |
 | `category`, `series` | From `src/content/categories/` and `src/content/series/`, if one fits |
 | `designPost` | Only if José says so |
@@ -152,40 +165,54 @@ Leave out empty and false fields.
 
 A link goes on words already in the text. Links to his own site are full addresses in the source (`https://www.josemunozmatos.com/blog/…`) and short ones in the post (`/blog/…`).
 
-1. **Link the posts he mentions.** Use the list of published posts from step 3 (`--index`), and read the draft looking for places where he points to his own writing: "my last home office update", "I wrote about this", "in a previous post", "my setup", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
+1. **Link the posts he mentions.** With the list from step 3 (`--index`), look for places where he points to his own writing: "my last home office update", "I wrote about this", a Craft `[Title]` with no address. Find that post and **add the link, without asking**. "My last …" means the newest one on that topic; open it to make sure it says what he says it does. If nothing matches, or the post isn't published yet, tell him.
 2. **Suggest the rest.** Not added until he says yes: up to 5 other links to his posts or pages where the topic clearly matches, official pages for apps, products and people he names (open each one first, never guess an address), and affiliate links.
-3. **Affiliate links** are set in `scripts/affiliates.json`. With an Amazon tag there, suggest Amazon links for physical products he bought; with no tag, suggest none. Suggest his Notion link for links to Notion's home or pricing page. If the post has any, remind him about a disclosure line.
+3. **Affiliate links** are set in `scripts/affiliates.json`. Suggest Amazon links for physical products he bought, only if there's an Amazon tag there. Suggest his Notion link for links to Notion's home or pricing page. If the post has any, remind him about a disclosure line.
 4. **Check them all:** `node scripts/publish-links.mjs src/content/blog/<slug>/index.md --fix` (`--fix` cleans Amazon links and adds his tag). `BROKEN` and `MISSING`: fix them, or ask. `MOVED`: use the new address. `UNSURE`: the site blocks checks, open it yourself. `TEXT`: an address typed as text, ask.
 
 ## 5. Check
 
-`npm run check`, then `npm run build`. If one fails, fix what the post caused, or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
+`npm run check`, then `npm run build`. If one fails, fix it or stop and say what broke. Add `/blog/<slug>` to `.pa11yci.json` if the post uses something new on the site (a table, a new kind of block).
 
 ### SEO pass
 
-Every post, on the built page (`dist/blog/<slug>.html`). It never changes his words: fix what Claude writes (summary, alt text), and suggest the rest in the staging message, in plain words.
+Every post, on the built page (`dist/blog/<slug>.html`). Never change his words for it: fix what Claude writes (summary, alt text) and suggest the rest in the staging message.
 
-- **Title:** says what the post is about with the words someone would search for, under about 60 characters. If not, suggest 2 or 3 in his style. He picks.
-- **Summary:** follows the rules in step 3, and has the main product, place or project in it.
-- **Headings:** in order (no `####` right after a `##`), and a few name the topic. Suggest, don't change.
-- **Images:** all have alt text, and the featured image shows in the link preview (`og:image`).
+- **Title:** says what the post is about in words people search for, under about 60 characters. If not, suggest 2 or 3 in his style.
+- **Headings:** in order (no `####` right after a `##`), and a few name the topic.
+- **Images:** the featured image shows in the link preview (`og:image`).
 - **Links to this post:** search `src/content/blog/` for older posts about the same thing, above all ones that promised it ("stay tuned"). Suggest up to 3, on words already there. After his yes, add them in the same pull request.
-- **Article details:** the page has a `BlogPosting` block with the right title and date, and the canonical address is `https://www.josemunozmatos.com/blog/<slug>`. The site adds both by itself; if one is missing, something broke.
-
-No keyword stuffing, and no text added only for Google.
+- **Article details:** the page has a `BlogPosting` block with the right title and date, and the canonical address is `https://www.josemunozmatos.com/blog/<slug>`. If one is missing, something broke.
 
 ## 6. Staging
 
-1. Commit `content: publish "<title>"`, push, and open a pull request. In it: the staging link, the frontmatter, every text fix (before → after), notes left out, what was done to each photo, alt text, and links added and suggested.
-2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long branch names get cut; Cloudflare's comment on the pull request has the exact one). Open it, on desktop and phone sizes, and look at the photos, captions, tables and links before sending it.
-3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, each product card and what it matched, what else you picked, and the suggested links.
+1. Commit `content: publish "<title>"`, push, and open a pull request. Its description is the hand-over to the next chat, so keep it current every round:
+   - the staging link, where the source is (its id, never a share link), `Source read: <time with time zone>` and `Source updated: no`
+   - open notes and questions for José, and what he already decided
+   - the frontmatter, every text fix (before → after), alt text, what was done to each photo, links added and suggested
+   - **To copy to the source:** every change on the site that the source doesn't have (text, links, photos, captions, order)
 
-When he wants changes, make them in the source and the post, push, and look at the page again. If he edited the source himself, read it again and apply the differences. The staging link stays the same.
+   The repo is public: never write what a blurred or left-out part said, or anything else private.
+2. The staging page is `https://content-<slug>-josemunozmatos-com.josemunozmatos.workers.dev/blog/<slug>` (long names get cut; Cloudflare's comment on the pull request has the exact one). Before sending it, look at the photos, captions, tables and links on desktop and phone sizes.
+3. Send José a short message: the link, what you need from him (open notes first), the summary word for word with the date, tags and category, each product card and what it matched, what else you picked, and the suggested links. End with: send all the changes in one message, and a new chat is fine, just name the post.
+
+### Changes
+
+Make everything José asked for in the site's file, run step 5 (and step 4 for new links), push once, look at the page again, update the description, and send him the link with only what changed and the same ending.
+
+**Edits José made in the source meanwhile.** Look for them when he mentions one, and always before going live. Notion: `notion-get-version-changes` with `Source read` as the start time. Others: read the source again and compare it with the post as it was at that time. Apply them to the site's file and move `Source read` forward. If the same part also changed on the site, show him both and ask. Never pick one quietly.
 
 ## 7. Live
 
-Only after José says OK to the page and no notes are open: if you picked the date and it's no longer today, change it to today and push. Then check that the pull request's checks passed, merge it, open `https://www.josemunozmatos.com/blog/<slug>` and tell him it's live. Posts don't go in the Notion Site Log.
+Only after José says a plain yes to the page and no notes are open:
+
+1. Look for edits in the source (step 6). If there are any, put them on staging and ask again: he hasn't seen them on the page.
+2. If you picked the date and it's no longer today, change it to today and push. Check that the pull request's checks passed, merge it, and open `https://www.josemunozmatos.com/blog/<slug>`.
+3. **Update the source, once.** Check for new edits again right before, and never write over one: ask. Copy only what's in "To copy to the source", as the smallest edits possible. His notes to self and `{{codes}}` stay as they are, and photos go in as the full-size originals (the blurred copy if something was blurred). In Notion, also set Status to "Published", Date Published, and Post URL.
+4. Change the description to `Source updated: yes`, and tell José it's live and the source matches. If it failed, say so and leave it at `no`. Posts don't go in the Notion Site Log.
+
+**Photos in Notion:** never move one with `update_content`, or use it on text that includes one: captions get lost and photos jump to the top, with no error. Add the photo with its caption in its new spot with `insert_content`. Once it's there, remove the old copy and any empty columns. At the end, read the whole page once and check the order and every caption.
 
 ## Changing a post that's already live
 
-Same steps, only for what José asks to change, on a `content/<slug>-update` branch. Edit the file in the repo, not the old draft. Never change its slug or `id`.
+Same steps, only for what José asks to change, on a `content/<slug>-update` branch. Edit the file in the repo, not the old draft, and write `Source updated: not needed` in the pull request. Never change its slug or `id`.

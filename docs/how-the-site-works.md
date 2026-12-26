@@ -64,7 +64,7 @@ Never commit to `main`.
 
 ## Publishing a blog post
 
-Say "publish" (or `/publish`) with a Notion, Craft or Claude doc link, a post title or a folder. The steps: read → photos → write → links → check → staging → José looks → live. They're written in one place, `.claude/skills/publish/SKILL.md`.
+Say "publish" (or `/publish`) with a Notion, Craft or Claude doc link, a post title or a folder. The steps: find the post → read → photos (ask) → write → links → check → staging → José looks → live → update the source. Changes on staging happen only on the site; Notion (or wherever he wrote it) is updated once, after it's live. Each round of changes can be a new chat: the pull request has what it needs. The steps are written in one place, `.claude/skills/publish/SKILL.md`.
 
 It uses two scripts: `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS; the photo math is in `publish-photos.mjs`) and `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
