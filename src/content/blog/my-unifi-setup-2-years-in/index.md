@@ -2,7 +2,7 @@
 id: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 notionId: "43ff839e-95fa-81e4-b9c4-c72675c6c013"
 title: "My UniFi Home Network Setup, 2 Years In"
-date: 2026-12-25
+date: 2026-12-26
 excerpt: "How I planned, wired and set up UniFi in our new house in Puerto Rico, plus a full setup tour and parts list after 2 years."
 image: "./my-unifi-setup-2-years-in-16.jpg"
 imageAlt: "The office access point on the wall, behind a shelf with books and LEGO sets"
@@ -46,6 +46,17 @@ Wiring everything was the big challenge. I was lucky here. The newer houses in P
 It was the most difficult part. I knew the old cable lines existed, but I had no idea what connected to what or where they came out. So it became a game of telephone with my wife. We spent weekends yelling at each other from one side of the house to the other: "Hey, do you see it?" Getting the line was one thing, but getting the fish cables through was very difficult. They would get stuck, so I had to make my own tape tips to get them through. It was a whole thing.
 
 After that, I was able to connect everything, and the setup was very easy. That's the most Apple-like part, it's very plug and play. You open everything, connect it, and it does everything for you. You don't have to set up anything specific. Of course, you can get more technical if you want to, but you don't need to.
+
+<div class="photo-grid">
+
+![Me on the living room floor, behind a pile of UniFi boxes](./my-unifi-setup-2-years-in-26.jpg)
+
+![Our dog Max next to the UniFi switch and the Dream Machine SE, with cables everywhere](./my-unifi-setup-2-years-in-27.jpg)
+![The BESTÅ under construction, with the doors open, cables on the floor and tools around](./my-unifi-setup-2-years-in-28.jpg)
+
+Setting everything up, with Max supervising
+
+</div>
 
 So here's the full tour.
 
