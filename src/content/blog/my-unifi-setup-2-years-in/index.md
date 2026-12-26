@@ -213,3 +213,5 @@ I would definitely recommend it to anyone who is a little tech savvy. You don't 
 I'm adding more cameras little by little, so I can write about that later.
 
 But yeah, that's the main deal! If you need help or have any questions, let me know!
+
+P.S. This is the first post I published after I migrated the site to Astro. More on that soon!
