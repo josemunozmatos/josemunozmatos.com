@@ -27,6 +27,7 @@ Open these only when the task needs them, not at the start of every chat:
 - Flat, simple frontmatter that maps one-to-one to CMS fields or Notion properties.
 - Every entry keeps a stable `id` (Webflow item ID on import).
 - Images live in one predictable folder per entry: `src/content/<collection>/<slug>/index.md` plus its images. Entries without images are `src/content/<collection>/<slug>.md`. No images left on Webflow's CDN.
+- **Never resize or crop José's screenshots**, in any step: drafts, Notion, Craft, Claude docs, downloads. Pass on the original file, full size, because the device frame only fits an exact screen size. To hide something private, blur it in place. If only a smaller copy exists, ask for the original. The one exception is `scripts/publish-images.mjs`, which makes the smaller copy for the site after framing.
 - Schemas are in `src/content.config.ts`. False booleans and empty fields are left out of files and default there.
 - Nothing only Claude knows: conventions belong in the schema or in this file.
 
