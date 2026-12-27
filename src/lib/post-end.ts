@@ -1,16 +1,16 @@
 // Tells Tinylytics once per page view when the section below a post scrolls into view,
 // so the clicks there (data-tinylytics-event) can be compared with how many people saw it.
-interface Tinylytics {
-  event?: (name: string, value?: string) => void;
-}
-
 const end = document.querySelector('[data-post-end]');
 
-function sendSeen() {
-  const page = window as Window & { tinylytics?: Tinylytics };
-  const send = () => page.tinylytics?.event?.('post-end.seen');
-  if (page.tinylytics?.event) send();
-  else document.addEventListener('tinylytics:did-load', send, { once: true });
+// The Tinylytics script we load (/embed/<id>.js) only counts clicks on tagged elements and has no
+// function to call, so this clicks an empty tagged element and removes it.
+function sendSeen(section: Element) {
+  const marker = document.createElement('span');
+  marker.hidden = true;
+  marker.dataset.tinylyticsEvent = 'post-end.seen';
+  section.append(marker);
+  marker.dispatchEvent(new MouseEvent('click'));
+  marker.remove();
 }
 
 function watch(section: Element) {
@@ -19,7 +19,7 @@ function watch(section: Element) {
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       observer.disconnect();
-      sendSeen();
+      sendSeen(section);
     },
     { rootMargin: '0px 0px -20% 0px' },
   );
