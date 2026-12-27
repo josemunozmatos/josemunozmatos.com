@@ -57,7 +57,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
       )
     }
 
-    <div class="container body prose">
+    <div class="container body prose" data-post-body>
       <PostBody post={post.id}><Content /></PostBody>
     </div>
 
@@ -86,7 +86,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
 <script>
   import '../../lib/photo-swipe';
   import '../../lib/photo-lightbox';
-  import '../../lib/post-end';
+  import '../../lib/post-events';
 </script>
 
 <style>

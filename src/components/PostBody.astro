@@ -11,4 +11,4 @@ interface Props {
 const pieces = await splitCards(await Astro.slots.render('default'), Astro.props.post);
 ---
 
-{pieces.map((piece) => (typeof piece === 'string' ? <Fragment set:html={piece} /> : <div class="inline-card"><MediaCard {...piece} /></div>))}
+{pieces.map((piece) => (typeof piece === 'string' ? <Fragment set:html={piece} /> : <div class="inline-card"><MediaCard {...piece} event="post.card" /></div>))}

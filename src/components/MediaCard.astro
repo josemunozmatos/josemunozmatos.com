@@ -19,13 +19,15 @@ interface Props {
   action?: string; // button text
   layout?: 'stacked' | 'row';
   icon?: boolean;
+  event?: string; // Umami event name to count clicks under
+  code?: string; // which card it is, sent with `event`
 }
 
-const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layout = 'row', icon = false } = Astro.props;
+const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layout = 'row', icon = false, event, code } = Astro.props;
 const external = /^https?:/.test(href);
 ---
 
-<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }}>
+<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }} data-umami-event={event} data-umami-event-link={event && code}>
   {
     image && (
       <Image
