@@ -25,7 +25,8 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 - **GitHub:** personal account `josemunozmatos`. The Bold work account `jose-munoz_bold` is also signed in on the Mac; check `gh auth status` before pushing.
 - **Cloudflare:** domain DNS (nameservers `pete`/`rose.ns.cloudflare.com`), the Worker `josemunozmatos-com` (`wrangler.jsonc`), Workers Builds, Cloudflare Web Analytics and two Redirect Rules: "Root to www" and "Drop trailing slash" (`/about/` → `/about`, 301). Signing in is José's step.
 - **Email:** iCloud custom domain (MX records `mx01`/`mx02.mail.icloud.com`). Never delete these DNS records.
-- **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button) and Cloudflare Web Analytics.
+- **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button, events) and Cloudflare Web Analytics.
+- **Tinylytics events:** `post-end.*` counts what people use below blog posts, in the site's Events tab on Tinylytics. To track another link, add `data-tinylytics-event="category.action"` and, if useful, `data-tinylytics-event-value`. Never put personal data in either. `post-end.seen` is sent by `src/lib/post-end.ts`.
 - **Google Search Console:** domain property `josemunozmatos.com`, signed in with José's Google account in Chrome.
 - **Newsletter:** Buttondown (`josemunozmatos`). **Tips:** Ko-fi. **Films:** Letterboxd feed on /now.
 - Links and handles for all of these are in `src/lib/site.ts`.

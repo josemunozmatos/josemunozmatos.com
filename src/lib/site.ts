@@ -12,7 +12,8 @@ export const site = {
   kofi: 'https://ko-fi.com/josemunozmatos',
   letterboxd: 'https://letterboxd.com/josemunozmatos',
   buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
-  tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍',
+  // events: counts clicks on anything with data-tinylytics-event. beacon: still counts them when the click leaves the page.
+  tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍&events&beacon',
 };
 
 export const navLinks = [
