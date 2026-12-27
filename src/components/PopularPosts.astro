@@ -9,7 +9,7 @@ const links = popular.map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, 
 ---
 
 <LinkCard title="Popular Posts" links={links} event="post-end.popular" plain>
-  <p class="note">Analytics powered by <a href="https://tinylytics.app" data-tinylytics-event="post-end.credit" data-tinylytics-event-value="tinylytics">Tinylytics</a></p>
+  <p class="note">Analytics powered by <a href="https://tinylytics.app" data-umami-event="post-end.credit" data-umami-event-link="tinylytics">Tinylytics</a></p>
 </LinkCard>
 
 <style>

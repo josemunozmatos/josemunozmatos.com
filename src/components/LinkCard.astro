@@ -5,8 +5,8 @@ import InfoCard from './InfoCard.astro';
 
 interface Props {
   title: string;
-  links: { href: string; title: string; /** Value sent with `event` */ value?: string }[];
-  /** Tinylytics event name to count clicks under. */
+  links: { href: string; title: string; /** Name sent with `event` */ value?: string }[];
+  /** Umami event name to count clicks under. */
   event?: string;
   /** No box: the list sits on the page */
   plain?: boolean;
@@ -21,7 +21,7 @@ const { title, links, event, plain = false } = Astro.props;
       <ul>
         {links.map((l) => (
           <li>
-            <a href={l.href} data-tinylytics-event={event} data-tinylytics-event-value={event && l.value}>
+            <a href={l.href} data-umami-event={event} data-umami-event-link={event && l.value}>
               {l.title}
             </a>
           </li>

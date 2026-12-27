@@ -3,7 +3,7 @@
 interface Props {
   tags: { id: string; title: string }[];
   label?: string;
-  /** Tinylytics event name to count clicks under, with the tag as the value. */
+  /** Umami event name to count clicks under, with the tag as the value. */
   event?: string;
 }
 const { tags, label = 'Tags', event } = Astro.props;
@@ -13,7 +13,7 @@ const { tags, label = 'Tags', event } = Astro.props;
   {
     tags.map((t) => (
       <li>
-        <a href={`/tags/${t.id}`} data-tinylytics-event={event} data-tinylytics-event-value={event && t.id}>
+        <a href={`/tags/${t.id}`} data-umami-event={event} data-umami-event-link={event && t.id}>
           {t.title}
         </a>
       </li>

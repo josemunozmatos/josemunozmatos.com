@@ -12,8 +12,9 @@ export const site = {
   kofi: 'https://ko-fi.com/josemunozmatos',
   letterboxd: 'https://letterboxd.com/josemunozmatos',
   buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
-  // events: counts clicks on anything with data-tinylytics-event. beacon: still counts them when the click leaves the page.
-  tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍&events&beacon',
+  tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍',
+  // Umami's website ID (Settings > Websites on cloud.umami.is). Not a secret. Without it the script is left out.
+  umamiId: '',
 };
 
 export const navLinks = [
