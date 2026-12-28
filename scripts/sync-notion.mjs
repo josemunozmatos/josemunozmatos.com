@@ -11,6 +11,8 @@
 // Which entries it may touch:
 // - Entries it created have a Notion page ID as their `id`. They follow Notion:
 //   edits are copied over, and unticking Publish turns the entry into a draft.
+// - A draft from Webflow that's ticked in Notion is published once, with Notion's
+//   text and its own `id` and file name.
 // - Every other entry (the ones from Webflow) is never changed.
 // - File names, so URLs, never change once a file exists. Nothing is deleted.
 
@@ -85,7 +87,7 @@ function prop(page, name) {
 // ---------- Bookmarks ----------
 
 function toBookmark(page) {
-  const author = firstLine(prop(page, 'Author'));
+  const author = prop(page, 'Author');
   const highlight = prop(page, 'Highlight');
   return {
     publish: prop(page, 'Publish'),
@@ -95,7 +97,7 @@ function toBookmark(page) {
       title: firstLine(prop(page, 'Title')),
       date: page.created_time,
       url: webAddress(firstLine(prop(page, 'URL'))),
-      author,
+      author: firstLine(author),
       highlight: oneLine(prop(page, 'Highlight Plain Text')) || oneLine(highlight).replace(/^“(.*)”$/, '$1'),
       comment: ownComment(prop(page, 'Comment'), author),
     },
@@ -107,7 +109,7 @@ function toBookmark(page) {
 // about". Keep only what José typed after it.
 function ownComment(comment, author) {
   const text = oneLine(comment);
-  const prefix = `${author} wrote about`;
+  const prefix = `${oneLine(author)} wrote about`;
   return author && text.startsWith(prefix) ? text.slice(prefix.length).trim() : text;
 }
 
@@ -189,7 +191,7 @@ const byLink = new Map(entries.filter((e) => e.link).map((e) => [e.link, e]));
 const files = new Set(entries.map((e) => e.file));
 
 const pages = await queryAll(collection.dataSource, token);
-const report = { New: [], Changed: [], 'Hidden (no longer ticked)': [], 'Ticked, but a draft on the site': [], Skipped: [] };
+const report = { New: [], Changed: [], 'Hidden (no longer ticked)': [], 'Old drafts, now published': [], Skipped: [] };
 const writes = [];
 
 // Oldest first, so when a link was saved twice the first one is used.
@@ -214,7 +216,11 @@ for (const page of pages.sort((a, b) => a.created_time.localeCompare(b.created_t
   if (!entry.publish) continue;
   const existing = byId.get(entry.oldId) ?? byLink.get(sameLink(url));
   if (existing) {
-    if (existing.draft) report['Ticked, but a draft on the site'].push(title);
+    if (existing.draft) {
+      report['Old drafts, now published'].push(title);
+      entry.data.id = existing.id;
+      writes.push([existing.file, toFile(entry)]);
+    }
     continue;
   }
   const slug = slugify(title);

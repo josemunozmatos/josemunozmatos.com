@@ -79,7 +79,7 @@ Notion's **Bookmarks & Web Links** database is the home for bookmarks. A script 
 3. Merging it puts the bookmarks live. Until then, each run updates the same pull request.
 
 - **Bookmarks the sync added** follow Notion: edits are copied over, and unticking Publish hides the bookmark. Their `id` is the Notion page ID. Edit them in Notion, not in the repo.
-- **Bookmarks from Webflow** are never changed by the sync. They're matched by Webflow Item ID, then by link, so none is added twice.
+- **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
 - The address comes from the title the first time and never changes after that. Nothing is ever deleted; a bookmark that disappears from Notion is only mentioned in the report.
 - The Shortcut's automatic "[author] wrote about" is dropped from comments. Only what José typed shows.
 - **Access:** a read-only Notion connection, shared only with that database. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked bookmarks.
