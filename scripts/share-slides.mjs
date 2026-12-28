@@ -6,9 +6,12 @@
 // slides.json:
 //   { "photos": "src/content/blog/<slug>",
 //     "handle": "@josemunozmatos",
+//     "title": "<post title>",
+//     "text": { "photos": { "note": "…", "caption": "…" }, … },   (for preview.html)
 //     "sets": { "photos": [ …slides ], "slides": [ …slides ], "story": [ …slides ] } }
 //
 // Each set becomes a folder of JPEGs next to slides.json (photos/1.jpg…).
+// It also makes preview.html, a page to swipe through them like on Instagram.
 // The "story" set is 1080×1920, the others 1080×1350.
 //
 // It only reads the post's published photos, which already have private things
@@ -29,7 +32,7 @@ const TEMPLATES = ['photo', 'stack', 'fit', 'card', 'text', 'list', 'quote', 'fi
 
 const [file] = process.argv.slice(2);
 if (!file) fail('Usage: node scripts/share-slides.mjs <slides.json>');
-const { photos, handle = '@josemunozmatos', sets } = JSON.parse(await readFile(file, 'utf8'));
+const { photos, handle = '@josemunozmatos', title = 'Instagram preview', text = {}, sets } = JSON.parse(await readFile(file, 'utf8'));
 const out = dirname(resolve(file));
 
 // Check everything first, so it never stops halfway.
@@ -49,7 +52,9 @@ for (const [set, slides] of Object.entries(sets)) {
 }
 if (problems.length) fail(problems.map((p) => `PROBLEM ${p}`).join('\n'));
 
-const template = await readFile(join(dirname(fileURLToPath(import.meta.url)), 'share/slides.html'), 'utf8');
+const here = join(dirname(fileURLToPath(import.meta.url)), 'share');
+const fill = (html, data) => html.replace('/*DATA*/null', () => JSON.stringify(data).replaceAll('<', '\\u003c'));
+const template = await readFile(join(here, 'slides.html'), 'utf8');
 const temp = await mkdtemp(join(tmpdir(), 'share-'));
 const link = (name) => pathToFileURL(resolve(photos, name)).href;
 try {
@@ -68,8 +73,7 @@ try {
       };
       const page = join(temp, 'slide.html');
       const shot = join(temp, 'slide.png');
-      const json = JSON.stringify(data).replaceAll('<', '\\u003c');
-      await writeFile(page, template.replace('/*DATA*/null', () => json));
+      await writeFile(page, fill(template, data));
       await rm(shot, { force: true });
       execFileSync(CHROME, [
         '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
@@ -81,6 +85,17 @@ try {
       console.log(done);
     }
   }
+  const NAMES = { photos: 'Photo carousel', slides: 'Designed slides', story: 'Story' };
+  const preview = {
+    title,
+    sets: Object.entries(sets).map(([set, slides]) => ({
+      name: NAMES[set],
+      ...text[set],
+      images: slides.map((_, i) => `${set}/${i + 1}.jpg`),
+    })),
+  };
+  await writeFile(join(out, 'preview.html'), fill(await readFile(join(here, 'preview.html'), 'utf8'), preview));
+  console.log(join(out, 'preview.html'));
 } finally {
   await rm(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

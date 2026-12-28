@@ -12,10 +12,9 @@ Claude writes and makes the pictures. **José posts.** Never post, schedule or l
 ## 0. Read first
 
 - `~/Developer/josemunozmatos-rebuild/social.md`: what each account is for, its language, his real posts. It wins over this file.
-- `~/Developer/josemunozmatos-rebuild/voice.md`: his voice in English.
-- `~/Desktop/ux-consulting/VOICE.md`: his voice in Spanish, for Instagram.
+- `~/Developer/josemunozmatos-rebuild/voice.md`: his voice. It only covers English; for Spanish, use the samples in `social.md`.
 
-The first two aren't in git. If one is missing, say so and stop: don't guess his goals or his voice. If only the third is missing, use what `social.md` says about it.
+They aren't in git. If one is missing, say so and stop: don't guess his goals or his voice.
 
 Never quote these files in the repo, a commit or a pull request: the repo is public.
 
@@ -43,7 +42,7 @@ Start from the most real moment in the post (something funny, annoying or that h
 
 **Threads.** 2 different options, one or two short sentences each, then the link. If it sounds like a post *about* a post, make it plainer. It's fine if it's almost nothing.
 
-**Instagram.** One caption, 2 to 5 short sentences, written in the account's language from zero, not translated. The first line has to work alone, because the rest is cut. Links don't work in captions: say the full post is at the link in his bio, once, and that it's in English if the caption isn't. Hashtags at the end. Add alt text for each picture.
+**Instagram.** First look for the design angle: something he says in the post as a designer. Use his own words for it. If there isn't one, make it a personal post. One caption, 3 to 6 short sentences, in the language `social.md` says, never translated. The first line has to work alone, because the rest is cut. Links don't work in captions: say the full post is at the link in his bio, once, and that it's in English if the caption isn't. Hashtags at the end. Add alt text for each picture.
 
 **LinkedIn.** One post, 60 to 150 words, about one thing he did or decided at work or in a project, and why. Plain first line. The link goes at the end.
 
@@ -65,11 +64,13 @@ node scripts/share-slides.mjs <folder>/slides.json
 
 ```json
 {
+  "title": "<post title> on Instagram",
   "photos": "src/content/blog/<slug>",
+  "text": { "slides": { "note": "My pick, because…", "caption": "…" } },
   "sets": {
     "photos": [{ "tpl": "photo", "img": "<slug>-3.jpg", "pos": "60% 50%" }],
-    "slides": [{ "tpl": "text", "theme": "light", "kicker": "EL PROBLEMA", "title": "Una casa de\n==concreto==.", "body": "…" }],
-    "story": [{ "tpl": "card", "kicker": "NUEVO EN EL BLOG", "img": "<slug>-3.jpg", "title": "…", "body": "…" }]
+    "slides": [{ "tpl": "text", "theme": "light", "kicker": "THE SETUP", "title": "The Apple of\n==Wi-Fi systems==.", "body": "…" }],
+    "story": [{ "tpl": "card", "kicker": "NEW ON THE BLOG", "img": "<slug>-3.jpg", "title": "…", "body": "…" }]
   }
 }
 ```
@@ -97,7 +98,8 @@ Save all the text in `<folder>/share.md`, then send José one message:
 
 1. One line per account: yes or skipped, and why.
 2. Each text in its own code block, ready to copy, link included.
-3. The pictures, and which kind you'd go with and why. Use `SendUserFile` if it's there, so he can save them from his phone.
+3. The link to the preview, and which kind you'd go with and why. The script makes `preview.html`, where he can swipe each carousel and copy its caption. Publish it with its pictures as a private artifact (`publish_files`, with `preview.html` as `index.html`). If that's not available, open it in the browser pane. Loose picture files in the chat aren't enough: he may not see them.
+4. The full-size pictures with `SendUserFile` once he picks, so he can save them from his phone.
 
 He picks, edits and posts. If he changes a text, save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
 
