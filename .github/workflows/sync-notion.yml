@@ -1,0 +1,78 @@
+# Copies ticked Notion entries into the site once a day. It never changes main:
+# it opens (or updates) one pull request, and merging that is what publishes.
+name: Sync from Notion
+
+on:
+  schedule:
+    - cron: '17 10 * * *' # every day, 10:17 UTC
+  workflow_dispatch: # the "Run workflow" button on the Actions tab
+
+concurrency: sync-notion
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: content/notion-bookmarks
+
+jobs:
+  bookmarks:
+    name: Bookmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Read Notion
+        id: sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          node scripts/sync-notion.mjs bookmarks --write > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      # A pull request opened by a workflow doesn't start the Checks workflow by
+      # itself, so check here before opening it.
+      - name: Type check and build
+        if: steps.sync.outputs.changes != '0'
+        run: npm run check && npm run build
+      - name: Open or update the pull request
+        if: steps.sync.outputs.changes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git add src/content/bookmarks
+          git commit -m 'content: sync bookmarks from Notion'
+          git push --force origin "$BRANCH"
+          {
+            echo 'Bookmarks ticked **Publish** in Notion. Merging puts them on the site.'
+            echo
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo 'To leave one out, untick it in Notion and run the sync again. Edits made on this branch are replaced by the next sync.'
+          } > "$RUNNER_TEMP/body.md"
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main --label content \
+              --title 'content: sync bookmarks from Notion' --body-file "$RUNNER_TEMP/body.md"
+          fi
+      # For example when everything waiting was unticked in Notion.
+      - name: Close a pull request with nothing left in it
+        if: steps.sync.outputs.changes == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr close "$number" --comment 'Nothing is waiting in Notion anymore.'
+          fi
