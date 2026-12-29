@@ -6,7 +6,7 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 
 - The site is an **Astro 7** static site in the GitHub repo **josemunozmatos/josemunozmatos.com** (local copy: `~/Developer/josemunozmatos-rebuild`).
 - **Cloudflare** hosts it (Workers with static assets) and builds it on every push. Webflow is no longer used for the site (plan is cancelled around Jan 16, 2027, issue #33).
-- Content is Markdown files in `src/content/`. Bookmarks come from Notion (see Bookmarks from Notion below); Claude is the editor for everything else. The site is always built from the repo.
+- Content is Markdown files in `src/content/`. Bookmarks and new changelog entries come from Notion (see Synced from Notion below); Claude is the editor for everything else. The site is always built from the repo.
 - Live since **Dec 17, 2026**.
 
 ## Addresses
@@ -25,7 +25,8 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 - **GitHub:** personal account `josemunozmatos`. The Bold work account `jose-munoz_bold` is also signed in on the Mac; check `gh auth status` before pushing.
 - **Cloudflare:** domain DNS (nameservers `pete`/`rose.ns.cloudflare.com`), the Worker `josemunozmatos-com` (`wrangler.jsonc`), Workers Builds, Cloudflare Web Analytics and two Redirect Rules: "Root to www" and "Drop trailing slash" (`/about/` → `/about`, 301). Signing in is José's step.
 - **Email:** iCloud custom domain (MX records `mx01`/`mx02.mail.icloud.com`). Never delete these DNS records.
-- **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button) and Cloudflare Web Analytics.
+- **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button), Cloudflare Web Analytics, and Umami (free plan, cloud.umami.is) for clicks.
+- **Umami events:** the event is where on the site it happened, `clicked` is what they clicked, and `detail` is which one, when there are several (the tag, the post, the address). Places: `Post`, `Post footer` (the section below a post), `Menu` and `Site footer`. Things that aren't clicks have their own event: `Post half read`, `Post footer seen` and `Post photos swiped`. To track another link, add `data-umami-event="Post footer"` and `data-umami-event-clicked="Tag"`, plus `data-umami-event-detail` if useful. For anything else, use `src/lib/track.ts`. Never put personal data in any of them.
 - **Google Search Console:** domain property `josemunozmatos.com`, signed in with José's Google account in Chrome.
 - **Newsletter:** Buttondown (`josemunozmatos`). **Tips:** Ko-fi. **Films:** Letterboxd feed on /now.
 - Links and handles for all of these are in `src/lib/site.ts`.
@@ -74,20 +75,21 @@ It uses four scripts: `scripts/publish-look.mjs` (all the photos on one sheet, o
 
 Say `/share` to turn a post into texts and pictures for Threads, Instagram and LinkedIn. They go on **[Posts to share](https://claude.ai/artifact/TJHKqcobTT6uFBXMmwj6kv)**, a private Claude page with every shared post: copy the texts, save the pictures from a phone and mark what's posted. José posts everything himself. The page isn't in this repo: its content is a `posts.json` file and picture folders inside the page. The steps are in `.claude/skills/share/SKILL.md`.
 
-## Bookmarks from Notion
+## Synced from Notion
 
-Notion's **Bookmarks & Web Links** database is the home for bookmarks. A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks`. It only reads from Notion.
+Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and for new changelog entries (the **Site Log**). A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks` and `src/content/changelog`. It only reads from Notion.
 
-1. Tick **Publish** on a bookmark in Notion.
-2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens one pull request, "content: sync bookmarks from Notion".
-3. Merging it puts the bookmarks live. Until then, each run updates the same pull request.
+1. Tick **Publish** on a bookmark. For the changelog, write a **Public note** on a shipped Site Log row and tick **Show on site**.
+2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens a pull request, "content: sync bookmarks from Notion" or "content: sync changelog from Notion".
+3. On the pull request, press **Approve workflows to run** (GitHub asks this for pull requests made by automation). When the checks are green, merging puts them live. Until then, each run updates the same pull request.
 
 - **Bookmarks the sync added** follow Notion: edits are copied over, and unticking Publish hides the bookmark. Their `id` is the Notion page ID. Edit them in Notion, not in the repo.
 - **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
 - The address comes from the title the first time and never changes after that. Nothing is ever deleted; a bookmark that disappears from Notion is only mentioned in the report.
 - The Shortcut's automatic "[author] wrote about" is dropped from comments. Only what José typed shows.
-- **Access:** a read-only Notion connection, shared only with that database. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked bookmarks.
-- **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks`. It shows what would change and writes nothing without `--write`.
+- **The changelog** has one entry per Ship date, and each ticked row that day is one change, under New (Feature), Improved (Improvement, Tweak) or Fixed (Fix) by its Type. On /changelog the newest 12 months get a card each, and older entries fold into a card per year. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
+- **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
+- **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks` (or `changelog`). It shows what would change and writes nothing without `--write`.
 
 ## Things that are easy to get wrong
 

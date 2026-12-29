@@ -2,7 +2,9 @@
 // The site's design system, read straight from tokens.css so it never goes out of date.
 import { getCollection, getEntry } from 'astro:content';
 import Bookmark from '../components/Bookmark.astro';
+import ChangelogCard from '../components/ChangelogCard.astro';
 import ChangelogEntry from '../components/ChangelogEntry.astro';
+import ChangelogGroups from '../components/ChangelogGroups.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Icon from '../components/Icon.astro';
 import Kudos from '../components/Kudos.astro';
@@ -77,6 +79,17 @@ const thing = product((p) => p.id === 'aqara-video-doorbell-g4');
 const lego = (await getEntry('lego', 'at-at'))!.data;
 const [bookmark] = (await getCollection('bookmarks', (b) => !!b.data.highlight && !!b.body?.trim())).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const [change] = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const changeGroups = [
+  { label: 'New', changes: [{ text: 'A sample of something new.', date: new Date('2026-12-24') }] },
+  {
+    label: 'Improved',
+    changes: [
+      { text: 'A sample improvement.', date: new Date('2026-12-26') },
+      { text: 'A longer sample improvement, to show how the text wraps next to its date.', date: new Date('2026-12-21') },
+    ],
+  },
+  { label: 'Fixed', changes: [{ text: 'A sample fix.', date: new Date('2026-12-22') }] },
+];
 const films = await recentFilms(3);
 ---
 
@@ -340,6 +353,16 @@ const films = await recentFilms(3);
         <div class="sample">
           <h3>Changelog entry</h3>
           <ChangelogEntry entry={change} />
+        </div>
+        <div class="sample">
+          <h3>Changelog cards</h3>
+          <p class="note">A month, with sample text, and a year that folds.</p>
+          <ChangelogCard title="December 2026" count="4 changes">
+            <ChangelogGroups groups={changeGroups} />
+          </ChangelogCard>
+          <ChangelogCard title={String(change.data.date.getUTCFullYear())} count="1 update" fold>
+            <ChangelogEntry entry={change} headingLevel="h3" />
+          </ChangelogCard>
         </div>
         <div class="sample">
           <h3>Recently watched</h3>

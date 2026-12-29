@@ -5,11 +5,14 @@ import InfoCard from './InfoCard.astro';
 
 interface Props {
   title: string;
-  links: { href: string; title: string }[];
+  links: { href: string; title: string; /** Which link it is, sent with `event` */ detail?: string }[];
+  /** Umami event (where the card is) and what a click on a link counts as. */
+  event?: string;
+  clicked?: string;
   /** No box: the list sits on the page */
   plain?: boolean;
 }
-const { title, links, plain = false } = Astro.props;
+const { title, links, event, clicked, plain = false } = Astro.props;
 ---
 
 {
@@ -19,7 +22,9 @@ const { title, links, plain = false } = Astro.props;
       <ul>
         {links.map((l) => (
           <li>
-            <a href={l.href}>{l.title}</a>
+            <a href={l.href} data-umami-event={event} data-umami-event-clicked={clicked} data-umami-event-detail={event && l.detail}>
+              {l.title}
+            </a>
           </li>
         ))}
       </ul>
