@@ -7,7 +7,7 @@ description: Turn one of José's blog posts into posts for his social accounts (
 
 Claude writes and makes the pictures. **José posts.** Never post, schedule or log in to an account for him.
 
-**find the post → decide where it fits → write → pictures → hand over → save the links**
+**find the post → decide where it fits → write → pictures → sharing page → hand over → save the links**
 
 ## 0. Read first
 
@@ -40,7 +40,7 @@ Skipping is a good answer. Say it in one line and don't write a draft "just in c
 
 Start from the most real moment in the post (something funny, annoying or that he loved), not from a summary. Each account gets its own idea: never the same text cut to three sizes.
 
-**Threads.** 2 different options, one or two short sentences each, then the link. If it sounds like a post *about* a post, make it plainer. It's fine if it's almost nothing.
+**Threads.** 2 different options, one to three short sentences each, then the link. Say something real, like how it turned out, good and bad. A plain lead-in to the link is fine ("See the detailed setup:"). If it sounds like a post *about* a post, make it plainer.
 
 **Instagram.** First look for the design angle: something he says in the post as a designer. Use his own words for it. If there isn't one, make it a personal post. One caption, 3 to 6 short sentences, in the language `social.md` says, never translated. The first line has to work alone, because the rest is cut. Links don't work in captions: say the full post is at the link in his bio, once, and that it's in English if the caption isn't. Hashtags at the end. Add alt text for each picture.
 
@@ -50,11 +50,11 @@ Start from the most real moment in the post (something funny, annoying or that h
 
 ## 4. Instagram pictures
 
-Three kinds. Make the ones that fit, and recommend one:
+Keep it simple: it should look like a person posted it, not a brand. Three kinds. Make the ones that fit, and recommend one:
 
-- **`photos`**, a photo carousel: the post is about something you can see. 3 to 8 photos, the best one first (not always the featured image), in an order that tells the story. Leave out photos that repeat.
+- **`photos`**, a photo carousel: the post is about something you can see. **One photo per slide.** 3 to 6 photos, the best one first (not always the featured image), in an order that tells the story. Leave out photos that repeat.
 - **`slides`**, designed slides: the post explains something, like a process, a decision or a how-to. 4 to 8 slides, one idea each, few words. Mix in real photos and screenshots with `fit`.
-- **`story`**: one picture with an empty spot at the bottom for the link sticker. Always make it: it's the only one with a link people can tap, and it goes with either of the others.
+- **`story`**: one plain photo from the post, as it is, with no title, card or design on it. Copy the file, don't run it through the script. On the sharing page, add a short line for him to type on it and the link for the sticker, and say the easiest way: share the Instagram post to the story and add the link sticker.
 
 Work in `~/Developer/josemunozmatos-rebuild/.cache/share/<slug>/` (not in git). Write `slides.json` there and run, from the repo:
 
@@ -69,8 +69,7 @@ node scripts/share-slides.mjs <folder>/slides.json
   "text": { "slides": { "note": "My pick, because…", "caption": "…" } },
   "sets": {
     "photos": [{ "tpl": "photo", "img": "<slug>-3.jpg", "pos": "60% 50%" }],
-    "slides": [{ "tpl": "text", "theme": "light", "kicker": "THE SETUP", "title": "The Apple of\n==Wi-Fi systems==.", "body": "…" }],
-    "story": [{ "tpl": "card", "kicker": "NEW ON THE BLOG", "img": "<slug>-3.jpg", "title": "…", "body": "…" }]
+    "slides": [{ "tpl": "text", "theme": "light", "kicker": "THE SETUP", "title": "The Apple of\n==Wi-Fi systems==.", "body": "…" }]
   }
 }
 ```
@@ -78,9 +77,9 @@ node scripts/share-slides.mjs <folder>/slides.json
 | Template | What it is |
 | --- | --- |
 | `photo` | One photo, full bleed, cut to 4:5. `pos` moves the cut. For portrait and square photos, or a landscape one where only the middle matters. |
-| `stack` | Two landscape photos, one above the other (`imgs`, and `pos` as a list). The best way to show his 3:2 photos: almost nothing is cut. |
+| `stack` | Two landscape photos, one above the other (`imgs`, and `pos` as a list). Only if José asks: he finds two per slide too much. |
 | `fit` | The whole picture on the dotted background, with a `kicker` and maybe a `title`. **Always for screenshots and diagrams**, which are never cropped. |
-| `card` | Story only: photo, `title`, `body`. `"whole": true` shows a screenshot without cropping it. |
+| `card` | Story only: photo, `title`, `body`. `"whole": true` shows a screenshot without cropping it. Only if José asks: he finds it try-hard. |
 | `text`, `list`, `quote`, `step`, `check`, `cards`, `cta` | Text slides. `list` takes `items`; `quote` takes `quote` and `who`; `step` takes `num` and `total`; `cards` takes 4 `cards` with `h` and `b`; `cta` takes `button`. |
 | `fig`, `duo` | One or two drawings in a dashed frame, like his patent slides. |
 
@@ -88,21 +87,37 @@ node scripts/share-slides.mjs <folder>/slides.json
 
 - Photos have no text on them. The words go in the caption.
 - Use only the pictures in the post's folder: private things are already blurred there. Never the originals.
-- Blue slides are for the end, and there's no sales line on them.
+- A photo carousel can end with one blue `cta` slide that sends people to the post, with no sales line. Leave out `kicker` there: it adds a small dashed square that José didn't recognize.
 
 Look at everything before showing it: `node scripts/publish-look.mjs sheet <folder>/photos <scratchpad>/photos.jpg`, and the same for the other sets. Check that nothing important was cut, no photo looks blurry, nobody is cut in half, no address, serial number, stranger's face or plan of the house shows (fine in a blog post isn't always fine on Instagram), small text can be read on a phone, and there's no red "TOO MUCH TEXT" bar.
 
-## 5. Hand over
+## 5. Add it to the sharing page
+
+**[Posts to share](https://claude.ai/artifact/TJHKqcobTT6uFBXMmwj6kv)** is José's private page with every post: a copy button for each text, the pictures to save from his phone, and a "posted" mark per account. The link never changes. Every post goes there, so don't publish a separate preview.
+
+Its content is `posts.json` (newest post first) and the pictures in `posts/<slug>/`. Copy the shape of the post already at the top:
+
+- `slug`, `title`, `date`, `url`, and `skipped` if an account was skipped (`"LinkedIn: why"`).
+- `items`, one per account: `id` (`threads`, `instagram`, `story`, `linkedin`), `name`, `note` (one short line, optional), `texts` (each with a `label`: "Option 1", "Caption", "Link for the sticker") and `images` (each with `src` and `alt`).
+
+1. Call `list_files` for the live version, then `read_file` for `posts.json`. Always start from the live one: another chat may have changed it.
+2. Rename the pictures `posts/<slug>/<item id>-<number>.jpg`. If you made both `photos` and `slides`, add the one you recommend; swap it if he picks the other.
+3. Send `posts.json` and the new pictures together with `publish_files` (`base_version` from step 1, patch mode). If it says there's a newer version, start again from step 1.
+
+Never send `index.html` unless José asks to change the page itself. Never change the `slug` or an item's `id` once it's there: his "posted" marks are saved under them. Leave the marks to him.
+
+If the artifact tools aren't available, open `preview.html` (the script makes it) in the browser pane, say the post isn't on the page yet, and give him the texts in the chat.
+
+## 6. Hand over
 
 Save all the text in `<folder>/share.md`, then send José one message:
 
 1. One line per account: yes or skipped, and why.
 2. Each text in its own code block, ready to copy, link included.
-3. The link to the preview, and which kind you'd go with and why. The script makes `preview.html`, where he can swipe each carousel and copy its caption. Publish it with its pictures as a private artifact (`publish_files`, with `preview.html` as `index.html`). If that's not available, open it in the browser pane. Loose picture files in the chat aren't enough: he may not see them.
-4. The full-size pictures with `SendUserFile` once he picks, so he can save them from his phone.
+3. The link to the sharing page, with `#<slug>` at the end so it opens on this post, and which pictures you'd go with and why.
 
-He picks, edits and posts. If he changes a text, save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
+He picks, edits and posts, maybe days later. If he changes a text or the pictures, in this chat or a later one, fix only typos in his version, put it first with the label "Your version" and update the sharing page too, and save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
 
-## 6. Save the links
+## 7. Save the links
 
 Threads posts show as a reply link at the bottom of the blog post. When José sends the link to his, put it in the post's `threadsUrl`, without anything after `?`, on a `content/<slug>-links` branch and pull request. Don't chase him for it.
