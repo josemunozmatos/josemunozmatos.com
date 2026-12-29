@@ -48,7 +48,7 @@ I got the [Analog Pocket](https://store.analogue.co/) for Christmas, and I love 
 
 ![I love that I can easily hide the mic away when I’m not in meetings, thanks to the boom arm.](./elgato-wave-3.jpg "I love that I can easily hide the mic away when I’m not in meetings, thanks to the boom arm.")
 
-I love Elgato products! The Stream Deck is one of my favorite desk accessories. For a while, I was using the Yeti Nano for Zoom meetings with an Elgato Arm. Still, I kept getting instances of bad-quality audio. So, I decided to switch to the [Elgato Wave 3](https://www.amazon.com/dp/B088HHWC47/?tag=josemunozma00-20). To be honest, I cannot tell the difference in quality, but so far, there have not been any issues. I considered going with the Elgato Wave XLR, but I felt it was an overkill for my limited use case.
+I love Elgato products! The Stream Deck is one of my favorite desk accessories. For a while, I was using the Yeti Nano for Zoom meetings with an Elgato Arm. Still, I kept getting instances of bad-quality audio. So, I decided to switch to the [Elgato Wave 3](https://www.amazon.com/dp/B088HHWC47). To be honest, I cannot tell the difference in quality, but so far, there have not been any issues. I considered going with the Elgato Wave XLR, but I felt it was an overkill for my limited use case.
 
 ## Upgrading my nightstand
 

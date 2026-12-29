@@ -10,6 +10,8 @@ tags: ["lego","review"]
 views: 503
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you._
+
 I am enjoying so far this new wave of diorama sets Lego has recently released. It spans multiple themes, such as Star Wars and Jurassic Park. These sets perfectly blend playability, collectibility, and unique minifigures.
 
 {{75339}}

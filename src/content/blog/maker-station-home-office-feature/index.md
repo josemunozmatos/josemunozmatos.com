@@ -14,6 +14,8 @@ series: "home-office"
 views: 569
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you._
+
 Last month, I posted pictures of my setup on Reddit, and it got decent upvotes and comments. After that, the folks at [Maker Stations](https://www.makerstations.io/) asked if they could showcase my setup on their site, and I agreed! You can read the article at [Maker Stations](https://www.makerstations.io/jose-product-designer-setup/). Still, I thought it would be a good idea to include it on my site for posterity and documentation purposes.
 
 If you have already read [my feature on Club Mac Stories](/blog/home-office-desk-setup-for-2023), there is nothing new. I've only changed a few accessories and added more Lego, so my setup has not changed much. The only difference is that the folks at Maker Stations asked a few more questions, making it more in-depth.
@@ -63,7 +65,7 @@ Powering my setup is [Apple's Macbook Pro 14](https://www.apple.com/shop/buy-mac
 
 ![](./image-3.jpg)
 
-For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4/ref=sr_1_3?tag=josemunozmato-20). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch ID on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
+For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch ID on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
 
 ![](./image-4.jpg)
 
@@ -105,7 +107,7 @@ My closet is the last part of my office, which I use for clothes and organizing 
 
 While I'm satisfied with the current setup, I have a few improvements in mind. To enhance my Zoom calls, I plan to acquire [Elgato Key Lights](https://www.elgato.com/us/en/p/key-light) and upgrade to a DSLR setup. Although the natural light is sufficient, the quality of my view diminishes during evening calls. Additionally, I would love to have a separate desk specifically for building Lego, but it's not feasible due to the number of displays I have.
 
-The other upgrade that keeps creeping up my wishlist is the desk itself. The IKEA tabletop + Amazon motor combo has been a solid setup, but I'm ready for something more integrated. I've been researching the [VersaDesk PowerLift](https://link.josemunozmatos.com/versadesk) — a proper standing desk with a built-in keyboard tray, a nicer surface, and overall cleaner cable management than what I currently have going on under there.
+The other upgrade that keeps creeping up my wishlist is the desk itself. The IKEA tabletop + Amazon motor combo has been a solid setup, but I'm ready for something more integrated. I've been researching the [VersaDesk PowerLift](https://versadesk.com/collections/standing-desks-full-size-standing-desks/products/powerlift-electric-standing-desk-1) — a proper standing desk with a built-in keyboard tray, a nicer surface, and overall cleaner cable management than what I currently have going on under there.
 
 ## What's your favorite item on your desk?
 
@@ -125,7 +127,7 @@ Choosing between my top tools is a challenge, but I'll try!
 
 ![Things 3 has a lot of limitations, notice how I had to create a contexts area because their tags feature sucks.](./image-4.png "Things 3 has a lot of limitations, notice how I had to create a contexts area because their tags feature sucks.")
 
-[Notion](https://affiliate.notion.so/jhxcffhpx8pw) is where I organize my personal life, from finances and subscriptions to travel planning and tracking our dog's vet visits. While some people use Notion for everything, I find it particularly effective for managing data. My favorite feature is how you can view the same data in multiple ways.
+[Notion](https://link.josemunozmatos.com/notion) is where I organize my personal life, from finances and subscriptions to travel planning and tracking our dog's vet visits. While some people use Notion for everything, I find it particularly effective for managing data. My favorite feature is how you can view the same data in multiple ways.
 
 ![](./image-5.png)
 

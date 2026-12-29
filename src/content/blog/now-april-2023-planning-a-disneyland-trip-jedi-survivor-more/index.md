@@ -40,7 +40,7 @@ It's been a blast finally having my website up and being able to blog! I'm tryin
 -   [Typinator](https://ergonis.com/typinator): I keep looking for a replacement for Text Expander because I don't want to pay yet another subscription. So far Typenators UI has been terrible, and I'm considering not upgrading.
 -   [Up Ahead](https://upaheadapp.com/): I'm so happy I discovered this app; I've been looking for a countdown app with shortcut support and amazing widgets. This does the trick!
 -   [Bear](https://upaheadapp.com/): They recently released their new Beta of Bear 2, so I'm trying it instead of Obsidian for markdown edits before publishing it to my blog.
--   [Wealthfront](https://www.wealthfront.com/): After following advice from [Ramit Sethi's book](https://www.amazon.com/dp/1523505745/?tag=josemunozma00-20), I finally opened a Roth Ira with Wealthfront; the process was easy, and the app's UI was great. Let's see how it goes.
+-   [Wealthfront](https://www.wealthfront.com/): After following advice from [Ramit Sethi's book](https://www.amazon.com/dp/1523505745), I finally opened a Roth Ira with Wealthfront; the process was easy, and the app's UI was great. Let's see how it goes.
 
 ## 📺 Watching
 
