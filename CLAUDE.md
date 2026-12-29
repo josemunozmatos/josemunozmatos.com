@@ -29,7 +29,7 @@ Open these only when the task needs them, not at the start of every chat:
 - Images live in one predictable folder per entry: `src/content/<collection>/<slug>/index.md` plus its images. Entries without images are `src/content/<collection>/<slug>.md`. No images left on Webflow's CDN.
 - **Never resize or crop José's screenshots**, in any step: drafts, Notion, Craft, Claude docs, downloads. Pass on the original file, full size, because the device frame only fits an exact screen size. To hide something private, blur it in place. If only a smaller copy exists, ask for the original. The one exception is `scripts/publish-images.mjs`, which makes the smaller copy for the site after framing.
 - Schemas are in `src/content.config.ts`. False booleans and empty fields are left out of files and default there.
-- Bookmarks whose `id` is a Notion page ID are written by the daily Notion sync (`scripts/sync-notion.mjs`): edit them in Notion, not here.
+- Bookmarks whose `id` is a Notion page ID, and changelog entries whose `id` starts with `site-log-`, are written by the daily Notion sync (`scripts/sync-notion.mjs`): edit them in Notion, not here.
 - Nothing only Claude knows: conventions belong in the schema or in this file.
 
 ## Pages
@@ -62,5 +62,5 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 - `npm run build` — build to `dist/`
 - `npm run check` — type check
 - `npm run preview` — build, then serve with Wrangler the way Cloudflare does
-- `npm run sync:notion -- bookmarks` — show what the daily Notion sync would change (add `--write` to write it; needs `NOTION_TOKEN` in `.env`)
+- `npm run sync:notion -- bookmarks` (or `changelog`) — show what the daily Notion sync would change (add `--write` to write it; needs `NOTION_TOKEN` in `.env`)
 - `npm run export:webflow` — re-import every Webflow collection and image into `src/content` (needs `WEBFLOW_TOKEN` in `.env`). Rewrites imported entries; run it once more right before launch.

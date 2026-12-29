@@ -3,14 +3,16 @@
 //
 //   npm run sync:notion -- bookmarks           show what would change (default)
 //   npm run sync:notion -- bookmarks --write   write the files
+//   npm run sync:notion -- changelog           the same, for the changelog
 //
 // Needs NOTION_TOKEN (a read-only Notion connection) in .env or the environment.
 // Runs every day in .github/workflows/sync-notion.yml. The report it prints is
 // public (Actions log and pull request), so it only names ticked entries.
 //
 // Which entries it may touch:
-// - Entries it created have a Notion page ID as their `id`. They follow Notion:
-//   edits are copied over, and unticking Publish turns the entry into a draft.
+// - Entries it created follow Notion: edits are copied over, and unticking
+//   turns the entry into a draft. A bookmark's `id` is its Notion page ID; a
+//   changelog day's is `site-log-<date>`.
 // - A draft from Webflow that's ticked in Notion is published once, with Notion's
 //   text and its own `id` and file name.
 // - Every other entry (the ones from Webflow) is never changed.
@@ -24,10 +26,19 @@ import { parseEnv } from 'node:util';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const API = 'https://api.notion.com/v1';
 const NOTION_VERSION = '2026-03-11';
-const NOTION_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 const COLLECTIONS = {
-  bookmarks: { dataSource: '8df1d406-4643-4a8c-acca-7c8cd28c7f82', toEntry: toBookmark },
+  bookmarks: {
+    dataSource: '8df1d406-4643-4a8c-acca-7c8cd28c7f82',
+    ownId: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,
+    toEntries: (pages) => pages.map(toBookmark),
+  },
+  // The Site Log.
+  changelog: {
+    dataSource: '43ff839e-95fa-81e1-9c7e-000be92aef67',
+    ownId: /^site-log-/,
+    toEntries: toChangelog,
+  },
 };
 
 // ---------- Notion ----------
@@ -80,7 +91,8 @@ function prop(page, name) {
   if (!p) throw new Error(`The Notion property "${name}" is missing. Was it renamed?`);
   const value = p[p.type];
   if (p.type === 'title' || p.type === 'rich_text') return value.map((t) => t.plain_text).join('').trim();
-  if (p.type === 'select') return value?.name ?? '';
+  if (p.type === 'select' || p.type === 'status') return value?.name ?? '';
+  if (p.type === 'date') return value?.start.slice(0, 10) ?? '';
   return value ?? '';
 }
 
@@ -111,6 +123,33 @@ function ownComment(comment, author) {
   const text = oneLine(comment);
   const prefix = `${oneLine(author)} wrote about`;
   return author && text.startsWith(prefix) ? text.slice(prefix.length).trim() : text;
+}
+
+// ---------- Changelog ----------
+
+// The changelog has one entry per day: every ticked, shipped row of that day
+// becomes one bullet. Only Public note is used, never the private Notes.
+function toChangelog(pages, siteEntries, report) {
+  const days = new Map();
+  // Days already on the site stay in the list, so a day with nothing left gets hidden.
+  for (const { id } of siteEntries) if (this.ownId.test(id)) days.set(id.replace(this.ownId, ''), []);
+  for (const page of pages) {
+    const note = oneLine(prop(page, 'Public note'));
+    const date = prop(page, 'Ship date');
+    const shipped = prop(page, 'Status') === 'Shipped';
+    if (!prop(page, 'Show on site')) continue;
+    if (!note || !date || !shipped) {
+      const missing = [!shipped && 'not Shipped yet', !date && 'no Ship date', !note && 'no Public note'];
+      report.Skipped.push(`${firstLine(prop(page, 'Change'))} (${missing.filter(Boolean).join(', ')})`);
+      continue;
+    }
+    days.set(date, [...(days.get(date) ?? []), note]);
+  }
+  return [...days].sort().map(([date, notes]) => ({
+    publish: notes.length > 0,
+    data: { id: `site-log-${date}`, title: date, date },
+    body: notes.map((note) => `- ${safeMarkdown(note)}`).join('\n'),
+  }));
 }
 
 // ---------- Text ----------
@@ -195,8 +234,9 @@ const report = { New: [], Changed: [], 'Hidden (no longer ticked)': [], 'Old dra
 const writes = [];
 
 // Oldest first, so when a link was saved twice the first one is used.
-for (const page of pages.sort((a, b) => a.created_time.localeCompare(b.created_time))) {
-  const entry = collection.toEntry(page);
+pages.sort((a, b) => a.created_time.localeCompare(b.created_time));
+const fromNotion = collection.toEntries(pages, entries, report);
+for (const entry of fromNotion) {
   const { id, title, url } = entry.data;
   const own = byId.get(id);
 
@@ -236,8 +276,8 @@ for (const page of pages.sort((a, b) => a.created_time.localeCompare(b.created_t
   writes.push([file, toFile(entry)]);
 }
 
-const inNotion = new Set(pages.map((p) => p.id));
-const gone = entries.filter((e) => NOTION_ID.test(e.id) && !e.draft && !inNotion.has(e.id));
+const inNotion = new Set(fromNotion.map((e) => e.data.id));
+const gone = entries.filter((e) => collection.ownId.test(e.id) && !e.draft && !inNotion.has(e.id));
 report['On the site, but gone from Notion (left as is)'] = gone.map((e) => e.title);
 
 const write = flags.includes('--write');

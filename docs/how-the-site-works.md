@@ -6,7 +6,7 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 
 - The site is an **Astro 7** static site in the GitHub repo **josemunozmatos/josemunozmatos.com** (local copy: `~/Developer/josemunozmatos-rebuild`).
 - **Cloudflare** hosts it (Workers with static assets) and builds it on every push. Webflow is no longer used for the site (plan is cancelled around Jan 16, 2027, issue #33).
-- Content is Markdown files in `src/content/`. Bookmarks come from Notion (see Bookmarks from Notion below); Claude is the editor for everything else. The site is always built from the repo.
+- Content is Markdown files in `src/content/`. Bookmarks and new changelog entries come from Notion (see Synced from Notion below); Claude is the editor for everything else. The site is always built from the repo.
 - Live since **Dec 17, 2026**.
 
 ## Addresses
@@ -70,20 +70,21 @@ Drafts live in the Notion **Blog CMS**. Its one Status goes Idea → Drafting �
 
 It uses four scripts: `scripts/publish-look.mjs` (all the photos on one sheet, or a zoom on one), `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS, and only for photos that are new or changed; the photo math is in `publish-photos.mjs`), `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`) and `scripts/publish-staging.mjs` (check, build, push, wait for staging and look at the page; it never merges). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
-## Bookmarks from Notion
+## Synced from Notion
 
-Notion's **Bookmarks & Web Links** database is the home for bookmarks. A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks`. It only reads from Notion.
+Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and for new changelog entries (the **Site Log**). A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks` and `src/content/changelog`. It only reads from Notion.
 
-1. Tick **Publish** on a bookmark in Notion.
-2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens one pull request, "content: sync bookmarks from Notion".
-3. Merging it puts the bookmarks live. Until then, each run updates the same pull request.
+1. Tick **Publish** on a bookmark. For the changelog, write a **Public note** on a shipped Site Log row and tick **Show on site**.
+2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens a pull request, "content: sync bookmarks from Notion" or "content: sync changelog from Notion".
+3. Merging it puts them live. Until then, each run updates the same pull request.
 
 - **Bookmarks the sync added** follow Notion: edits are copied over, and unticking Publish hides the bookmark. Their `id` is the Notion page ID. Edit them in Notion, not in the repo.
 - **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
 - The address comes from the title the first time and never changes after that. Nothing is ever deleted; a bookmark that disappears from Notion is only mentioned in the report.
 - The Shortcut's automatic "[author] wrote about" is dropped from comments. Only what José typed shows.
-- **Access:** a read-only Notion connection, shared only with that database. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked bookmarks.
-- **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks`. It shows what would change and writes nothing without `--write`.
+- **The changelog** has one entry per Ship date, and each ticked row that day is one bullet. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
+- **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
+- **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks` (or `changelog`). It shows what would change and writes nothing without `--write`.
 
 ## Things that are easy to get wrong
 
