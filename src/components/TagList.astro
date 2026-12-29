@@ -3,15 +3,19 @@
 interface Props {
   tags: { id: string; title: string }[];
   label?: string;
+  /** Umami event name to count clicks under, with the tag as the value. */
+  event?: string;
 }
-const { tags, label = 'Tags' } = Astro.props;
+const { tags, label = 'Tags', event } = Astro.props;
 ---
 
 <ul aria-label={label}>
   {
     tags.map((t) => (
       <li>
-        <a href={`/tags/${t.id}`}>{t.title}</a>
+        <a href={`/tags/${t.id}`} data-umami-event={event} data-umami-event-link={event && t.id}>
+          {t.title}
+        </a>
       </li>
     ))
   }

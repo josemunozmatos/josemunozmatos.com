@@ -17,38 +17,38 @@ const via = `?via=${site.url}`;
       <section aria-labelledby="footer-general">
         <h2 id="footer-general">General</h2>
         <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/now">Now</a> &amp; <a href="/then">Then</a></li>
+          <li><a href="/about" data-umami-event="footer.link" data-umami-event-link="about">About</a></li>
+          <li><a href="/blog" data-umami-event="footer.link" data-umami-event-link="blog">Blog</a></li>
+          <li><a href="/now" data-umami-event="footer.link" data-umami-event-link="now">Now</a> &amp; <a href="/then" data-umami-event="footer.link" data-umami-event-link="then">Then</a></li>
         </ul>
       </section>
       <section aria-labelledby="footer-fun">
         <h2 id="footer-fun">Fun</h2>
         <ul>
-          <li><a href="/uses">Uses</a></li>
-          <li><a href="/bookmarks">Bookmarks</a></li>
-          <li><a href="/collections/lego">Lego Collection</a></li>
+          <li><a href="/uses" data-umami-event="footer.link" data-umami-event-link="uses">Uses</a></li>
+          <li><a href="/bookmarks" data-umami-event="footer.link" data-umami-event-link="bookmarks">Bookmarks</a></li>
+          <li><a href="/collections/lego" data-umami-event="footer.link" data-umami-event-link="lego">Lego Collection</a></li>
           <li>
-            <a href="https://cs.sjoy.lol" target="_blank" rel="noopener">Webring:<NewTab /></a>
-            <a class="webring" href={`${webring}/previous${via}`} target="_blank" rel="noopener" aria-label="Previous site in the webring (opens in a new tab)"><Icon name="arrow-left" size="0.875rem" /></a>
-            <a class="webring" href={`${webring}/random${via}`} target="_blank" rel="noopener" aria-label="Random site in the webring (opens in a new tab)">⁙</a>
-            <a class="webring" href={`${webring}/next${via}`} target="_blank" rel="noopener" aria-label="Next site in the webring (opens in a new tab)"><Icon name="arrow-right" size="0.875rem" /></a>
+            <a href="https://cs.sjoy.lol" data-umami-event="footer.link" data-umami-event-link="webring" target="_blank" rel="noopener">Webring:<NewTab /></a>
+            <a class="webring" href={`${webring}/previous${via}`} data-umami-event="footer.link" data-umami-event-link="webring-previous" target="_blank" rel="noopener" aria-label="Previous site in the webring (opens in a new tab)"><Icon name="arrow-left" size="0.875rem" /></a>
+            <a class="webring" href={`${webring}/random${via}`} data-umami-event="footer.link" data-umami-event-link="webring-random" target="_blank" rel="noopener" aria-label="Random site in the webring (opens in a new tab)">⁙</a>
+            <a class="webring" href={`${webring}/next${via}`} data-umami-event="footer.link" data-umami-event-link="webring-next" target="_blank" rel="noopener" aria-label="Next site in the webring (opens in a new tab)"><Icon name="arrow-right" size="0.875rem" /></a>
           </li>
         </ul>
       </section>
       <section aria-labelledby="footer-connect">
         <h2 id="footer-connect">Connect</h2>
         <ul>
-          <li><a href="/feeds">RSS Feeds</a></li>
-          <li><a href={site.mastodon} target="_blank" rel="me noopener">Mastodon<NewTab /></a></li>
-          <li><a href={`mailto:${site.email}?subject=Hello!`}>Email</a></li>
-          <li><a href={site.kofi} target="_blank" rel="noopener">Donate via Ko-fi<NewTab /></a></li>
+          <li><a href="/feeds" data-umami-event="footer.link" data-umami-event-link="feeds">RSS Feeds</a></li>
+          <li><a href={site.mastodon} data-umami-event="footer.link" data-umami-event-link="mastodon" target="_blank" rel="me noopener">Mastodon<NewTab /></a></li>
+          <li><a href={`mailto:${site.email}?subject=Hello!`} data-umami-event="footer.link" data-umami-event-link="email">Email</a></li>
+          <li><a href={site.kofi} data-umami-event="footer.link" data-umami-event-link="ko-fi" target="_blank" rel="noopener">Donate via Ko-fi<NewTab /></a></li>
         </ul>
       </section>
     </div>
     <div class="bottom">
       <p>
-        © {`${site.name} ${year}`} – <a href="/changelog">Changelog</a> – <a href="/styleguide">Styleguide</a>
+        © {`${site.name} ${year}`} – <a href="/changelog" data-umami-event="footer.link" data-umami-event-link="changelog">Changelog</a> – <a href="/styleguide" data-umami-event="footer.link" data-umami-event-link="styleguide">Styleguide</a>
       </p>
       <div class="end">
         <button class="pill" type="button" data-theme-toggle>Theme: System</button>
@@ -59,6 +59,8 @@ const via = `?via=${site.url}`;
 </footer>
 
 <script>
+  import { track } from '../lib/track';
+
   // Theme button: cycles System → Light → Dark and remembers the choice. System follows the device.
   const modes = ['system', 'light', 'dark'] as const;
   const names = { system: 'System', light: 'Light', dark: 'Dark' };
@@ -76,6 +78,7 @@ const via = `?via=${site.url}`;
       else localStorage.setItem('theme', next);
     } catch {}
     show();
+    track('footer.theme', { theme: next });
   });
   show();
 </script>
