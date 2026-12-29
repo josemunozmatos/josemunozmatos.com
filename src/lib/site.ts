@@ -14,7 +14,7 @@ export const site = {
   buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
   tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍',
   // Umami's website ID (Settings > Websites on cloud.umami.is). Not a secret. Without it the script is left out.
-  umamiId: '',
+  umamiId: '6f3f1aed-232f-4cbe-97d5-3c1db2404b2c',
 };
 
 export const navLinks = [
