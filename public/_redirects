@@ -7,3 +7,6 @@
 # Empty tags, hidden on Dec 22: send to the tag list.
 /tags/travel /tags 301
 /tags/rss-only /tags 301
+
+# Bookmark removed on Dec 29, 2026: it linked to a private page.
+/bookmarks/bold-acquires-careerbuilder-and-monster-job-board-assets-randstad-files-1-2-million-claim-bold-acquires-careerbuilder-and-monster-job-board-assets-randstad-files-1-2-million-claim /bookmarks 301
