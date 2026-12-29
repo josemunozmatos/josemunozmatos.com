@@ -39,7 +39,7 @@ Check out my [/now](/now) page to see what I'm doing now.
 -   Threads: [@josemunozmatos](https://www.threads.net/@josemunozmatos)
 -   Mastodon: [@josemunozmatos](https://mastodon.social/@josemunozmatos)
 -   Figma: [@josemunoz](https://www.figma.com/@josemunoz)
--   Instagram: [@josemunoz.design](https://www.instagram.com/josemunoz.design/)
+-   Instagram: [@josemunozmatos](https://www.instagram.com/josemunozmatos/)
 -   Twitter: [/josemunozmatos](https://twitter.com/josemunozmatos)
 -   Linkedin: [/josemunozmatos](https://www.linkedin.com/in/josemunozmatos/)
 -   Letterboxed: [@josemunozmatos](https://letterboxd.com/josemunozmatos/)
