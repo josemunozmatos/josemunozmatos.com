@@ -1,0 +1,100 @@
+---
+// Changelog card: a month or year of changes. With `fold`, the changes stay hidden until someone opens the card.
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  /** What's inside, like "9 changes". */
+  count: string;
+  fold?: boolean;
+  /** Start a folding card open. */
+  open?: boolean;
+}
+const { title, count, fold = false, open = false } = Astro.props;
+---
+
+{
+  fold ? (
+    <details class="changelog-card" open={open}>
+      <summary>
+        <h2>{title}</h2>
+        <span class="count">{count}</span>
+        <span class="plus">
+          <Icon name="plus" size="1rem" />
+        </span>
+        <span class="minus">
+          <Icon name="minus" size="1rem" />
+        </span>
+      </summary>
+      <div class="content">
+        <slot />
+      </div>
+    </details>
+  ) : (
+    <section class="changelog-card">
+      <h2>{title}</h2>
+      <p class="count">{count}</p>
+      <div class="content">
+        <slot />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  @layer components {
+    .changelog-card {
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-default);
+    }
+    section {
+      padding: var(--space-7);
+    }
+    h2 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--weight-semibold);
+      line-height: var(--leading-prose);
+    }
+    .count {
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+      line-height: var(--leading-md);
+    }
+    section .content {
+      margin-block-start: var(--space-6);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding: var(--space-7);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      list-style: none;
+      transition: background-color var(--duration-fast);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:hover {
+        background-color: var(--bg-hover);
+      }
+    }
+    summary h2 {
+      flex: 1;
+    }
+    .plus,
+    .minus {
+      display: flex;
+      color: var(--text-subtle);
+    }
+    details:not([open]) .minus,
+    details[open] .plus {
+      display: none;
+    }
+    details .content {
+      padding: var(--space-4) var(--space-7) var(--space-7);
+    }
+  }
+</style>

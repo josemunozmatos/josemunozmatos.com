@@ -77,10 +77,13 @@ const bookmarks = defineCollection({
   }),
 });
 
-// Body: the list of changes.
+// One entry per day. The entries from Webflow (up to October 2024) list their
+// changes in the body; the ones from the Site Log in `new`, `improved` and
+// `fixed`, one plain sentence per change.
+const changes = z.array(z.string()).default([]);
 const changelog = defineCollection({
   loader: md('changelog'),
-  schema: z.strictObject({ ...common, date: z.coerce.date() }),
+  schema: z.strictObject({ ...common, date: z.coerce.date(), new: changes, improved: changes, fixed: changes }),
 });
 
 // "Made by Me" products and the Uses page. Body: the description.
