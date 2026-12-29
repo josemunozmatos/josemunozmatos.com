@@ -40,7 +40,7 @@ Skipping is a good answer. Say it in one line and don't write a draft "just in c
 
 Start from the most real moment in the post (something funny, annoying or that he loved), not from a summary. Each account gets its own idea: never the same text cut to three sizes.
 
-**Threads.** 2 different options, one or two short sentences each, then the link. If it sounds like a post *about* a post, make it plainer. It's fine if it's almost nothing.
+**Threads.** 2 different options, one to three short sentences each, then the link. Say something real, like how it turned out, good and bad. A plain lead-in to the link is fine ("See the detailed setup:"). If it sounds like a post *about* a post, make it plainer.
 
 **Instagram.** First look for the design angle: something he says in the post as a designer. Use his own words for it. If there isn't one, make it a personal post. One caption, 3 to 6 short sentences, in the language `social.md` says, never translated. The first line has to work alone, because the rest is cut. Links don't work in captions: say the full post is at the link in his bio, once, and that it's in English if the caption isn't. Hashtags at the end. Add alt text for each picture.
 
@@ -117,7 +117,7 @@ Save all the text in `<folder>/share.md`, then send José one message:
 2. Each text in its own code block, ready to copy, link included.
 3. The link to the sharing page, with `#<slug>` at the end so it opens on this post, and which pictures you'd go with and why.
 
-He picks, edits and posts, maybe days later. If he changes a text or the pictures, update the sharing page too, and save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
+He picks, edits and posts, maybe days later. If he changes a text or the pictures, in this chat or a later one, fix only typos in his version, put it first with the label "Your version" and update the sharing page too, and save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
 
 ## 7. Save the links
 
