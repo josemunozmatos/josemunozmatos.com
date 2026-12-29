@@ -5,11 +5,11 @@ import { getPosts } from '../lib/posts';
 import LinkCard from './LinkCard.astro';
 
 const popular = (await getPosts()).sort((a, b) => (b.data.views ?? 0) - (a.data.views ?? 0)).slice(0, 5);
-const links = popular.map((p) => ({ href: `/blog/${p.id}`, title: p.data.title }));
+const links = popular.map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, value: p.id }));
 ---
 
-<LinkCard title="Popular Posts" links={links} plain>
-  <p class="note">Analytics powered by <a href="https://tinylytics.app">Tinylytics</a></p>
+<LinkCard title="Popular Posts" links={links} event="post-end.popular" plain>
+  <p class="note">Analytics powered by <a href="https://tinylytics.app" data-umami-event="post-end.credit" data-umami-event-link="tinylytics">Tinylytics</a></p>
 </LinkCard>
 
 <style>

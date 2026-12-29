@@ -14,6 +14,8 @@ export interface Card {
   summary?: string;
   action: string;
   icon: boolean;
+  /** Product slug or Lego set number, to count clicks under */
+  code: string;
 }
 
 const LINE = /<p>\s*\{\{\s*([^{}]+?)\s*\}\}\s*<\/p>/g;
@@ -24,14 +26,14 @@ async function findCard(code: string, post: string): Promise<Card> {
   if (product?.url) {
     const { url, title, image, imageAlt, summary, linkText, type } = product;
     const icon = type === 'App' || type === 'Shortcut';
-    return { href: url, title, image, imageAlt, summary, action: linkText ?? 'View', icon };
+    return { href: url, title, image, imageAlt, summary, action: linkText ?? 'View', icon, code };
   }
   const sets = await getCollection('lego', (l) => !l.data.draft);
   const set = sets.find((l) => l.data.setNumber === code || l.id === code)?.data;
   if (set?.setUrl) {
     const { setUrl, title, image, imageAlt, setNumber, year, theme, subTheme } = set;
     const meta = [year, [theme, subTheme].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
-    return { href: setUrl, title, image, imageAlt, eyebrow: setNumber, meta, action: 'View set', icon: false };
+    return { href: setUrl, title, image, imageAlt, eyebrow: setNumber, meta, action: 'View set', icon: false, code };
   }
   if (product || set) throw new Error(`${post}: {{${code}}} has no link to its store or page, so it can't be a card.`);
   throw new Error(`${post}: no product or Lego set matches {{${code}}}. Products: ${products.map((p) => p.id).join(', ')}`);

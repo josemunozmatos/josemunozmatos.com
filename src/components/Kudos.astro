@@ -3,11 +3,13 @@
 interface Props {
   /** default: the bordered button at the end of a post. tiny: the quiet one next to the post date. */
   size?: 'default' | 'tiny';
+  /** Umami event name to count clicks under, like post-end.kudos. */
+  event?: string;
 }
-const { size = 'default' } = Astro.props;
+const { size = 'default', event } = Astro.props;
 ---
 
-<button class:list={['tinylytics_kudos', 'pill', 'kudos', size]} aria-label="Give kudos to this post"></button>
+<button class:list={['tinylytics_kudos', 'pill', 'kudos', size]} aria-label="Give kudos to this post" data-umami-event={event}></button>
 
 <style>
   @layer components {

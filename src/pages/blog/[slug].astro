@@ -57,22 +57,22 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
       )
     }
 
-    <div class="container body prose">
+    <div class="container body prose" data-post-body>
       <PostBody post={post.id}><Content /></PostBody>
     </div>
 
-    <footer class="container">
+    <footer class="container" data-post-end>
       <div class="reply">
         <div class="reply-left">
-          <Kudos />
+          <Kudos event="post-end.kudos" />
           <span aria-hidden="true">•</span>
           <span>
-            Reply via <a href={`mailto:${site.email}?subject=${replySubject}`}>Email</a>
-            {threadsUrl && <>, <a href={threadsUrl}>Threads</a></>}
-            {mastodonUrl && <>, <a href={mastodonUrl}>Mastodon</a></>}
+            Reply via <a href={`mailto:${site.email}?subject=${replySubject}`} data-umami-event="post-end.reply" data-umami-event-link="email">Email</a>
+            {threadsUrl && <>, <a href={threadsUrl} data-umami-event="post-end.reply" data-umami-event-link="threads">Threads</a></>}
+            {mastodonUrl && <>, <a href={mastodonUrl} data-umami-event="post-end.reply" data-umami-event-link="mastodon">Mastodon</a></>}
           </span>
         </div>
-        {tags.length > 0 && <TagList tags={tags} label="Post tags" />}
+        {tags.length > 0 && <TagList tags={tags} label="Post tags" event="post-end.tag" />}
       </div>
       <SignOff />
       <div class="more">
@@ -86,6 +86,7 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
 <script>
   import '../../lib/photo-swipe';
   import '../../lib/photo-lightbox';
+  import '../../lib/post-events';
 </script>
 
 <style>

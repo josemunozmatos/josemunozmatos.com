@@ -10,7 +10,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 
 <header class="gutter">
   <nav class="container" aria-label="Main">
-    <a class="logo" href="/">
+    <a class="logo" href="/" data-umami-event="menu.link" data-umami-event-link="home">
       <Image src={avatar} alt="" width={64} height={64} />
       <span>{site.name}</span>
     </a>
@@ -18,7 +18,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       {
         navLinks.map((l) => (
           <li>
-            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} data-umami-event="menu.link" data-umami-event-link={l.label.toLowerCase()}>
               {l.label}
             </a>
           </li>

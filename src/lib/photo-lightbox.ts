@@ -1,6 +1,7 @@
 // Opens a photo from a grid or a swipe row full screen, with the rest of its group
 // to swipe through. The browser's <dialog> handles focus and the Escape key.
 import { connectRow, controlsHtml, icon } from './photo-row';
+import { track } from './track';
 
 const groups = document.querySelectorAll<HTMLElement>('.photo-grid-photos, .photo-swipe-photos');
 
@@ -47,6 +48,7 @@ function open(photos: HTMLImageElement[], index: number) {
 
   document.body.append(dialog);
   dialog.showModal();
+  track('photo.open');
   // Browsers that color their bars from theme-color
   const themeColor = document.createElement('meta');
   themeColor.name = 'theme-color';

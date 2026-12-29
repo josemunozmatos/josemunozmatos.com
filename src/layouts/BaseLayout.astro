@@ -78,6 +78,12 @@ const article = published && {
     </main>
     <Footer />
     <script is:inline defer src={site.tinylytics}></script>
+    {
+      // Only on the real site, so previews and local copies don't count.
+      site.umamiId && (
+        <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiId} data-domains="www.josemunozmatos.com" />
+      )
+    }
   </body>
 </html>
 
