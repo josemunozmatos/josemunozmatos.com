@@ -13,6 +13,7 @@
     "deploy": "astro build && wrangler deploy",
     "astro": "astro",
     "export:webflow": "node scripts/export-webflow.mjs",
+    "sync:notion": "node scripts/sync-notion.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check"
   },
