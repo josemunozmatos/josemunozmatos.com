@@ -71,6 +71,10 @@ Drafts live in the Notion **Blog CMS**. Its one Status goes Idea → Drafting �
 
 It uses four scripts: `scripts/publish-look.mjs` (all the photos on one sheet, or a zoom on one), `scripts/publish-images.mjs` (straighten, crop, brighten, device frames, shrink, remove GPS, and only for photos that are new or changed; the photo math is in `publish-photos.mjs`), `scripts/publish-links.mjs` (find older posts to link, check every link, clean Amazon links; settings in `affiliates.json`) and `scripts/publish-staging.mjs` (check, build, push, wait for staging and look at the page; it never merges). Blog posts only for now. A visual editor (Pages CMS, #43) comes after.
 
+## Sharing a blog post
+
+Say `/share` to turn a post into texts and pictures for Threads, Instagram and LinkedIn. They go on **[Posts to share](https://claude.ai/artifact/TJHKqcobTT6uFBXMmwj6kv)**, a private Claude page with every shared post: copy the texts, save the pictures from a phone and mark what's posted. José posts everything himself. The page isn't in this repo: its content is a `posts.json` file and picture folders inside the page. The steps are in `.claude/skills/share/SKILL.md`.
+
 ## Synced from Notion
 
 Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and for new changelog entries (the **Site Log**). A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks` and `src/content/changelog`. It only reads from Notion.
