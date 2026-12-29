@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  /* José's Instagram look, from his launch slides (JM Design System in Figma, extended).
+     How to use each template: .claude/skills/share/SKILL.md */
+  :root{
+    --navy:#172B4D; --blue:#2E72D2; --blue-hover:#2A68BF; --sub:#758195; --sec:#44546F;
+    --bg:#F7F8F9; --white:#fff; --border:#091E4224; --tint:#E9F2FD; --tint2:#CFE1FA; --sky:#8DB8F2;
+    --pad:96px; --w:1080px; --h:1350px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:var(--w);height:var(--h);overflow:hidden;background:#000}
+  body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--navy)}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .slide{position:relative;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:120px var(--pad) 0}
+  body.story .slide{padding-top:250px}
+  /* themes */
+  .t-light{background:var(--bg);background-image:radial-gradient(var(--border) 2.2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
+  .t-paper{background:#fff}
+  .t-paper::before{content:"";position:absolute;left:64px;top:0;bottom:0;border-left:2px dashed #DCE3EC}
+  .t-navy{background:var(--navy);color:#fff;background-image:radial-gradient(rgba(255,255,255,.09) 2.2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
+  .t-blue{background:var(--blue);color:#fff}
+  /* kicker: patent-style figure label */
+  .kicker{display:flex;align-items:center;gap:18px;font:600 25px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+  .kicker::before{content:"";width:26px;height:26px;border:3px dashed currentColor;border-radius:4px;flex:none}
+  .t-navy .kicker,.t-blue .kicker{color:rgba(255,255,255,.72)}
+  .title{font-weight:750;letter-spacing:-.035em;line-height:1.08;margin-top:40px;white-space:pre}
+  .center{justify-content:center;padding-bottom:150px}
+  body.story .center{padding-top:200px;padding-bottom:300px}
+  .body{font-size:36px;line-height:1.45;color:var(--sec);margin-top:40px;max-width:860px;white-space:pre-line}
+  .t-navy .body,.t-blue .body{color:rgba(255,255,255,.82)}
+  .note{font:500 26px "JetBrains Mono",monospace;color:var(--sub);margin-top:28px}
+  /* highlight = Figma text selection */
+  .hl{position:relative;padding:0 .12em;margin:0 -.04em;background:rgba(46,114,210,.14);box-shadow:inset 0 0 0 3px var(--blue);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hl .h{position:absolute;width:14px;height:14px;background:#fff;border:3px solid var(--blue)}
+  .hl .h1{left:-7px;top:-7px}.hl .h2{right:-7px;top:-7px}.hl .h3{left:-7px;bottom:-7px}.hl .h4{right:-7px;bottom:-7px}
+  .t-navy .hl,.t-blue .hl{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 3px #fff}
+  .t-navy .hl .h,.t-blue .hl .h{border-color:#fff;background:var(--blue)}
+  .acc{color:var(--blue)}
+  .t-navy .acc{color:var(--sky)} .t-blue .acc{color:var(--navy)}
+  /* footer */
+  .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:56px;display:flex;justify-content:space-between;align-items:center;font:500 22px "JetBrains Mono",monospace;color:var(--sub);padding-top:22px;border-top:2px dashed var(--border)}
+  .t-navy .foot,.t-blue .foot{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.22)}
+  body.story .foot{bottom:260px}
+  .num{position:absolute;right:var(--pad);top:96px;font:700 30px "JetBrains Mono",monospace;color:var(--blue);border:3px solid currentColor;border-radius:999px;padding:10px 22px}
+  body.story .num{top:226px}
+  .t-navy .num{color:var(--sky)} .t-blue .num{color:#fff}
+  /* photo */
+  .photo{padding:0}
+  .photo img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo .grad{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(10,20,38,.92) 0%,rgba(10,20,38,.55) 45%,rgba(10,20,38,0) 100%)}
+  .photo .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:150px;color:#fff}
+  body.story .photo .txt{bottom:340px}
+  .photo .kicker{color:rgba(255,255,255,.8)}
+  .photo .title{color:#fff;margin-top:28px}
+  .photo .sub{font-size:38px;line-height:1.35;color:rgba(255,255,255,.85);margin-top:24px}
+  .photo .foot{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)}
+  .tag{position:absolute;left:var(--pad);bottom:150px;font:600 24px "JetBrains Mono",monospace;letter-spacing:.08em;color:#fff;background:rgba(23,43,77,.72);backdrop-filter:blur(8px);padding:14px 22px;border-radius:999px}
+  .year{position:absolute;left:var(--pad);top:96px;font:700 64px "JetBrains Mono",monospace;color:var(--navy);background:#fff;padding:10px 28px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  body.story .year{top:240px}
+  /* fig (patent drawing) */
+  /* duo: two patent drawings side by side (single-image post) */
+  .duo2{display:flex;gap:28px;margin-top:52px;height:740px;flex:none}
+  .duo2 .figbox{flex:1;height:100%;margin-top:0}
+  .duo .body{margin-top:40px}
+  .figbox{position:relative;margin-top:44px;flex:none;height:560px;background:#fff;border:3px dashed #B7C2D1;border-radius:28px;overflow:hidden}
+  .figbox img{position:absolute;inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-fit:contain;object-position:50% 0%;mix-blend-mode:multiply}
+  .figbox .figlbl{position:absolute;right:22px;bottom:18px;font:700 26px "Times New Roman",serif;color:var(--navy);background:#fff;padding:2px 10px}
+  .fig .title{margin-top:44px}
+  .fig .body{margin-top:24px;font-size:32px}
+  /* list rows */
+  .rows{margin-top:48px;display:flex;flex-direction:column;gap:18px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--tint);border-radius:22px;padding:26px 28px 26px 34px;font:600 34px/1.3 Inter;color:var(--navy)}
+  .row i{flex:none;width:56px;height:56px;border-radius:14px;background:var(--blue);color:#fff;font:700 30px Inter;display:flex;align-items:center;justify-content:center;font-style:normal}
+  .t-navy .row{background:rgba(255,255,255,.08);color:#fff}
+  .t-navy .row i{background:#fff;color:var(--navy)}
+  .t-paper .row{background:#F4F7FB}
+  /* checkbox mock */
+  .chk{margin-top:52px;display:flex;align-items:center;gap:24px;background:#fff;border:2px solid var(--border);border-radius:24px;padding:26px 30px;box-shadow:0 2px 4px rgba(5,19,41,.04);font:600 32px Inter;color:var(--navy);width:max-content;max-width:100%}
+  .chk i{width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px Inter;font-style:normal}
+  /* steps */
+  .pills{position:absolute;left:var(--pad);bottom:150px;display:flex;gap:12px}
+  body.story .pills{bottom:350px}
+  .pills span{font:600 22px "JetBrains Mono",monospace;padding:12px 22px;border-radius:999px;border:2px solid var(--border);color:var(--sub);background:#fff}
+  .pills span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  /* cta */
+  .btn{margin-top:56px;align-self:flex-start;background:#fff;color:var(--blue);font:700 34px Inter;padding:26px 40px;border-radius:18px;box-shadow:0 10px 30px rgba(5,19,41,.18)}
+  .t-light .btn,.t-paper .btn{background:var(--blue);color:#fff}
+  .cursor{position:absolute;width:64px;height:64px}
+  /* quote */
+  .qmark{font:800 200px/0.8 Inter;color:var(--blue);margin-top:60px;height:110px}
+  .quote{font:650 58px/1.22 Inter;letter-spacing:-.025em;margin-top:30px;white-space:pre-line}
+  .who{font:500 26px "JetBrains Mono",monospace;color:var(--sub);margin-top:44px}
+  /* cards 2x2 */
+  .grid4{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .c4{background:#fff;border:2px solid var(--border);border-radius:28px;padding:34px;min-height:330px;box-shadow:0 2px 4px rgba(5,19,41,.04)}
+  .c4 .h{font:600 24px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .c4 .b{font:750 50px/1.15 Inter;letter-spacing:-.03em;margin-top:28px;white-space:pre-line}
+  .footbar{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);color:#fff;font:600 24px "JetBrains Mono",monospace}
+  /* fit: the whole photo or screenshot, never cropped */
+  .fitbox{margin-top:44px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .fitbox img{max-width:100%;max-height:100%;border-radius:24px}
+  .fit1{padding-bottom:170px}
+  .fit1 .title{margin-top:28px}
+  /* stack: two landscape photos, one above the other */
+  .stack{padding:0;gap:12px;background:#fff}
+  .stack div{flex:1;min-height:0}
+  .stack img{width:100%;height:100%;object-fit:cover;display:block}
+  /* story card: photo, title, and an empty spot for the link sticker */
+  .card{padding-top:260px}
+  .card .shot{margin-top:44px;width:100%;height:592px;border-radius:32px;object-fit:cover;flex:none}
+  .card .shot.whole{object-fit:contain;background:#fff;border:3px dashed #B7C2D1;padding:20px}
+  .card .body{margin-top:28px}
+  body.story .card .foot{display:none}
+  /* shows up when the text doesn't fit, so nobody posts it by accident */
+  .toolong{position:absolute;inset:0 0 auto;background:#E5484D;color:#fff;font:700 40px Inter;padding:30px;text-align:center;z-index:9}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// scripts/share-slides.mjs puts one slide here: { slide, index, total, handle, story }
+const DATA = /*DATA*/null;
+if (DATA.story) { document.documentElement.style.setProperty("--h","1920px"); document.body.classList.add("story"); }
+
+const esc = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function md(t){
+  return esc(t)
+    .replace(/==([\s\S]+?)==/g,'<span class="hl">$1<i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i></span>')
+    .replace(/\*([^*]+?)\*/g,'<span class="acc">$1</span>')
+    .replace(/\\n/g,"\n");
+}
+function img(src,cls,pos){
+  return `<img class="${cls}" src="${esc(src)}" style="object-position:${pos||"50% 50%"}">`;
+}
+
+function foot(i,n,handle){ return `<div class="foot"><span>${esc(handle)}</span><span>${n>1?String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0"):""}</span></div>`; }
+
+function slideHTML(sl,i,n,handle){
+  const th = "t-"+(sl.theme||"light");
+  const K = sl.kicker ? `<div class="kicker">${md(sl.kicker)}</div>` : "";
+  const T = sl.title ? `<div class="title fit">${md(sl.title)}</div>` : "";
+  const B = sl.body ? `<div class="body">${md(sl.body)}</div>` : "";
+  const N = sl.note ? `<div class="note">${md(sl.note)}</div>` : "";
+  const NUM = sl.num ? `<div class="num">${esc(sl.num)}</div>` : "";
+  switch(sl.tpl){
+    case "photo":
+      // Photos stay clean: no gradient, text, date tag or footer. Context lives in the caption.
+      return `<div class="slide photo">${img(sl.img,"bg",sl.pos)}</div>`;
+    case "duo":
+      return `<div class="slide duo ${th}">${K}${T}<div class="duo2">${sl.imgs.map(src=>`<div class="figbox">${img(src,"","50% 50%")}</div>`).join("")}</div>${B}${foot(i,n,handle)}</div>`;
+    case "fig":
+      return `<div class="slide fig ${th}">${K}<div class="figbox">${img(sl.img,"",sl.pos||"50% 0%")}<div class="figlbl">FIG. ${String(i+1)}</div></div>${T}${B}${foot(i,n,handle)}</div>`;
+    case "list":
+      return `<div class="slide center ${th}">${NUM}${K}${T}<div class="rows">${sl.items.map(x=>`<div class="row"><span>${md(x)}</span><i>→</i></div>`).join("")}</div>${foot(i,n,handle)}</div>`;
+    case "fit":
+      return `<div class="slide fit1 ${th}">${K}${T}<div class="fitbox">${img(sl.img,"",sl.pos)}</div>${foot(i,n,handle)}</div>`;
+    case "stack":
+      return `<div class="slide stack">${sl.imgs.map((src,k)=>`<div>${img(src,"",(sl.pos||[])[k])}</div>`).join("")}</div>`;
+    case "card":
+      return `<div class="slide card ${th}">${K}${img(sl.img,"shot"+(sl.whole?" whole":""),sl.pos)}${T}${B}</div>`;
+    case "check":
+      return `<div class="slide center ${th}">${NUM}<div class="chk" style="margin-top:0"><i>✓</i>${md(sl.kicker)}</div>${T}${B}${foot(i,n,handle)}</div>`;
+    case "step":
+      const pills = Array.from({length:sl.total},(_,k)=>`<span class="${k+1===+sl.num?"on":""}">${String(k+1).padStart(2,"0")}</span>`).join("");
+      return `<div class="slide center ${th}">${NUM}${K}${T}${B}<div class="pills">${pills}</div>${foot(i,n,handle)}</div>`;
+    case "cta":
+      return `<div class="slide ${th}" style="justify-content:center;padding-bottom:140px">${K}${T}${B}${sl.button?`<div class="btn">${md(sl.button)}</div>`:""}${foot(i,n,handle)}</div>`;
+    case "quote":
+      return `<div class="slide center ${th}">${K}<div class="qmark">“</div><div class="quote fit">${md(sl.quote)}</div><div class="who">${md(sl.who)}</div>${foot(i,n,handle)}</div>`;
+    case "cards":
+      return `<div class="slide ${th}">${K}<div class="grid4">${sl.cards.map(c=>`<div class="c4"><div class="h">${esc(c.h)}</div><div class="b">${md(c.b)}</div></div>`).join("")}</div><div class="footbar"><span>${esc(handle)}</span><span>${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span></div></div>`;
+    default: // text
+      return `<div class="slide center ${th}">${NUM}${K}${T}${B}${N}${foot(i,n,handle)}</div>`;
+  }
+}
+
+function fit(){
+  // shrink headlines until each line fits the width and the slide doesn't overflow
+  const W = 1080 - 2*96;
+  document.querySelectorAll(".fit").forEach(el=>{
+    const isQuote = el.classList.contains("quote");
+    let size = isQuote ? 60 : (el.closest(".photo") ? 96 : 92);
+    const min = 44;
+    el.style.fontSize = size+"px";
+    const slide = el.closest(".slide");
+    const footTop = () => { const f = slide.querySelector(".foot,.footbar,.pills"); return f ? f.getBoundingClientRect().top - 30 : slide.clientHeight - 60; };
+    const over = () => {
+      if (el.scrollWidth > W + 2) return true;
+      const kids = [...slide.querySelectorAll(".title,.body,.note,.btn,.rows,.who,.grid4,.chk,.figbox,.shot")];
+      const bottom = Math.max(...kids.map(k=>k.getBoundingClientRect().bottom));
+      if (slide.classList.contains("card")) return bottom > 1400; // the link sticker goes below
+      const topLimit = document.body.classList.contains("story") ? 190 : 60;
+      const top = Math.min(...[...slide.querySelectorAll(".kicker")].map(k=>k.getBoundingClientRect().top), 9999);
+      return bottom > footTop() || top < topLimit;
+    };
+    while (over() && size > min) { size -= 2; el.style.fontSize = size+"px"; }
+    if (over()) slide.insertAdjacentHTML("beforeend", '<div class="toolong">TOO MUCH TEXT</div>');
+  });
+}
+
+document.getElementById("root").innerHTML = slideHTML(DATA.slide, DATA.index, DATA.total, DATA.handle);
+Promise.all([document.fonts.ready, ...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(fit);
+</script>
+</body>
+</html>
