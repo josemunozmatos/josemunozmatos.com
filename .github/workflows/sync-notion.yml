@@ -41,8 +41,8 @@ jobs:
         run: |
           node scripts/sync-notion.mjs "$COLLECTION" --write > "$RUNNER_TEMP/report.md"
           cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
-      # A pull request opened by a workflow doesn't start the Checks workflow by
-      # itself, so check here before opening it.
+      # On a pull request opened by a workflow, the required Checks workflow waits
+      # until someone approves it, so check here before opening it.
       - name: Type check and build
         if: steps.sync.outputs.changes != '0'
         run: npm run check && npm run build
@@ -59,6 +59,8 @@ jobs:
           git push --force origin "$BRANCH"
           {
             echo "New and changed $COLLECTION entries ticked in Notion. Merging puts them on the site."
+            echo
+            echo 'First press **Approve workflows to run** below, so the checks can start. Merge when they are green.'
             echo
             cat "$RUNNER_TEMP/report.md"
             echo

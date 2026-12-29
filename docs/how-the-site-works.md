@@ -77,7 +77,7 @@ Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and fo
 
 1. Tick **Publish** on a bookmark. For the changelog, write a **Public note** on a shipped Site Log row and tick **Show on site**.
 2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens a pull request, "content: sync bookmarks from Notion" or "content: sync changelog from Notion".
-3. Merging it puts them live. Until then, each run updates the same pull request.
+3. On the pull request, press **Approve workflows to run** (GitHub asks this for pull requests made by automation). When the checks are green, merging puts them live. Until then, each run updates the same pull request.
 
 - **Bookmarks the sync added** follow Notion: edits are copied over, and unticking Publish hides the bookmark. Their `id` is the Notion page ID. Edit them in Notion, not in the repo.
 - **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
