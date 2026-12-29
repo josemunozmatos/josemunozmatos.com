@@ -1,0 +1,68 @@
+---
+// Changelog groups: changes under New, Improved and Fixed, with an optional date on the right.
+import type { ChangeGroup } from '../lib/changelog';
+
+interface Props {
+  groups: ChangeGroup[];
+  headingLevel?: 'h3' | 'h4';
+}
+const { groups, headingLevel: Heading = 'h3' } = Astro.props;
+const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="groups">
+  {
+    groups.map(({ label, changes }) => (
+      <section>
+        <Heading class="label">{label}</Heading>
+        <ul>
+          {changes.map(({ text, date }) => (
+            <li>
+              <span class="text">{text}</span>
+              {date && <time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  @layer components {
+    .groups {
+      display: grid;
+      gap: var(--space-6);
+    }
+    .label {
+      margin-block-end: var(--space-3);
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+      font-weight: var(--weight-medium);
+      line-height: var(--leading-sm);
+    }
+    ul {
+      margin: 0;
+      padding-inline-start: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-6);
+      padding-block: var(--space-3);
+      color: var(--text-secondary);
+      line-height: var(--leading-md);
+    }
+    .text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    time {
+      flex-shrink: 0;
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+    }
+  }
+</style>

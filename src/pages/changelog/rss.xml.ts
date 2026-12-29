@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
+import { changesHtml } from '../../lib/changelog';
 import { getChangelog } from '../../lib/entries';
 import { site } from '../../lib/site';
 
@@ -16,7 +17,7 @@ export async function GET(context: APIContext) {
       link: `${site.url}/changelog/${entry.id}`,
       pubDate: entry.data.date,
       description: `Date: ${entry.data.title}`,
-      content: entry.rendered?.html ?? '',
+      content: changesHtml(entry),
     })),
   });
 }

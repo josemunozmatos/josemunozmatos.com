@@ -1,23 +1,32 @@
 ---
-// Changelog entry: the date, then the list of changes.
+// Changelog entry: the date, then that day's changes.
 import { render, type CollectionEntry } from 'astro:content';
+import { groupChanges } from '../lib/changelog';
 import { formatDate } from '../lib/posts';
+import ChangelogGroups from './ChangelogGroups.astro';
 
 interface Props {
   entry: CollectionEntry<'changelog'>;
-  headingLevel?: 'h1' | 'h2';
+  headingLevel?: 'h2' | 'h3';
 }
 const { entry, headingLevel: Heading = 'h2' } = Astro.props;
 const { Content } = await render(entry);
+const groups = groupChanges([entry]);
 // Entries are titled by their ISO date; show it the way every other page does.
 const date = formatDate(new Date(`${entry.data.title}T00:00:00Z`));
 ---
 
 <article>
   <Heading class="date"><time datetime={entry.data.title}>{date}</time></Heading>
-  <div class="changes">
-    <Content />
-  </div>
+  {
+    groups.length > 0 ? (
+      <ChangelogGroups groups={groups} headingLevel={Heading === 'h2' ? 'h3' : 'h4'} />
+    ) : (
+      <div class="changes">
+        <Content />
+      </div>
+    )
+  }
 </article>
 
 <style>

@@ -127,8 +127,11 @@ function ownComment(comment, author) {
 
 // ---------- Changelog ----------
 
+// The heading each Site Log Type goes under. A new Type needs a line here.
+const KINDS = { Feature: 'new', Improvement: 'improved', Tweak: 'improved', Fix: 'fixed' };
+
 // The changelog has one entry per day: every ticked, shipped row of that day
-// becomes one bullet. Only Public note is used, never the private Notes.
+// becomes one change. Only Public note is used, never the private Notes.
 function toChangelog(pages, siteEntries, report) {
   const days = new Map();
   // Days already on the site stay in the list, so a day with nothing left gets hidden.
@@ -136,20 +139,23 @@ function toChangelog(pages, siteEntries, report) {
   for (const page of pages) {
     const note = oneLine(prop(page, 'Public note'));
     const date = prop(page, 'Ship date');
+    const kind = KINDS[prop(page, 'Type')];
     const shipped = prop(page, 'Status') === 'Shipped';
     if (!prop(page, 'Show on site')) continue;
-    if (!note || !date || !shipped) {
-      const missing = [!shipped && 'not Shipped yet', !date && 'no Ship date', !note && 'no Public note'];
+    if (!note || !date || !kind || !shipped) {
+      const missing = [!shipped && 'not Shipped yet', !date && 'no Ship date', !kind && 'no Type the site knows', !note && 'no Public note'];
       report.Skipped.push(`${firstLine(prop(page, 'Change'))} (${missing.filter(Boolean).join(', ')})`);
       continue;
     }
-    days.set(date, [...(days.get(date) ?? []), note]);
+    days.set(date, [...(days.get(date) ?? []), { kind, note }]);
   }
-  return [...days].sort().map(([date, notes]) => ({
-    publish: notes.length > 0,
-    data: { id: `site-log-${date}`, title: date, date },
-    body: notes.map((note) => `- ${safeMarkdown(note)}`).join('\n'),
-  }));
+  return [...days].sort().map(([date, changes]) => {
+    const notes = (kind) => changes.filter((c) => c.kind === kind).map((c) => c.note);
+    return {
+      publish: changes.length > 0,
+      data: { id: `site-log-${date}`, title: date, date, new: notes('new'), improved: notes('improved'), fixed: notes('fixed') },
+    };
+  });
 }
 
 // ---------- Text ----------
@@ -192,7 +198,7 @@ function sameLink(url) {
 
 function toFile({ data, body }) {
   const fields = Object.entries(data)
-    .filter(([, value]) => value)
+    .filter(([, value]) => value && value.length !== 0)
     .map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
   return `---\n${fields.join('\n')}\n---\n${body ? `\n${body}\n` : ''}`;
 }

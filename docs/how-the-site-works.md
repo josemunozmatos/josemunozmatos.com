@@ -82,7 +82,7 @@ Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and fo
 - **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
 - The address comes from the title the first time and never changes after that. Nothing is ever deleted; a bookmark that disappears from Notion is only mentioned in the report.
 - The Shortcut's automatic "[author] wrote about" is dropped from comments. Only what José typed shows.
-- **The changelog** has one entry per Ship date, and each ticked row that day is one bullet. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
+- **The changelog** has one entry per Ship date, and each ticked row that day is one change, under New (Feature), Improved (Improvement, Tweak) or Fixed (Fix) by its Type. On /changelog the newest 12 months get a card each, and older entries fold into a card per year. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
 - **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
 - **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks` (or `changelog`). It shows what would change and writes nothing without `--write`.
 
