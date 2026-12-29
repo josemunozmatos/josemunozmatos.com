@@ -10,8 +10,9 @@ for (const link of body?.querySelectorAll<HTMLAnchorElement>('a[href]:not([data-
   const web = link.protocol.startsWith('http');
   // Without the ?query, so the same page always counts as one link.
   const name = !web ? link.protocol.replace(':', '') : (link.origin === location.origin ? '' : link.hostname) + link.pathname;
-  link.dataset.umamiEvent = 'post.link';
-  link.dataset.umamiEventLink = name;
+  link.dataset.umamiEvent = 'Post';
+  link.dataset.umamiEventClicked = 'Link';
+  link.dataset.umamiEventDetail = name;
 }
 
 /** Sends the event once, when `reached` first says so while the page is scrolled. */
@@ -29,12 +30,12 @@ function start() {
   // Counts as reached at four fifths of the way down the screen, not at the first pixel.
   const line = () => innerHeight * 0.8;
   if (body) {
-    onceReached('post.halfway', () => {
+    onceReached('Post half read', () => {
       const { top, height } = body.getBoundingClientRect();
       return top + height / 2 < line();
     });
   }
-  if (end) onceReached('post-end.seen', () => end.getBoundingClientRect().top < line());
+  if (end) onceReached('Post footer seen', () => end.getBoundingClientRect().top < line());
 }
 
 // Wait for the page to load, so the Umami script has run.

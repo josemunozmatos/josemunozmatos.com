@@ -48,7 +48,7 @@ function open(photos: HTMLImageElement[], index: number) {
 
   document.body.append(dialog);
   dialog.showModal();
-  track('photo.open');
+  track('Post', { clicked: 'Photo' });
   // Browsers that color their bars from theme-color
   const themeColor = document.createElement('meta');
   themeColor.name = 'theme-color';
