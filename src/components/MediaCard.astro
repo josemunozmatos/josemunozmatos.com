@@ -19,15 +19,15 @@ interface Props {
   action?: string; // button text
   layout?: 'stacked' | 'row';
   icon?: boolean;
-  event?: string; // Umami event name to count clicks under
-  code?: string; // which card it is, sent with `event`
+  event?: string; // Umami event (where the card is). Counts clicks as "Card"
+  code?: string; // which card it is, sent as the detail
 }
 
 const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layout = 'row', icon = false, event, code } = Astro.props;
 const external = /^https?:/.test(href);
 ---
 
-<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }} data-umami-event={event} data-umami-event-link={event && code}>
+<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }} data-umami-event={event} data-umami-event-clicked={event && 'Card'} data-umami-event-detail={event && code}>
   {
     image && (
       <Image

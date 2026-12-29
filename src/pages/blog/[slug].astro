@@ -64,15 +64,15 @@ const replySubject = encodeURIComponent(`Re: ${title}`);
     <footer class="container" data-post-end>
       <div class="reply">
         <div class="reply-left">
-          <Kudos event="post-end.kudos" />
+          <Kudos event="Post footer" />
           <span aria-hidden="true">•</span>
           <span>
-            Reply via <a href={`mailto:${site.email}?subject=${replySubject}`} data-umami-event="post-end.reply" data-umami-event-link="email">Email</a>
-            {threadsUrl && <>, <a href={threadsUrl} data-umami-event="post-end.reply" data-umami-event-link="threads">Threads</a></>}
-            {mastodonUrl && <>, <a href={mastodonUrl} data-umami-event="post-end.reply" data-umami-event-link="mastodon">Mastodon</a></>}
+            Reply via <a href={`mailto:${site.email}?subject=${replySubject}`} data-umami-event="Post footer" data-umami-event-clicked="Reply: Email">Email</a>
+            {threadsUrl && <>, <a href={threadsUrl} data-umami-event="Post footer" data-umami-event-clicked="Reply: Threads">Threads</a></>}
+            {mastodonUrl && <>, <a href={mastodonUrl} data-umami-event="Post footer" data-umami-event-clicked="Reply: Mastodon">Mastodon</a></>}
           </span>
         </div>
-        {tags.length > 0 && <TagList tags={tags} label="Post tags" event="post-end.tag" />}
+        {tags.length > 0 && <TagList tags={tags} label="Post tags" event="Post footer" />}
       </div>
       <SignOff />
       <div class="more">
