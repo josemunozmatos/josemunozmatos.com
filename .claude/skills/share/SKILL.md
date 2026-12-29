@@ -7,7 +7,7 @@ description: Turn one of José's blog posts into posts for his social accounts (
 
 Claude writes and makes the pictures. **José posts.** Never post, schedule or log in to an account for him.
 
-**find the post → decide where it fits → write → pictures → hand over → save the links**
+**find the post → decide where it fits → write → pictures → sharing page → hand over → save the links**
 
 ## 0. Read first
 
@@ -92,17 +92,33 @@ node scripts/share-slides.mjs <folder>/slides.json
 
 Look at everything before showing it: `node scripts/publish-look.mjs sheet <folder>/photos <scratchpad>/photos.jpg`, and the same for the other sets. Check that nothing important was cut, no photo looks blurry, nobody is cut in half, no address, serial number, stranger's face or plan of the house shows (fine in a blog post isn't always fine on Instagram), small text can be read on a phone, and there's no red "TOO MUCH TEXT" bar.
 
-## 5. Hand over
+## 5. Add it to the sharing page
+
+**[Posts to share](https://claude.ai/artifact/TJHKqcobTT6uFBXMmwj6kv)** is José's private page with every post: a copy button for each text, the pictures to save from his phone, and a "posted" mark per account. The link never changes. Every post goes there, so don't publish a separate preview.
+
+Its content is `posts.json` (newest post first) and the pictures in `posts/<slug>/`. Copy the shape of the post already at the top:
+
+- `slug`, `title`, `date`, `url`, and `skipped` if an account was skipped (`"LinkedIn: why"`).
+- `items`, one per account: `id` (`threads`, `instagram`, `story`, `linkedin`), `name`, `note` (one short line, optional), `texts` (each with a `label`: "Option 1", "Caption", "Link for the sticker") and `images` (each with `src` and `alt`).
+
+1. Call `list_files` for the live version, then `read_file` for `posts.json`. Always start from the live one: another chat may have changed it.
+2. Rename the pictures `posts/<slug>/<item id>-<number>.jpg`. If you made both `photos` and `slides`, add the one you recommend; swap it if he picks the other.
+3. Send `posts.json` and the new pictures together with `publish_files` (`base_version` from step 1, patch mode). If it says there's a newer version, start again from step 1.
+
+Never send `index.html` unless José asks to change the page itself. Never change the `slug` or an item's `id` once it's there: his "posted" marks are saved under them. Leave the marks to him.
+
+If the artifact tools aren't available, open `preview.html` (the script makes it) in the browser pane, say the post isn't on the page yet, and give him the texts in the chat.
+
+## 6. Hand over
 
 Save all the text in `<folder>/share.md`, then send José one message:
 
 1. One line per account: yes or skipped, and why.
 2. Each text in its own code block, ready to copy, link included.
-3. The link to the preview, and which kind you'd go with and why. The script makes `preview.html`, where he can swipe each carousel and copy its caption. Publish it with its pictures as a private artifact (`publish_files`, with `preview.html` as `index.html`). If that's not available, open it in the browser pane. Loose picture files in the chat aren't enough: he may not see them.
-4. The full-size pictures with `SendUserFile` once he picks, so he can save them from his phone.
+3. The link to the sharing page, with `#<slug>` at the end so it opens on this post, and which pictures you'd go with and why.
 
-He picks, edits and posts. If he changes a text, save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
+He picks, edits and posts, maybe days later. If he changes a text or the pictures, update the sharing page too, and save his final version in `social.md` under "What he changed" with one line on what was different. That's how the next one sounds more like him.
 
-## 6. Save the links
+## 7. Save the links
 
 Threads posts show as a reply link at the bottom of the blog post. When José sends the link to his, put it in the post's `threadsUrl`, without anything after `?`, on a `content/<slug>-links` branch and pull request. Don't chase him for it.
