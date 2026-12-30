@@ -9,6 +9,8 @@ tags: ["automation","smart-home","ipad","shortcuts","homekit"]
 views: 5408
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 Since I shifted to working remotely because of the pandemic, I've been looking for ways to improve my home office setup and daily workflows. One of the improvements was finding an easy way to let my wife know when I was in meetings and for how long. Sure, I could just share my calendar with her, but I wanted something more glanceable and always visible.
 
 Initially, I was considering something like the [conferencing displays](https://www.humly.com/humly-room-display) fancy offices at the door of every conference room that show the room's schedule. But after a quick search, I discovered that they were expensive, and most were not sold to consumers in most cases.
@@ -31,17 +33,17 @@ The final result was perfect and left me enough space between the wall and iPad 
 
 I didn’t want to worry about charging, so the iPad had to be permanently hooked to power. But with no outlets nearby, this was going to be tricky. Ideally, you would pass the cable through the wall, but walls in Puerto Rico are made of solid concrete; good luck with that, lol.
 
-To solve that, I got a pair of [USB extension cables](https://www.amazon.com/Besgoods-USB-10ft-Extension-Cable/dp/B06XC9FV7Q/ref=sr_1_8?crid=2HD3CRVOTQSSS&keywords=usb+a+flat+extender&qid=1678387904&sprefix=usc+a+flat+extender%2Caps%2C97&sr=8-8), and daisy chained them so they were long enough to reach the nearest outlet. To hide the wires, I got a pack of [cord hiders](https://www.amazon.com/Delamu-One-Cord-Channel-Paintable-Concealer/dp/B09QCF7PJ5/ref=sr_1_3?crid=27EUPXCP42VCM&keywords=cable+cover+wall&qid=1678388008&sprefix=cable+cobver%2Caps%2C154&sr=8-3) to cover the cable. I had to paint the cord hiders gray to blend them with my office walls.
+To solve that, I got a pair of [USB extension cables](https://www.amazon.com/dp/B06XC9FV7Q?tag=josemunozma02-20), and daisy chained them so they were long enough to reach the nearest outlet. To hide the wires, I got a pack of [cord hiders](https://www.amazon.com/dp/B09QCF7PJ5?tag=josemunozma02-20) to cover the cable. I had to paint the cord hiders gray to blend them with my office walls.
 
 ![The Elago mount leaves enough space to hide the USB cables but still maintains a low profile.](./img-3880.jpg "The Elago mount leaves enough space to hide the USB cables but still maintains a low profile.")
 
-For the iPad charger, I went with a [90 degrees USB to lightning cable](https://www.amazon.com/Degree-Charger-Certified-Lightning-Charging/dp/B09BN1N44Y/ref=sr_1_10?crid=EJ214DYPWPBG&keywords=180%2Bl%2Bangle%2Busb%2Bto%2Blightning&qid=1678387067&sprefix=180%2Bl%2Bangle%2Busb%2Bto%2Blightning%2Caps%2C107&sr=8-10&th=1). The angle helped with the cable not sticking out too much from the iPad. The cable was also flat, fitting the small gap between the iPad and the wall.
+For the iPad charger, I went with a [90 degrees USB to lightning cable](https://www.amazon.com/dp/B09BN1N44Y?tag=josemunozma02-20). The angle helped with the cable not sticking out too much from the iPad. The cable was also flat, fitting the small gap between the iPad and the wall.
 
 I was very happy with the final setup. Although it needed some workarounds, it looked as sleek as possible with almost no cables in sight.
 
 ## Automating the charging
 
-For the charging, I got to have fun and apply a bit of automation with smart home accessories. I repurposed one of my [Vocolinc Homekit](https://www.amazon.com/VOCOlinc-Outlet-HomeKit-Control-Required/dp/B091KS37F4/ref=sr_1_1?crid=3GCWCSQVJQGKN&keywords=vocolinc%2Bsmart%2Bplug&qid=1678388647&sprefix=vocolinc%2Bsmart%2Caps%2C132&sr=8-1&th=1) smart plugs and hooked it to the iPad's charger. That way, I could control when the charging from any device.
+For the charging, I got to have fun and apply a bit of automation with smart home accessories. I repurposed one of my [Vocolinc Homekit](https://www.amazon.com/dp/B091KS37F4?tag=josemunozma02-20) smart plugs and hooked it to the iPad's charger. That way, I could control when the charging from any device.
 
 Then, I created time-based automation in the Homekit app to control the Vocolinc plug. I set it to run at 5 AM to run only on weekdays. I also set it up to turn off automatically after 4 hours the automation starts. That gives me enough charge for the day and prevents the battery from dying. As an extra layer of control, I can select for it only to run when someone is home. This can be useful if we are on vacation, for example.
 
@@ -51,12 +53,12 @@ These were all the materials and devices I used to mount and power the iPad mini
 
 -   [iPad Mini 1st Gen](https://www.gsmarena.com/apple_ipad_mini_wi_fi-5070.php)
 -   [Elago Home Hub Mount](https://www.elago.com/products/home-hub-mount-white)
--   [90-degree USB to lightning cable](https://www.amazon.com/Degree-Charger-Certified-Lightning-Charging/dp/B09BN1N44Y/ref=sr_1_10?crid=EJ214DYPWPBG&keywords=180%2Bl%2Bangle%2Busb%2Bto%2Blightning&qid=1678387067&sprefix=180%2Bl%2Bangle%2Busb%2Bto%2Blightning%2Caps%2C107&sr=8-10&th=1)
--   [USB Extension Cable](https://www.amazon.com/Besgoods-USB-10ft-Extension-Cable/dp/B06XC9FV7Q/ref=sr_1_8?crid=2HD3CRVOTQSSS&keywords=usb+a+flat+extender&qid=1678387904&sprefix=usc+a+flat+extender%2Caps%2C97&sr=8-8)
--   [Cord Hider](https://www.amazon.com/Delamu-One-Cord-Channel-Paintable-Concealer/dp/B09QCF7PJ5/ref=sr_1_3?crid=27EUPXCP42VCM&keywords=cable+cover+wall&qid=1678388008&sprefix=cable+cobver%2Caps%2C154&sr=8-3)
+-   [90-degree USB to lightning cable](https://www.amazon.com/dp/B09BN1N44Y?tag=josemunozma02-20)
+-   [USB Extension Cable](https://www.amazon.com/dp/B06XC9FV7Q?tag=josemunozma02-20)
+-   [Cord Hider](https://www.amazon.com/dp/B09QCF7PJ5?tag=josemunozma02-20)
 -   [Gorilla super glue](https://www.gorillatough.com/product/gorilla-super-glue/)
 -   [Command Strips](https://www.command.com/3M/en_US/command/)
--   [Vocolinc Homekit](https://www.amazon.com/VOCOlinc-Outlet-HomeKit-Control-Required/dp/B091KS37F4/ref=sr_1_1?crid=3GCWCSQVJQGKN&keywords=vocolinc%2Bsmart%2Bplug&qid=1678388647&sprefix=vocolinc%2Bsmart%2Caps%2C132&sr=8-1&th=1)
+-   [Vocolinc Homekit](https://www.amazon.com/dp/B091KS37F4?tag=josemunozma02-20)
 
 ## The Software
 

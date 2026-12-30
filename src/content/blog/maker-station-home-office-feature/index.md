@@ -14,7 +14,7 @@ series: "home-office"
 views: 569
 ---
 
-_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you._
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
 
 Last month, I posted pictures of my setup on Reddit, and it got decent upvotes and comments. After that, the folks at [Maker Stations](https://www.makerstations.io/) asked if they could showcase my setup on their site, and I agreed! You can read the article at [Maker Stations](https://www.makerstations.io/jose-product-designer-setup/). Still, I thought it would be a good idea to include it on my site for posterity and documentation purposes.
 
@@ -57,7 +57,7 @@ I live in a 3-bedroom apartment with my wife and our adorable dog, Max. Luckily,
 
 My goal was to have a home office and a Lego display room while maintaining a simple style and monochrome color palette. Reddit, Pinterest, and YouTube home office tour videos inspired me.
 
-My desk setup started with an [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/TOPSKY-Electric-Adjustable-Standing-Computer/dp/B08C2LC3H2/ref=sr_1_1?crid=2N8CVH9Q0980G&keywords=Electric%20Standing%20Desk%20legs&qid=1677796736&sprefix=electric%20standing%20desk%20legs%2Caps%2C131&sr=8-1) from Amazon. The kitchen quality top has withstood numerous coffee and water spills. Initially, I didn't use the stand functionality much, but now I use all three desk positions - standing for admin work, a stool for deep Work, and the Aeron chair in the lowest position for meetings. Having different setups for each type of Work helps with my focus.
+My desk setup started with an [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/dp/B08C2LC3H2?tag=josemunozma02-20) from Amazon. The kitchen quality top has withstood numerous coffee and water spills. Initially, I didn't use the stand functionality much, but now I use all three desk positions - standing for admin work, a stool for deep Work, and the Aeron chair in the lowest position for meetings. Having different setups for each type of Work helps with my focus.
 
 The setup's heart is [Apple Studio Display](https://www.apple.com/studio-display/). I waited for a new model from Apple for years, but finally getting the Studio Display was a game-changer - it looks stunning. The adjustable stand was a great choice because my average position was too low. Before that, I used the [Thunderbolt Display for over ten years](/blog/thunderbolt-display-a-decade-of-desk-setups).
 
@@ -65,7 +65,7 @@ Powering my setup is [Apple's Macbook Pro 14](https://www.apple.com/shop/buy-mac
 
 ![](./image-3.jpg)
 
-For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch ID on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
+For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4?tag=josemunozma02-20). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch ID on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
 
 ![](./image-4.jpg)
 
@@ -156,7 +156,7 @@ I mostly listen to the same group of podcasts, but my favorites are [Connected](
 
 ![The High Republic novels have been amazing so far, def worth reading.](./resized-images-9.jpg "The High Republic novels have been amazing so far, def worth reading.")
 
-This year, I started reading [The Daily Stoic](https://www.amazon.com/Daily-Stoic-Meditations-Wisdom-Perseverance/dp/0735211736), and I also recently started the [latest book](https://www.amazon.com/Star-Wars-Darkness-High-Republic/dp/0593597931) from the Star Wars High Republic series.
+This year, I started reading [The Daily Stoic](https://www.amazon.com/dp/0735211736?tag=josemunozma02-20), and I also recently started the [latest book](https://www.amazon.com/dp/0593597931?tag=josemunozma02-20) from the Star Wars High Republic series.
 
 For blogs, there is a current [trend where people post](https://defaults.rknight.me/) a list of their [default apps](/blog/my-app-defaults-2023-edition). Currently is up to 300 entries! I have found a ton of interesting personal websites and blogs through that.
 

@@ -4,7 +4,7 @@ title: "Elago MS1 Charging Stand"
 type: "Product"
 category: "Desk"
 summary: "Magsafe Charging Dock"
-url: "https://www.amazon.com/elago-Charging-Compatible-MagSafe-Charger/dp/B08RYT7XDH"
+url: "https://www.amazon.com/dp/B08RYT7XDH?tag=josemunozma02-20"
 linkText: "Get on Amazon"
 image: "./51cmk0o-jfl-ac-sl1500.jpg"
 showInUses: true

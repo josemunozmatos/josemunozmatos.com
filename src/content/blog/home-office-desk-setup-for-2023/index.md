@@ -11,6 +11,8 @@ tags: ["homekit","automation","apple","ipad","lego","smart-home","uses"]
 series: "home-office"
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 This week I had the opportunity to write about my desk setup on [Club MacStories](https://club.macstories.net/) weekly newsletter. You can check out the full Issue issue [here](https://club.macstories.net/posts/reader-setup-jose-munoz) or take a look at my setup below.
 
 ---
@@ -29,7 +31,7 @@ The setup is powered by [Apple's Macbook Pro 14](https://www.apple.com/shop/buy-
 
 ![__wf_reserved_inherit](./resized-images-2.jpg)
 
-For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch Id on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
+For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english) and the [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4?tag=josemunozma02-20). I have tried many excellent keyboards and mice from Logitech but always come back to Apple's, mainly because of the Touch Id on the keyboard and the multitouch surface on the Magic Mouse. I admit the Magic Mouse is not ergonomic at all, so to combat that, I use a [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) to improve the grip and [Carpio](https://deltahub.io/products/carpio-2) to better support the wrist.
 
 ### Audio
 
@@ -37,11 +39,11 @@ For the keyboard and mouse, I use [Apple's Magic Keyboard](https://www.apple.com
 
 I rely on the Studio Display speakers, which have been impressive. So, for now, I kept a single [Homepod Mini](https://www.apple.com/shop/buy-homepod/homepod-mini), which I only use for Siri requests and handoff podcasts. When I want to focus, I keep my Airpods Max in the corner hanging in a stand from [Benks](https://www.benks.com/products/airpods-max-stand).
 
-I use a [Blue Yeti Nano](https://www.amazon.com/dp/B08Y869HXF) mic mounted on a [Elgato Wave Mic Arm](https://www.amazon.com/dp/B09737ZXMK). The arm allows me to hide the mic on weekends or when I'm not in meetings. I tried using the Studio Display's built-in microphone, but people mentioned I sounded too far away.
+I use a [Blue Yeti Nano](https://www.amazon.com/dp/B08Y869HXF?tag=josemunozma02-20) mic mounted on a [Elgato Wave Mic Arm](https://www.amazon.com/dp/B09737ZXMK?tag=josemunozma02-20). The arm allows me to hide the mic on weekends or when I'm not in meetings. I tried using the Studio Display's built-in microphone, but people mentioned I sounded too far away.
 
 ### Desk & Chair
 
-My desk is hybrid between an [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/TOPSKY-Electric-Adjustable-Standing-Computer/dp/B08C2LC3H2/ref=sr_1_1?crid=2N8CVH9Q0980G&keywords=Electric+Standing+Desk+legs&qid=1677796736&sprefix=electric+standing+desk+legs%2Caps%2C131&sr=8-1) from amazon. That is the second motor I got because the first one got stuck in the standing position. The motor allows for 3 presets which is perfect for my multiple ways of working.
+My desk is hybrid between an [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/dp/B08C2LC3H2?tag=josemunozma02-20) from amazon. That is the second motor I got because the first one got stuck in the standing position. The motor allows for 3 presets which is perfect for my multiple ways of working.
 
 The IKEA hack has served me well, but honestly I'm at the point where I want something more integrated. I've been looking at the [VersaDesk PowerLift](https://versadesk.com/collections/standing-desks-full-size-standing-desks/products/powerlift-electric-standing-desk-1) as a proper replacement. The appeal: everything built in — a proper quality surface that handles spills without me holding my breath, a dedicated keyboard tray that actually stores stuff, and a cleaner overall setup without the franken-desk energy I've been rocking since 2020.
 
@@ -67,7 +69,7 @@ Following Johns's tips, I sometimes use iPad Pro as a dashboard with Universal C
 
 ![__wf_reserved_inherit](./image.jpg)
 
-I try to keep as many desk accessories as possible below the desk to keep the top tidy. The most important has to be the [CalDigit TS3 Plus](https://www.amazon.com/dp/B07CZPV8DF). I positioned it so I could easily access the forward ports. It allows me to have a single Thunderbolt cable connection to my MacBook Pro.
+I try to keep as many desk accessories as possible below the desk to keep the top tidy. The most important has to be the [CalDigit TS3 Plus](https://www.amazon.com/dp/B07CZPV8DF?tag=josemunozma02-20). I positioned it so I could easily access the forward ports. It allows me to have a single Thunderbolt cable connection to my MacBook Pro.
 
 ### Knick-knacks
 

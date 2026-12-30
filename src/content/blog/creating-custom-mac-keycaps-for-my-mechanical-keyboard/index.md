@@ -12,9 +12,11 @@ tags: ["uses","mac"]
 views: 4459
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 I was thrilled to have my desk setup [showcased](https://www.workspaces.xyz/p/278-jose-munoz) on [Workpsaces.xyz](https://www.workspaces.xyz/p/278-jose-munoz), a weekly newsletter about, you guessed it, workspaces. Afterward, a few people reached out with some questions about my mechanical keyboard and its keycaps. I thought it would be nice to share the keyboard’s specs plus go over how to order custom keycaps. Let's dive in!
 
-Since switching to Mac, I have usually stuck to Apple's own [magic keyboards](https://www.amazon.com/dp/B09BRG3GRR). But not so long ago, a coworker who's really into mechanical keyboards created a sweet custom keyboard for me, which sparked my love for them. It is night and day compared to the smushy keys of the magic keyboard! I'm still using it today, especially for long-form writing, and I love it.
+Since switching to Mac, I have usually stuck to Apple's own [magic keyboards](https://www.amazon.com/dp/B09BRG3GRR?tag=josemunozma02-20). But not so long ago, a coworker who's really into mechanical keyboards created a sweet custom keyboard for me, which sparked my love for them. It is night and day compared to the smushy keys of the magic keyboard! I'm still using it today, especially for long-form writing, and I love it.
 
 ## Keyboard details
 
@@ -25,7 +27,7 @@ I'm by no means an expert on mechanical keyboards – if you are like me, here i
 -   Case: [KDBFans 75 Black](https://mechanicalkeyboards.com/shop/index.php?l=product_detail&p=7145)
 -   PCB: [KDB75 hot swap with RGB Underglow](https://kbdfans.com/products/kbd75-hot-swap-pcb)
 -   Plate: [Brass](https://kbdfans.com/products/kbd75-v3-1-aluminum-brass-plate?_pos=1&_sid=3e6a078cc&_ss=r)
--   Stabilizer: [DUROCK V2 PCB Mount Screw-in Stabilizers](https://www.amazon.com/dp/B0B2RVN19F)
+-   Stabilizer: [DUROCK V2 PCB Mount Screw-in Stabilizers](https://www.amazon.com/dp/B0B2RVN19F?tag=josemunozma02-20)
 -   Switches: [BOBA U4T Tactile](https://www.aliexpress.com/item/1005001982463360.html)
 
 I was lucky to have the keyboard built for me, as I'm not sure I could buy the parts separately on my own. Some good options exist for prebuilt Mechanical Keyboards for Mac if you don't want to build from scratch. A few that stand out to me are the [Keychron](https://www.keychron.com/collections/custom-keyboards) and the [MX Mechanical Mini](https://www.logitech.com/en-us/products/keyboards/mx-mechanical-mini-mac.920-010831.html) from Logitech. The tradeoffs with going that route are the quality of materials and switches are much nicer on custom boards.
@@ -127,7 +129,7 @@ I think the design turned out really lovely. I'm enjoying the keyboard so far an
 
 ![Mechanical keyboard with custom mac keycaps](./img-4637.jpg)
 
-Another cool thing about the keyboard is that because it has a USB-C connectivity I can plug it into my iPad Pro with the [Magflott Stand](https://www.amazon.com/dp/B09MKMYKMW) to write from other areas of the house.
+Another cool thing about the keyboard is that because it has a USB-C connectivity I can plug it into my iPad Pro with the [Magflott Stand](https://www.amazon.com/dp/B09MKMYKMW?tag=josemunozma02-20) to write from other areas of the house.
 
 ![The keyboard sits behind my desk on an IKEA SKADIS display when not in use.](./img-4338.jpg "The keyboard sits behind my desk on an IKEA SKADIS display when not in use.")
 

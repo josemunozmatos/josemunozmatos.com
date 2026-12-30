@@ -16,6 +16,8 @@ threadsUrl: "https://www.threads.net/@josemunozmatos/post/C01tA0vry-Y/?igshid=OD
 views: 4057
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 StandBy is a new feature in this year's iOS update. It is basically a kind of smart display for your ‌iPhone‌ that offers fast access to different screens of glanceable information. It activates when your phone is locked, in landscape mode, and charging.
 
 My impressions of the feature have been kind of a rollercoaster. When I first heard of StandBy, I was skeptical and thought it would be useless. Then, when I first tried it in the beta, I was like, "Oh, I'm gonna have a Magsafe charger in every room!" Well, after a few months with the feature, I have to say that the place where it has been most helpful is on my desk as a secondary screen companion device.
@@ -34,7 +36,7 @@ I’ve come to realize that I have somewhat of an accesorie obsession. I tend to
 
 {{elago-ms1-charging-stand}}
 
-After testing multiple different stands, my favorite so far has been [Elgato MS1 Charging Stand](https://www.amazon.com/elago-Charging-Compatible-MagSafe-Charger/dp/B08RYT7XDH). It fits perfectly below my [Studio Display](/blog/thunderbolt-display-a-decade-of-desk-setups), and the angle is perfect for when I'm working. It also weighs just enough that it's easy to detach the phone from the dock. It was also much cheaper than other options I considered. Elago offers other Magsafe stands, but the angles could be better for StandBy.
+After testing multiple different stands, my favorite so far has been [Elgato MS1 Charging Stand](https://www.amazon.com/dp/B08RYT7XDH?tag=josemunozma02-20). It fits perfectly below my [Studio Display](/blog/thunderbolt-display-a-decade-of-desk-setups), and the angle is perfect for when I'm working. It also weighs just enough that it's easy to detach the phone from the dock. It was also much cheaper than other options I considered. Elago offers other Magsafe stands, but the angles could be better for StandBy.
 
 ![I also use a ](./image-3.jpg "I also use a Bluelounge Sumo to keep the cables tidy on my desk.")
 
@@ -52,7 +54,7 @@ Here are some example use cases:
 
 ![](./image-4.jpg)
 
-While I'm having my [deep work](https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692) time in the mornings, I know I won't have meetings until the afternoon, so I have a time widget in the left, and on the right a Timery widget with the current timer. I love how this works as a Pomodoro timer that I can glance at to see how much time I've spent on the current task. Also, in the first release of iOS 17, Apple, for some reason, did not include a digital clock widget, so I'm using the excellent [World Clock](https://apps.apple.com/us/app/world-clock-time-zone-widget/id956377119) app which offers a great variety of digital clock widgets.
+While I'm having my [deep work](https://www.amazon.com/dp/1455586692?tag=josemunozma02-20) time in the mornings, I know I won't have meetings until the afternoon, so I have a time widget in the left, and on the right a Timery widget with the current timer. I love how this works as a Pomodoro timer that I can glance at to see how much time I've spent on the current task. Also, in the first release of iOS 17, Apple, for some reason, did not include a digital clock widget, so I'm using the excellent [World Clock](https://apps.apple.com/us/app/world-clock-time-zone-widget/id956377119) app which offers a great variety of digital clock widgets.
 
 ### Meeting time: Calendar + Home
 
