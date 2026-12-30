@@ -15,6 +15,8 @@ mastodonUrl: "https://mastodon.social/@josemunozmatos/111448877074469345"
 views: 3498
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 Since Apple announced HomeKit Secure Video, I have been wanting to get a compatible Video Doorbell. The only problem was that for a while, there was no true wireless option that supported Homekit natively. This was frustrating in my case because we live in an apartment complex that does not have built-in wiring for doorbells. And although we own the place, because of our thick concrete walls, it was impossible to install them.
 
 That was until Aqara announced their new Video Doorbell G4 at this year's [CES](https://www.macrumors.com/2023/01/05/aqara-video-doorbell-g4-and-smart-lock-u100/), among other great products. The best part of the product is that it supports a full battery mode, and it is fully Homekit compatible. This was the product I was waiting for. We already have quite a few Aqara devices, so the fact that Aqara unveiled it was even better.

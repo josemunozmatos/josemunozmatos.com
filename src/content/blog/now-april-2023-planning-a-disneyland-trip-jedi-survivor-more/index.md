@@ -12,6 +12,8 @@ series: "now"
 views: 34
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 ## 🆕 What's New?
 
 ![Saturday, 29 Apr 2023 10:07:56.png](./saturday-29-apr-2023-100756.png "Using Notion and shared Apple Notes to plan what we want to eat on our upcoming Disneyland Trip. You can tell the type of people we are when we base our days around food lol")
@@ -40,7 +42,7 @@ It's been a blast finally having my website up and being able to blog! I'm tryin
 -   [Typinator](https://ergonis.com/typinator): I keep looking for a replacement for Text Expander because I don't want to pay yet another subscription. So far Typenators UI has been terrible, and I'm considering not upgrading.
 -   [Up Ahead](https://upaheadapp.com/): I'm so happy I discovered this app; I've been looking for a countdown app with shortcut support and amazing widgets. This does the trick!
 -   [Bear](https://upaheadapp.com/): They recently released their new Beta of Bear 2, so I'm trying it instead of Obsidian for markdown edits before publishing it to my blog.
--   [Wealthfront](https://www.wealthfront.com/): After following advice from [Ramit Sethi's book](https://www.amazon.com/dp/1523505745/?tag=josemunozma00-20), I finally opened a Roth Ira with Wealthfront; the process was easy, and the app's UI was great. Let's see how it goes.
+-   [Wealthfront](https://www.wealthfront.com/): After following advice from [Ramit Sethi's book](https://www.amazon.com/dp/1523505745?tag=josemunozma02-20), I finally opened a Roth Ira with Wealthfront; the process was easy, and the app's UI was great. Let's see how it goes.
 
 ## 📺 Watching
 

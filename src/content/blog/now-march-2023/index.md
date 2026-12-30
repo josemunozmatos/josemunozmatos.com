@@ -9,6 +9,8 @@ series: "now"
 views: 34
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you._
+
 ### 🆕 What’s New?
 
 -   I attended the [Magic show in NYC](https://www.magicfashionevents.com/ny/en/home.html) with my wife to help her pick up suppliers for her online store. As usual, I created a Notion database to help her keep track of what she bought.
@@ -20,8 +22,8 @@ views: 34
 ### 🚧 Hobbies & Projects
 
 -   Personal Site — Currently focused on wrapping the first release of the website. Starting to get a feeling of “all this work for such a simple website,” but I’m trying to stay positive.
--   Playing with [Notion](https://affiliate.notion.so/jhxcffhpx8pw), [Make](https://www.make.com/en), and [Webflow](https://webflow.grsm.io/josemunozmatos) automation for my website.
--   Figuring out the best blogging workflow between [Craft](https://www.craft.do/), [Notion](https://affiliate.notion.so/jhxcffhpx8pw), and [Obsidian](https://obsidian.md/).
+-   Playing with [Notion](https://link.josemunozmatos.com/notion), [Make](https://www.make.com/en), and [Webflow](https://webflow.grsm.io/josemunozmatos) automation for my website.
+-   Figuring out the best blogging workflow between [Craft](https://www.craft.do/), [Notion](https://link.josemunozmatos.com/notion), and [Obsidian](https://obsidian.md/).
 -   Finished cleaning and fixing the rooftop ponding issues, so we will now convert it into a playground and walk area for Max.
 
 ### 📱 Apps I’m Trying
