@@ -1,9 +1,10 @@
 ---
-// Sign-off card: my photo and a short bio, then the email signup (Buttondown) and RSS link. Under every post.
+// Sign-off card: my photo and a short bio, then the newsletter signup and RSS link. Under every post.
 import { Image } from 'astro:assets';
 import avatar from '../assets/site/avatar-large.avif';
 import { site } from '../lib/site';
 import InfoCard from './InfoCard.astro';
+import SubscribeForm from './SubscribeForm.astro';
 ---
 
 <InfoCard>
@@ -19,12 +20,8 @@ import InfoCard from './InfoCard.astro';
     </div>
   </div>
   <div class="subscribe">
-    <p>Thanks for reading! Subscribe to get an email whenever I post or <a href="/blog/rss.xml" data-umami-event="Post footer" data-umami-event-clicked="RSS">subscribe via RSS feed</a>.</p>
-    <form action={site.buttondown} method="post" target="_blank">
-      <label class="visually-hidden" for="subscribe-email">Email address</label>
-      <input id="subscribe-email" type="email" name="email" placeholder="luke@skywalker.com" required autocomplete="email" />
-      <button type="submit" data-umami-event="Post footer" data-umami-event-clicked="Subscribe">Subscribe</button>
-    </form>
+    <p>Thanks for reading! Subscribe to my monthly newsletter or <a href="/blog/rss.xml" data-umami-event="Post footer" data-umami-event-clicked="RSS">subscribe via RSS feed</a>.</p>
+    <SubscribeForm place="Post footer" />
   </div>
 </InfoCard>
 
@@ -60,38 +57,6 @@ import InfoCard from './InfoCard.astro';
     }
     .subscribe p {
       flex: 1;
-    }
-    form {
-      display: flex;
-      flex: 1;
-    }
-    input {
-      min-width: 0;
-      flex: 1;
-      height: var(--size-control);
-      padding: 0 var(--space-5);
-      border: var(--border-width) solid var(--border-default);
-      border-inline-end: 0;
-      border-radius: var(--radius-md) 0 0 var(--radius-md);
-      background: var(--bg-default);
-      color: var(--text-default);
-      font: inherit;
-    }
-    /* Joined to the email field, so it has its own shape instead of .button */
-    button {
-      height: var(--size-control);
-      padding: 0 var(--space-6);
-      border: 0;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      background: var(--button-default);
-      color: var(--text-on-brand);
-      font: inherit;
-      font-weight: var(--weight-medium);
-      cursor: pointer;
-
-      &:hover {
-        background: var(--button-hover);
-      }
     }
     @container (width < 440px) {
       .author {

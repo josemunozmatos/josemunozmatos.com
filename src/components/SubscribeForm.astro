@@ -1,0 +1,60 @@
+---
+// Subscribe form: the newsletter signup, an email field joined to its button. Under every post and on /newsletter.
+import { site } from '../lib/site';
+interface Props {
+  /** Where the form is, for Umami's events. */
+  place: string;
+}
+const { place } = Astro.props;
+---
+
+<form action={site.newsletterForm} method="post" target="_blank">
+  <label class="visually-hidden" for="subscribe-email">Email address</label>
+  <input id="subscribe-email" type="email" name="email" placeholder="luke@skywalker.com" required autocomplete="email" />
+  {/* Spam trap: people never see this field, and Audienceful drops signups that fill it in. */}
+  <div class="trap" aria-hidden="true">
+    <input type="text" name="b28-ft" tabindex="-1" autocomplete="off" />
+  </div>
+  <button type="submit" data-umami-event={place} data-umami-event-clicked="Subscribe">Subscribe</button>
+</form>
+
+<style>
+  @layer components {
+    form {
+      display: flex;
+      flex: 1;
+    }
+    input[type="email"] {
+      min-width: 0;
+      flex: 1;
+      height: var(--size-control);
+      padding: 0 var(--space-5);
+      border: var(--border-width) solid var(--border-default);
+      border-inline-end: 0;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+      background: var(--bg-default);
+      color: var(--text-default);
+      font: inherit;
+    }
+    /* Joined to the email field, so it has its own shape instead of .button */
+    button {
+      height: var(--size-control);
+      padding: 0 var(--space-6);
+      border: 0;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: var(--button-default);
+      color: var(--text-on-brand);
+      font: inherit;
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--button-hover);
+      }
+    }
+    .trap {
+      position: absolute;
+      inset-inline-start: -9999px;
+    }
+  }
+</style>
