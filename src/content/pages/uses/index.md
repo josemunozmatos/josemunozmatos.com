@@ -12,7 +12,7 @@ updated: 2023-03-01
 
 -   [iPhone 14 Pro White](https://www.apple.com/shop/buy-iphone/iphone-14-pro): As a UX designer, I could not resist trying out dynamic island. It was the main reason I upgraded since I didn't need the newer cameras or performance. I still miss the iPhone mini's form factor. Apple, please bring it back! (The case in the picture is the [Apple Midnight Silicon case](https://www.apple.com/shop/product/MM2A3ZM/A/iphone-13-silicone-case-with-magsafe-midnight).)
 -   [Apple Watch Series 8 Midnight Aluminum](https://www.apple.com/lae/apple-watch-series-8/): For daily use and fitness tracking. I love changing watch faces with focus modes. Recently, it got a huge scratch edge-to-edge, so I'm waiting to buy the Ultra. Also, I like to collect black Apple Watch bands; the one in the picture above is the Black/Pure Platinum - Nike Sport Loop.
--   [Airpods Pro (1st gen)](https://www.amazon.com/Apple-AirPods-Pro-Renewed-Premium/dp/B0BG6HWTPY): I use them almost every day for the gym. The only feature I want from the 2nd gen is the volume change from the stem.
+-   [Airpods Pro (1st gen)](https://www.amazon.com/dp/B0BG6HWTPY?tag=josemunozma02-20): I use them almost every day for the gym. The only feature I want from the 2nd gen is the volume change from the stem.
 -   [Apple MagSafe Wallet 2 Midnight](https://www.apple.com/shop/product/MM0Q3ZM/A/iphone-leather-wallet-with-magsafe-golden-brown): Best wallet I've had! Three cards are all that I need; my driver's license, Tesla Key Card, and Apple Card. The Find my integration is not what you would expect.
 -   [Tesla Model 2019](https://www.tesla.com/en_pr/model3): Best car I've ever owned. I love it, but I still miss Carplay daily.
 
@@ -25,31 +25,31 @@ My workspace was recently featured on [Workspaces.xyz newsletter](https://www.wo
 -   [**Apple Studio Display**](https://www.apple.com/studio-display/)**:** My favorite and most anticipated apple product ever ✨. Previously I used the [thunderbolt displa for 10+ years](/blog/thunderbolt-display-a-decade-of-desk-setups). The webcam is not the best, but it is still suitable for regular zoom calls.
 -   [**Macbook Pro 14 inch**](https://www.apple.com/shop/buy-mac/macbook-pro/14-inch)**:** My main computer. It's overkill for what I use it for, and I rarely use all the ports, but I love the new form factor, and it's great when I want to work away from the desk.
 -   [**Apple iPad Mini 6th gen**](https://www.apple.com/shop/buy-ipad/ipad-mini)**:** The device I use the most around the house. I use it to consume almost all written content, listen to podcasts, and watch videos around the house.
--   [**iPad Pro 11 inch 2018**](https://www.amazon.com/ipad-pro-2018/s?k=ipad+pro+2018)**:** I use it less than the mini, but it still has some specific use cases; writing with the Magic Keyboard, viewing lego instructions as a secondary display, and sketching and wireframing with the Apple Pencil.
+-   [**iPad Pro 11 inch 2018**](https://www.amazon.com/ipad-pro-2018/s?k=ipad+pro+2018&tag=josemunozma02-20)**:** I use it less than the mini, but it still has some specific use cases; writing with the Magic Keyboard, viewing lego instructions as a secondary display, and sketching and wireframing with the Apple Pencil.
 
 ### ⌨️ Desk Ergonomics
 
 ![My KDB 75% Keyboard with Custom Keycaps.](./img-3912.jpg "My [KDB 75% Keyboard](https://kbdfans.com/products/kbd75v2-custom-keyboard-diy-kit?variant=28725491138608) with [Custom Keycaps](https://www.wasdkeyboards.com/).")
 
--   Desk: [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/TOPSKY-Electric-Adjustable-Standing-Computer/dp/B08C2LC3H2/ref=sr_1_1?crid=2N8CVH9Q0980G&keywords=Electric+Standing+Desk+legs&qid=1677796736&sprefix=electric+standing+desk+legs%2Caps%2C131&sr=8-1): I've been using the same Ikea kitchen counter as a desktop for the past four years, and it has been perfect so far. I attached a standing desk motor with multiple programmable heights. I use it sitting for most of my meetings, but I prefer to stand up for the weekend and when working on side projects.
+-   Desk: [Ikea Kitchen Tabletop](https://www.ikea.pr/puertorico/en/pd/lilltrask-countertop-white-art-50516015) with [Standing Desk Motor](https://www.amazon.com/dp/B08C2LC3H2?tag=josemunozma02-20): I've been using the same Ikea kitchen counter as a desktop for the past four years, and it has been perfect so far. I attached a standing desk motor with multiple programmable heights. I use it sitting for most of my meetings, but I prefer to stand up for the weekend and when working on side projects.
 -   [Herman Miller Aeron](https://www.hermanmiller.com/en_eur/products/seating/office-chairs/aeron-chairs/): I finally pulled the trigger after much research. It was one of the best purchases I could have made. It has also helped alleviate my back pain. Priceless. ([Spend your money where you spend your time](https://www.nytimes.com/2019/02/06/smarter-living/spend-money-where-you-spend-the-most-time.html))
 -   [KDB 75% Keyboard](/blog/creating-custom-mac-keycaps-for-my-mechanical-keyboard) with [Custom Keycaps](/blog/creating-custom-mac-keycaps-for-my-mechanical-keyboard): My manager built this for me, and I love it. It's a custom build with tactile switches; I love the feel and sound. I designed the custom keycaps to resemble the Magic Keyboard and feel more mac native. [I wrote about the process so check it out!](/blog/creating-custom-mac-keycaps-for-my-mechanical-keyboard)
 -   [Magic Keyboard with Touch ID](https://www.apple.com/shop/product/MK293LL/A/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-us-english): I always return to using this keyboard because of the Touch ID. I wish they sold the Touch ID separately. Also, they should make this size but with [black keys](https://www.apple.com/shop/product/MMMR3LL/A/magic-keyboard-with-touch-id-and-numeric-keypad-for-mac-models-with-apple-silicon-us-english-black-keys).
--   [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4/ref=sr_1_3?tag=josemunozmato-20): The multidirectional swipe keeps me returning to this mouse instead of the MX Master. Panning and moving Figma boards quickly in all directions makes my workflow much faster. The [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) from Elevation Labs and the [Carpio](https://deltahub.io/products/carpio-2) from Delta Hub help combat the bad ergonomics.
+-   [Magic Mouse](https://www.amazon.com/dp/B09BRD98T4?tag=josemunozma02-20): The multidirectional swipe keeps me returning to this mouse instead of the MX Master. Panning and moving Figma boards quickly in all directions makes my workflow much faster. The [Magic Grip](https://www.elevationlab.com/products/magicgrips-for-magic-mouse) from Elevation Labs and the [Carpio](https://deltahub.io/products/carpio-2) from Delta Hub help combat the bad ergonomics.
 
 ### 🎙️ Desk Accessories
 
 As it turns out, I have a bunch of accessories 😅
 
--   [Blue Yeti Nano](https://www.amazon.com/dp/B08Y869HXF?tag=josemunozmato-20) with [Elgato Wave Mic Arm](https://www.amazon.com/dp/B09737ZXMK/ref=sr_1_5?tag=josemunozmato-20): Excellent microphone for daily zoom calls since the Studio Display built-in is not the best. The Wave Mic Arm allows me to hide the mic from view when I'm not using it.
--   [Stream Deck](https://www.elgato.com/en?tag=josemunozmato-20): For easy access to zoom meeting controls, Siri Shortcuts, and Timery shortcuts. I also use [custom Zoom call control icons](https://josemunozmatos.gumroad.com/l/jnseb) I created.
--   [Airpods Max](https://www.amazon.com/dp/B08PZHYWJS?tag=josemunozmato-20) with [Benks Stand](https://www.benks.com/products/airpods-max-stand): My choice for noise-canceling headphones for flights, [gaming](/blog/apps-and-tech-im-using-to-help-me-finish-more-video-games), and watching TV late at night or early in the morning. I like the Benks Stand style because it matches my other accessories.
+-   [Blue Yeti Nano](https://www.amazon.com/dp/B08Y869HXF?tag=josemunozma02-20) with [Elgato Wave Mic Arm](https://www.amazon.com/dp/B09737ZXMK?tag=josemunozma02-20): Excellent microphone for daily zoom calls since the Studio Display built-in is not the best. The Wave Mic Arm allows me to hide the mic from view when I'm not using it.
+-   [Stream Deck](https://www.elgato.com/en): For easy access to zoom meeting controls, Siri Shortcuts, and Timery shortcuts. I also use [custom Zoom call control icons](https://josemunozmatos.gumroad.com/l/jnseb) I created.
+-   [Airpods Max](https://www.amazon.com/dp/B08PZHYWJS?tag=josemunozma02-20) with [Benks Stand](https://www.benks.com/products/airpods-max-stand): My choice for noise-canceling headphones for flights, [gaming](/blog/apps-and-tech-im-using-to-help-me-finish-more-video-games), and watching TV late at night or early in the morning. I like the Benks Stand style because it matches my other accessories.
 -   [Homepod Mini](https://www.apple.com/shop/buy-homepod/homepod-mini): The speakers in the Studio Display are good enough for me, so I use the HomePod to control HomeKit accessories with Siri.
--   [CalDigit TS3 Plus Thunderbolt 3 Dock](https://www.amazon.com/gp/product/B07CZPV8DF?tag=josemunozmato-20): To power all my peripherals. Also, it allows me to have a one-cable connection to my MacBook Pro. It is hidden below the desk.
--   [4TB G-Drive USB-C](https://www.amazon.com/G-Technology-G-DRIVE-USB-C-External-0G05666/dp/B06ZY3N7QC): Mostly for time capsule backups as I sync all my files via iCloud drive. Hidden below the desk as well.
+-   [CalDigit TS3 Plus Thunderbolt 3 Dock](https://www.amazon.com/dp/B07CZPV8DF?tag=josemunozma02-20): To power all my peripherals. Also, it allows me to have a one-cable connection to my MacBook Pro. It is hidden below the desk.
+-   [4TB G-Drive USB-C](https://www.amazon.com/dp/B06ZY3N7QC?tag=josemunozma02-20): Mostly for time capsule backups as I sync all my files via iCloud drive. Hidden below the desk as well.
 -   [Eeero 6+ Mesh Router](https://eero.com/shop/eero-6): It's connected directly to my Caldigit with ethernet and hidden below the desk.
 -   [Magflott IPad Magnetic Stand](https://www.charjenpro.com/products/magflottipadpro)
--   [Spigen Onetap Magsafe Stand](https://www.amazon.com/dp/B08SQQF8NB?tag=josemunozmato-20)
+-   [Spigen Onetap Magsafe Stand](https://www.amazon.com/dp/B08SQQF8NB?tag=josemunozma02-20)
 -   Ikea Lamp with [Hue White Ambiance Bulb](https://www.philips-hue.com/en-gb/p/hue-white-and-colour-ambiance-candle---e14-smart-bulb----2-pack-/8719514356719)
 
 ### 📺 Entertainment
@@ -97,7 +97,7 @@ As it turns out, I have a bunch of accessories 😅
 -   [Notes](https://www.icloud.com/notes): For quick notes, jot down ideas during the day; it's reliable and always there.
 -   [Craft](https://www.craft.do/): Where I'm currently editing this page. My tool of choice for long-form writing and [PKM](https://thesweetsetup.com/pkm-intro-for-creatives/). I love their interface and the way they handle text blocks and markdown.
 -   [Obsidian](https://www.goodnotes.com/): For markdown editing and prepping documents before publishing on my website.
--   [Notion](https://affiliate.notion.so/jhxcffhpx8pw): For databases and project tracking, anything that would be a spreadsheet lives in [Notion](https://affiliate.notion.so/jhxcffhpx8pw). I track my finances, keep track of subscriptions, Max's medical records, meeting notes, and project tracking at work and also for the CMS for my website.
+-   [Notion](https://link.josemunozmatos.com/notion): For databases and project tracking, anything that would be a spreadsheet lives in [Notion](https://link.josemunozmatos.com/notion). I track my finances, keep track of subscriptions, Max's medical records, meeting notes, and project tracking at work and also for the CMS for my website.
 -   [Good Notes](https://www.goodnotes.com/): For the occasional handwritten notes. Primarily to take Church notes on Sundays with the Apple Pencil.
 
 ### 📚 Reading
@@ -132,7 +132,7 @@ As it turns out, I have a bunch of accessories 😅
 
 Oof, I have to tame myself here because I have too many Mac OS utility apps. I will stick to the main ones and write a separate article to cover all of them. Also, check out my current Mac [Dock](https://www.dockhunt.com/users/josemunozmatos).
 
--   [Settapp](https://setapp.sjv.io/c/4169263/343321/5114): Subscription service that includes many excellent Mac staple apps. Includes most of the apps listed here.
+-   [Settapp](https://link.josemunozmatos.com/setapp): Subscription service that includes many excellent Mac staple apps. Includes most of the apps listed here.
 -   [Clean My Mac](https://cleanmymac.com/): I use it daily to clean my mac (duh), speed up ram, uninstall, and update apps.
 -   [Raycast](https://www.raycast.com/): Launcher of choice. I switched from Alfred: great UI, keyboard shortcut support, and many frequently updated extensions.
 -   [Cleanshot](https://cleanshot.com/): Makes it easy to manage & annotate them for sharing. One thing people don't talk about being a Product Designer is that you will be taking screenshots all day long, every day.
@@ -151,6 +151,6 @@ Oof, I have to tame myself here because I have too many Mac OS utility apps. I w
 -   [Rocket Typist](https://www.witt-software.com/rockettypist/): For text snippets. Although, I'm thinking of switching back to Text Expander.
 -   [Hi Dock](https://hidock.app): Saves dock settings and positions between multiple display configurations.
 
-Heads up, I sometimes use affiliate links for the stuff I like. If you shop using them, I'll get a small commission at no cost to you.
+Heads up, I sometimes use affiliate links for the stuff I like. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases.
 
 Do you use any of these apps in your setup? [Let me know via email](mailto:hello@josemunozmatos.com?subject=Re%3A%20Ueses).

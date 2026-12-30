@@ -34,4 +34,5 @@ Small things noticed during the rebuild that were left as they are on the live s
 - **Underlines use the text color in Figma,** not `--link-underline`. Figma can color an underline on its own; add it to the text styles or link layers.
 - **The library still has archived collections and styles** (`_Archive`, the old Spacing and Border Radius variables). They're hidden from publishing; delete them once nothing needs them (a version is saved first).
 
-- [ ] When José renews Amazon Associates: put the new tag in `scripts/affiliates.json`, and swap the expired tags (`josemunozmato-20`, `josemunozma00-20`, `josemunozma04-20`) in the ~18 older Amazon links in posts and /uses for the new one.
+- [x] New Amazon Associates tag added to every Amazon link (Dec 30, 2026). Amazon links go straight to Amazon, never through Dub.co: sales that come through a redirect may not count. Posts with Amazon links need the line "As an Amazon Associate I earn from qualifying purchases."
+- [ ] Make Dub.co links for Figma, Make and Webflow like the ones for Notion and Setapp, then swap them in the posts, /uses and /about.

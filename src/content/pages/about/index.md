@@ -81,7 +81,7 @@ I use [Things 3](https://culturedcode.com/things/) for tasks in combination with
 
 Maintenance costs: $30/Month ([Webflow](https://webflow.grsm.io/josemunozmatos) CMS - $29/month, Domain - $14/Year)
 
-This site is ad-free and will remain that way forever. If you’d like to support my writing and work, I’d love if you could [buy me a coffee](https://www.buymeacoffee.com/Josemunozmatos).
+This site is ad-free and will remain that way forever. If you’d like to support my writing and work, I’d love if you could [buy me a coffee](https://www.buymeacoffee.com/Josemunozmatos). I also sometimes use affiliate links for the stuff I like. If you shop using them, I'll get a small commission at no cost to you.
 
 A [sitemap](/sitemap.xml) is available and there also are [RSS feeds](/feeds) for [blog posts](/blog/rss.xml), and [bookmarks/highlights](/bookmarks/rss.xml).
 
