@@ -80,15 +80,17 @@ Say `/share` to turn a post into texts and pictures for Threads, Instagram and L
 Notion is the home for bookmarks (the **Bookmarks & Web Links** database) and for new changelog entries (the **Site Log**). A script with no AI in it, `scripts/sync-notion.mjs`, copies them to `src/content/bookmarks` and `src/content/changelog`. It only reads from Notion.
 
 1. Tick **Publish** on a bookmark. For the changelog, write a **Public note** on a shipped Site Log row and tick **Show on site**.
-2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync checks the site still builds and opens a pull request, "content: sync bookmarks from Notion" or "content: sync changelog from Notion".
-3. On the pull request, press **Approve workflows to run** (GitHub asks this for pull requests made by automation). When the checks are green, merging puts them live. Until then, each run updates the same pull request.
+2. Once a day (or right away with **Run workflow** on the repo's Actions tab, "Sync from Notion"), the sync opens a pull request, "content: sync bookmarks from Notion" or "content: sync changelog from Notion".
+3. It goes live by itself when all the checks pass. José chose this on December 31, 2026: ticking in Notion is his approval. The code is in `scripts/sync-notion-publish.sh`.
+
+It waits for José instead, and the run shows as failed, when a check fails or when more than 5 entries would disappear at once. A bookmark that links to a private Notion page is skipped.
 
 - **Bookmarks the sync added** follow Notion: edits are copied over, and unticking Publish hides the bookmark. Their `id` is the Notion page ID. Edit them in Notion, not in the repo.
 - **Bookmarks from Webflow** are never changed by the sync, except that a hidden draft that's ticked in Notion gets published. They're matched by Webflow Item ID, then by link, so none is added twice.
 - The address comes from the title the first time and never changes after that. Nothing is ever deleted; a bookmark that disappears from Notion is only mentioned in the report.
 - The Shortcut's automatic "[author] wrote about" is dropped from comments. Only what José typed shows.
 - **The changelog** has one entry per Ship date, and each ticked row that day is one change, under New (Feature), Improved (Improvement, Tweak) or Fixed (Fix) by its Type. On /changelog the newest 12 months get a card each, and older entries fold into a card per year. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
-- **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
+- **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. A second secret, `SYNC_PR_TOKEN`, is a GitHub token for this repo only (Contents and Pull requests, read and write) that lets the sync open and merge its pull requests. When it expires, make a new one and replace the secret; without it, pull requests wait for José to press **Approve workflows to run** and merge. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
 - **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks` (or `changelog`). It shows what would change and writes nothing without `--write`.
 
 ## Things that are easy to get wrong

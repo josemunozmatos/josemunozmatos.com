@@ -31,7 +31,7 @@ const COLLECTIONS = {
   bookmarks: {
     dataSource: '8df1d406-4643-4a8c-acca-7c8cd28c7f82',
     ownId: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,
-    toEntries: (pages) => pages.map(toBookmark),
+    toEntries: (pages, siteEntries, report) => pages.map((page) => toBookmark(page, report)),
   },
   // The Site Log.
   changelog: {
@@ -98,17 +98,23 @@ function prop(page, name) {
 
 // ---------- Bookmarks ----------
 
-function toBookmark(page) {
+function toBookmark(page, report) {
   const author = prop(page, 'Author');
   const highlight = prop(page, 'Highlight');
+  const title = firstLine(prop(page, 'Title'));
+  const url = webAddress(firstLine(prop(page, 'URL')));
+  // Nobody looks at these before they go live, and visitors can't open a private page.
+  const isPrivate = /^https?:\/\/((www|app)\.)?notion\.(so|com)\/.*[0-9a-f]{32}/.test(url);
+  const ticked = prop(page, 'Publish');
+  if (ticked && isPrivate) report.Skipped.push(`${title} (links to a private Notion page)`);
   return {
-    publish: prop(page, 'Publish'),
+    publish: ticked && !isPrivate,
     oldId: prop(page, 'Webflow Item ID'),
     data: {
       id: page.id,
-      title: firstLine(prop(page, 'Title')),
+      title,
       date: page.created_time,
-      url: webAddress(firstLine(prop(page, 'URL'))),
+      url,
       author: firstLine(author),
       highlight: oneLine(prop(page, 'Highlight Plain Text')) || oneLine(highlight).replace(/^“(.*)”$/, '$1'),
       comment: ownComment(prop(page, 'Comment'), author),
@@ -295,4 +301,7 @@ const lines = Object.entries(report)
   .map(([label, titles]) => `**${label}: ${titles.length}**\n\n${titles.map((t) => `- ${t.replace(/@/g, '@\u200b')}`).join('\n')}\n`);
 console.log(lines.join('\n') || `No changes in ${name}.`);
 if (!write && writes.length) console.log('Nothing was written. Add --write to save these changes.');
-if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `changes=${writes.length}\n`);
+if (process.env.GITHUB_OUTPUT) {
+  const hidden = report['Hidden (no longer ticked)'].length;
+  await appendFile(process.env.GITHUB_OUTPUT, `changes=${writes.length}\nhidden=${hidden}\n`);
+}
