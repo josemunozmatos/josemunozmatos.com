@@ -56,6 +56,17 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 - Small issues found along the way go in `docs/fix-later.md`; bigger work goes in GitHub issues.
 - Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
+## Handing over
+
+Claude Code, Codex and Cursor take turns on this repo. The next agent can't see your chat, so the branch and its pull request have to be enough.
+
+- **Starting:** run `git fetch`, then look at `git status`, the last commits and the open pull requests. If one is about this task, read its description and continue on its branch instead of starting over. Never throw away uncommitted changes you didn't make: ask José.
+- **While working:** one task per branch. Commit and push each finished piece, so little is lost if a session hits its limit.
+- **Stopping before it's done:** push, open a draft pull request if there isn't one, and keep a **Handoff** section in its description: what's done, what's left, what José decided, and what to watch out for. The repo is public, so nothing private goes in it.
+- **Two agents at once:** each gets its own branch and its own folder (`git worktree`). A new worktree needs `npm ci`, and doesn't have the files git ignores, like `.env` and `voice.md`: read those from the main folder.
+- Blog posts have their own handoff notes, in step 6 of the publish skill.
+- A decision that later work depends on goes in `docs/how-the-site-works.md` or a GitHub issue, not only in a tool's own memory.
+
 ## Commands
 
 - `npm run dev` — local dev server
