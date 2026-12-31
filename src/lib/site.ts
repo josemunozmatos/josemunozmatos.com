@@ -8,10 +8,11 @@ export const site = {
   threads: 'https://www.threads.net/@josemunozmatos',
   twitter: 'https://twitter.com/josemunozmatos',
   linkedin: 'https://www.linkedin.com/in/josemunozmatos/',
-  newsletter: 'https://buttondown.email/josemunozmatos',
+  newsletter: '/newsletter',
   kofi: 'https://ko-fi.com/josemunozmatos',
   letterboxd: 'https://letterboxd.com/josemunozmatos',
-  buttondown: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
+  // Where the signup form sends new subscribers. Still Buttondown; becomes Audienceful's POST URL (Settings > Signup forms).
+  newsletterForm: 'https://buttondown.email/api/emails/embed-subscribe/josemunozmatos',
   tinylytics: 'https://tinylytics.app/embed/7wyFz4rVyZy-WUPQgFx3.js?hits&countries&kudos=👍',
   // Umami's website ID (Settings > Websites on cloud.umami.is). Not a secret. Without it the script is left out.
   umamiId: '6f3f1aed-232f-4cbe-97d5-3c1db2404b2c',

@@ -30,6 +30,7 @@
     "http://localhost:4321/now",
     "http://localhost:4321/then",
     "http://localhost:4321/feeds",
+    "http://localhost:4321/newsletter",
     "http://localhost:4321/bookmarks",
     "http://localhost:4321/bookmarks/12-months-with-the-ipad-mini",
     "http://localhost:4321/changelog",

@@ -1,0 +1,18 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-home.png';
+---
+
+<BaseLayout image={ogImage} title="Newsletter" description="A short monthly email with what I've been working on, my latest post and something I liked.">
+  <PageHeader title="Newsletter">
+    <p>
+      A short monthly email with what I've been working on, my latest post, something I liked and what's new on the site.
+    </p>
+    <p>If you prefer RSS, <a href="/feeds">here are my feeds</a>.</p>
+  </PageHeader>
+  <div class="container">
+    <SubscribeForm place="Newsletter" />
+  </div>
+</BaseLayout>
