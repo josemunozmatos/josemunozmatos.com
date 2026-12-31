@@ -1,6 +1,6 @@
 # How josemunozmatos.com works
 
-One page for any Claude chat (or person) that needs the whole picture of José's site. Rules for working in the code are in `CLAUDE.md`; this page says where everything lives. Last checked Dec 23, 2026.
+One page for any AI agent (or person) that needs the whole picture of José's site. Rules for working in the code are in `CLAUDE.md`; this page says where everything lives. Last checked Dec 23, 2026.
 
 ## The short version
 
@@ -28,7 +28,7 @@ One page for any Claude chat (or person) that needs the whole picture of José's
 - **Analytics:** Tinylytics (hit counter, countries, 👍 kudos button), Cloudflare Web Analytics, and Umami (free plan, cloud.umami.is) for clicks.
 - **Umami events:** the event is where on the site it happened, `clicked` is what they clicked, and `detail` is which one, when there are several (the tag, the post, the address). Places: `Post`, `Post footer` (the section below a post), `Menu` and `Site footer`. Things that aren't clicks have their own event: `Post half read`, `Post footer seen` and `Post photos swiped`. To track another link, add `data-umami-event="Post footer"` and `data-umami-event-clicked="Tag"`, plus `data-umami-event-detail` if useful. For anything else, use `src/lib/track.ts`. Never put personal data in any of them.
 - **Google Search Console:** domain property `josemunozmatos.com`, signed in with José's Google account in Chrome.
-- **Newsletter:** Buttondown (`josemunozmatos`). **Tips:** Ko-fi. **Films:** Letterboxd feed on /now.
+- **Newsletter:** Buttondown (`josemunozmatos`) for now; the move is in Decisions below. **Tips:** Ko-fi. **Films:** Letterboxd feed on /now.
 - Links and handles for all of these are in `src/lib/site.ts`.
 
 ## Code map
@@ -92,6 +92,15 @@ It waits for José instead, and the run shows as failed, when a check fails or w
 - **The changelog** has one entry per Ship date, and each ticked row that day is one change, under New (Feature), Improved (Improvement, Tweak) or Fixed (Fix) by its Type. On /changelog the newest 12 months get a card each, and older entries fold into a card per year. Edits to Public note are copied over, and unticking every row of a day hides that day. The private Notes field is never read. The 91 entries up to October 2024 are from Webflow and never change.
 - **Access:** a read-only Notion connection, shared only with those two databases. Its token is the GitHub Actions secret `NOTION_TOKEN`. A second secret, `SYNC_PR_TOKEN`, is a GitHub token for this repo only (Contents and Pull requests, read and write) that lets the sync open and merge its pull requests. When it expires, make a new one and replace the secret; without it, pull requests wait for José to press **Approve workflows to run** and merge. The repo and its Actions logs are public, so the script only prints the titles of ticked entries.
 - **To try it on the Mac:** put `NOTION_TOKEN` in `.env` and run `npm run sync:notion -- bookmarks` (or `changelog`). It shows what would change and writes nothing without `--write`.
+
+## Decisions to know about
+
+- **Newsletter:** the plan is one email a month, sent with Audienceful instead of Buttondown. The site part is pull request #82. Don't merge it until `newsletterForm` in `src/lib/site.ts` has Audienceful's address and a test signup worked. José approves every send.
+- **Affiliate links:** the Notion database "Affiliate Links" is the only list. Each program gets one Dub.co link (`link.josemunozmatos.com/…`). Amazon links go straight to Amazon, never through Dub.co, and those posts need the Amazon disclosure line. What's left is in issue #50 and `docs/fix-later.md`.
+- **Analytics:** Umami counts clicks. Tinylytics stays only for the 👍 button and the counters on /about.
+- **Testing analytics:** block `tinylytics.app/collector`, `tinylytics.app/kudos` and `gateway.umami.is` in the test browser, so no fake visits are counted. The Tinylytics script doesn't load on localhost.
+- **Checking affiliate links:** the Notion and Webflow ones can answer 404 to a plain `curl`. Use a normal browser user agent before calling one broken.
+- **Sharing:** José posts everything himself. Only Claude can update the "Posts to share" page.
 
 ## Things that are easy to get wrong
 
