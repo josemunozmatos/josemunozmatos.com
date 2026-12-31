@@ -48,7 +48,7 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 
 ## How we work
 
-- Never commit to `main`. Every change is a branch, a pull request with a preview link, then a merge after José approves.
+- Never commit to `main`. Every change is a branch, a pull request with a preview link, then a merge after José approves. The one exception is the daily Notion sync, which merges its own pull requests when the checks pass: ticking an entry in Notion is his approval.
 - Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
 - **Log everything that ships.** A change isn't done until it's in the Notion Site Log (Website Roadmap → Site Log, data source `43ff839e-95fa-81e1-9c7e-000be92aef67`). Right after a merge goes live, without asking: look for the change's row and update it, or create one if there is none. Fill in Status, Type, Size, Area, Built with, Ship date, the pull request in GitHub link, and one plain line in Notes. Status is Shipped, or stays Building while José is still adding to that feature (each finished piece can have its own Shipped row). Then tell José it's logged. If Notion isn't available, say so. Blog posts and other content don't go in.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.

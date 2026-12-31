@@ -1,6 +1,6 @@
-# Copies ticked Notion entries into the site once a day. It never changes main:
-# it opens (or updates) one pull request for bookmarks and one for the
-# changelog, and merging those is what publishes.
+# Copies ticked Notion entries into the site once a day. It never pushes to main:
+# it opens one pull request for bookmarks and one for the changelog, and each
+# merges itself when the checks pass (scripts/sync-notion-publish.sh).
 name: Sync from Notion
 
 on:
@@ -13,6 +13,7 @@ concurrency: sync-notion
 permissions:
   contents: write
   pull-requests: write
+  checks: read
 
 jobs:
   sync:
@@ -20,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # One at a time, so the second starts from a main that has the first.
+      max-parallel: 1
       matrix:
         collection: [bookmarks, changelog]
     env:
@@ -29,6 +32,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -41,38 +45,18 @@ jobs:
         run: |
           node scripts/sync-notion.mjs "$COLLECTION" --write > "$RUNNER_TEMP/report.md"
           cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
-      # On a pull request opened by a workflow, the required Checks workflow waits
-      # until someone approves it, so check here before opening it.
+      # A quick check first, so a broken entry never becomes a pull request.
       - name: Type check and build
         if: steps.sync.outputs.changes != '0'
         run: npm run check && npm run build
-      - name: Open or update the pull request
+      - name: Publish
         if: steps.sync.outputs.changes != '0'
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -C "$BRANCH"
-          git add "src/content/$COLLECTION"
-          git commit -m "content: sync $COLLECTION from Notion"
-          git push --force origin "$BRANCH"
-          {
-            echo "New and changed $COLLECTION entries ticked in Notion. Merging puts them on the site."
-            echo
-            echo 'First press **Approve workflows to run** below, so the checks can start. Merge when they are green.'
-            echo
-            cat "$RUNNER_TEMP/report.md"
-            echo
-            echo 'To leave one out, untick it in Notion and run the sync again. Edits made on this branch are replaced by the next sync.'
-          } > "$RUNNER_TEMP/body.md"
-          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$number" ]; then
-            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
-          else
-            gh pr create --head "$BRANCH" --base main --label content \
-              --title "content: sync $COLLECTION from Notion" --body-file "$RUNNER_TEMP/body.md"
-          fi
+          GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
+          CHECKS_TOKEN: ${{ github.token }}
+          AUTO: ${{ secrets.SYNC_PR_TOKEN != '' }}
+          HIDDEN: ${{ steps.sync.outputs.hidden }}
+        run: REPORT="$RUNNER_TEMP/report.md" scripts/sync-notion-publish.sh
       # For example when everything waiting was unticked in Notion.
       - name: Close a pull request with nothing left in it
         if: steps.sync.outputs.changes == '0'
