@@ -22,6 +22,12 @@ Small things noticed during the rebuild that were left as they are on the live s
 - The Sign-off card's Subscribe button is its own style, not `.button`, because it joins the email field. Fine for now; revisit if more forms come.
 - The "given" kudos look only shows after clicking, since Tinylytics controls that button.
 
+## Waiting for Figma
+
+Tokens that are in the code but not in the JM Design System file yet. The steps are in `DESIGN.md`, Getting tokens into Figma.
+
+- [ ] `--text-selection`, new: gray-1000 in light, gray-100 in dark (#85, once it's merged).
+
 ## Found in the Figma step
 
 - **The Figma file cover photo looks dated** (José, Dec 22). Make a more modern cover.
