@@ -27,7 +27,7 @@ Full background: `docs/design-system-audit.md`.
 `npm run tokens` only writes the files. Nothing goes into Figma by itself.
 
 1. **In the pull request:** if you add, change, rename or remove a token, add a line to "Waiting for Figma" in `docs/fix-later.md`, and say so under Not checked.
-2. **After it's merged:** an agent with Figma connected updates the variables in the JM Design System file from `tokens/`, when José asks for it or at the start of the next design task. Check the whole list, not just your own line. Never before the merge, so Figma doesn't get values that didn't ship.
+2. **After it's merged:** a scheduled Claude task does this every Monday morning (Puerto Rico time): it updates the variables in the JM Design System file from `tokens/` on `main`, and only writes to José when there's something to publish. Any agent with Figma connected can do it sooner if José asks or a design task needs it. Check the whole list, not just your own line. Never before the merge, so Figma doesn't get values that didn't ship.
 3. **José publishes the library** in Figma. Then the line comes off the list, in the next pull request.
 
 ## Type
