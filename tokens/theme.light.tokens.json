@@ -20,6 +20,11 @@
     "text-on-brand": {
       "$type": "color",
       "$value": "{Gray.gray-0}"
+    },
+    "text-selection": {
+      "$type": "color",
+      "$value": "{Gray.gray-1000}",
+      "$description": "On --bg-selection; darker/lighter than --text-secondary so selected text stays readable"
     }
   },
   "Links": {
