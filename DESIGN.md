@@ -4,8 +4,8 @@ Full background: `docs/design-system-audit.md`.
 
 ## Source of truth
 
-- **Until launch: the live Webflow site.** Copy its values so the new site looks the same. Use the naming from the Figma design system (JM Design System), where purpose colors point at base colors.
-- **After launch: Figma**, once it has been refreshed from the new site. From then on, design changes start in Figma and sync to code.
+- **The code is what's live.** Every value comes from `src/styles/tokens.css`. If Figma and the code disagree, the code is right until José says otherwise.
+- **Figma is for designing.** Bigger design changes start there, in the JM Design System and Screens files. Small ones can start in code. Either way, both have to match in the end (see Getting tokens into Figma).
 
 ## Tokens
 
@@ -21,6 +21,14 @@ Full background: `docs/design-system-audit.md`.
 - **Groups:** every group in `tokens.css` starts with a `/* ---------- Name ---------- */` comment. That name becomes the group in Figma.
 - **Figma files:** `npm run tokens` writes `tokens.css` out as W3C Design Tokens JSON in `tokens/`, for Figma's variables. Never edit `tokens/` by hand: after changing `tokens.css`, run the script and commit both (CI fails if they don't match). See `tokens/README.md` for the three Figma collections the files make.
 - **Fluid sizes** instead of breakpoints for sizes and spacing: `clamp()` grows a value from its phone size at a 480px-wide window to its desktop size at 768px. Breakpoints stay only for layout changes (a row becoming a column).
+
+## Getting tokens into Figma
+
+`npm run tokens` only writes the files. Nothing goes into Figma by itself.
+
+1. **In the pull request:** if you add, change, rename or remove a token, add a line to "Waiting for Figma" in `docs/fix-later.md`, and say so under Not checked.
+2. **After it's merged:** an agent with Figma connected updates the variables in the JM Design System file from `tokens/`, when José asks for it or at the start of the next design task. Check the whole list, not just your own line. Never before the merge, so Figma doesn't get values that didn't ship.
+3. **José publishes the library** in Figma. Then the line comes off the list, in the next pull request.
 
 ## Type
 
@@ -47,3 +55,12 @@ Full background: `docs/design-system-audit.md`.
 - Disabled: `.button` and `.pill` look the same in every variant when they have `disabled` or `aria-disabled="true"`. Focus comes from the one `:focus-visible` rule.
 - Real components instead of Webflow/Notion styling hacks: Callout, Toggle, Checklist, side-by-side images, full-width figure.
 - Every page passes WCAG 2 AA (checked in CI).
+
+## Before asking for review
+
+CI only tests each page as it loads. It doesn't see selected text, hover, focus, open menus, text on top of photos, or whether something looks wrong. So for any change to how the site looks:
+
+- Look at the preview at phone (390px) and desktop (1440px) widths, in light and dark.
+- Try the states it touches: hover, keyboard focus, selected text, disabled, open and closed.
+- Work out the contrast of every text and background pair you changed, in light and dark. Text needs at least 4.5:1, large text (24px, or 18.66px bold) and icons 3:1. Write the numbers in the pull request, before and after.
+- Write down what you looked at, under Checked. If you can't open the preview, say so under Not checked.

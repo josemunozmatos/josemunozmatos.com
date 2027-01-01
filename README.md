@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-See `CLAUDE.md` for how the project works and `docs/` for the migration plan.
+See `CLAUDE.md` for how the project works and `docs/how-the-site-works.md` for where everything lives.

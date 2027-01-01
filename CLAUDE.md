@@ -12,7 +12,7 @@ Open these only when the task needs them, not at the start of every chat:
 
 - Astro 7, fully static (no adapter). Content as Markdown/MDX in content collections.
 - Hosted on Cloudflare Workers with static assets (`wrangler.jsonc`), deployed by Workers Builds on every push.
-  - `main`: https://josemunozmatos-com.josemunozmatos.workers.dev (stand-in for josemunozmatos.webflow.io until launch)
+  - `main`: https://josemunozmatos-com.josemunozmatos.workers.dev (the same build as the live site, https://www.josemunozmatos.com)
   - Each branch: `https://<branch-name-with-dashes>-josemunozmatos-com.josemunozmatos.workers.dev`. Cloudflare also comments a per-commit preview link on each pull request.
 - Redirects and headers go in `public/_redirects` and `public/_headers` (real 301s). Don't use Astro's `redirects` config: on a static site it makes meta-refresh pages.
 
@@ -52,7 +52,9 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 - Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
 - **Log everything that ships.** A change isn't done until it's in the Notion Site Log (Website Roadmap → Site Log, data source `43ff839e-95fa-81e1-9c7e-000be92aef67`). Right after a merge goes live, without asking: look for the change's row and update it, or create one if there is none. Fill in Status, Type, Size, Area, Built with, Ship date, the pull request in GitHub link, and one plain line in Notes. Status is Shipped, or stays Building while José is still adding to that feature (each finished piece can have its own Shipped row). Then tell José it's logged. If Notion isn't available, say so. Blog posts and other content don't go in.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
-- Before pushing, check `gh auth status`: the personal account `josemunozmatos` must be active, not the Bold work account.
+- Before pushing, check that you're José's personal GitHub account, `josemunozmatos`, not the Bold work account. With the `gh` command line, that's `gh auth status`. With a GitHub connector, ask it who is signed in. Either way is fine. If you can't tell, ask José before pushing.
+- **Pull request descriptions** use the sections in `.github/pull_request_template.md`. GitHub only fills them in on its website, so copy them yourself when you use `gh` or a connector. Blog posts and the Notion sync have their own descriptions.
+- An issue isn't required. Write `Closes #N` only when there already is one; never make one just for the pull request.
 - Small issues found along the way go in `docs/fix-later.md`; bigger work goes in GitHub issues.
 - Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
@@ -67,6 +69,17 @@ Claude Code, Codex and Cursor take turns on this repo. The next agent can't see 
 - Blog posts have their own handoff notes, in step 6 of the publish skill.
 - A decision that later work depends on goes in `docs/how-the-site-works.md` or a GitHub issue, not only in a tool's own memory.
 
+## Reviewing
+
+Before asking José to look, or when he asks you to check another agent's pull request:
+
+- Read the whole diff. Everything in it should belong to the task.
+- Open the preview and look at the pages that changed. Green checks don't mean it looks right. For design changes, follow "Before asking for review" in `DESIGN.md`.
+- Compare the description with what you see, and say plainly what you couldn't check.
+- On another agent's pull request, tell José what you found, most important first. Don't push fixes to its branch unless he asks.
+- **When `main` moves:** GitHub only merges a branch that has the latest `main`. Merge `main` into the branch (or press **Update branch**), and wait for the checks to run again. Never rebase or force-push a branch someone else may be using. If there was a conflict, or the page looks different afterwards, José looks again before it's merged.
+- Only José's yes merges it, and only for what he saw. If you change something visible after his yes, ask again.
+
 ## Commands
 
 - `npm run dev` — local dev server
@@ -74,4 +87,4 @@ Claude Code, Codex and Cursor take turns on this repo. The next agent can't see 
 - `npm run check` — type check
 - `npm run preview` — build, then serve with Wrangler the way Cloudflare does
 - `npm run sync:notion -- bookmarks` (or `changelog`) — show what the daily Notion sync would change (add `--write` to write it; needs `NOTION_TOKEN` in `.env`)
-- `npm run export:webflow` — re-import every Webflow collection and image into `src/content` (needs `WEBFLOW_TOKEN` in `.env`). Rewrites imported entries; run it once more right before launch.
+- `npm run export:webflow` — re-import every Webflow collection and image into `src/content` (needs `WEBFLOW_TOKEN` in `.env`). **Don't run it again**: the site is live, and it would undo edits made since launch.
