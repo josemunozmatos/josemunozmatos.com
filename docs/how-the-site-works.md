@@ -36,7 +36,7 @@ One page for any AI agent (or person) that needs the whole picture of José's si
 - `src/content/<collection>/`: blog, bookmarks, changelog, lego, products, features, series, tags, categories, pages (body of /about and /uses). Schemas in `src/content.config.ts`.
 - `src/pages/`: one file per page or route. `src/layouts/BaseLayout.astro`: head, nav, footer, analytics.
 - `src/components/`: the 25 components, matching the Figma library.
-- `src/styles/tokens.css`: every color, size and space. It's generated from `tokens/` (`npm run tokens`), and CI checks the two match.
+- `src/styles/tokens.css`: every color, size and space. This is the one to edit. `npm run tokens` makes the files in `tokens/` from it, for Figma, and CI checks the two match.
 - `public/_redirects` and `public/_headers`: real redirects and headers.
 - `docs/`: the brief (plan and phases), the design system audit, the launch comparison, the fix-later list.
 - `build-log.md`: running notes for José's future blog post about the rebuild. `voice.md`: how José writes.
@@ -45,7 +45,7 @@ One page for any AI agent (or person) that needs the whole picture of José's si
 
 1. A branch named `type/short-name` (types: design, feat, fix, content, chore).
 2. `npm run check` and `npm run build`.
-3. A pull request with `Closes #N`. CI runs type checks, the token check, the build, an internal broken-link check and pa11y accessibility checks (light and dark). Cloudflare comments a preview link.
+3. A pull request, described with `.github/pull_request_template.md` (add `Closes #N` if there's an issue for it). CI runs type checks, the token check, the build, an internal broken-link check and pa11y accessibility checks (light and dark). Cloudflare comments a preview link.
 4. José reviews the preview and approves. Then merge; Cloudflare deploys main by itself.
 
 Never commit to `main`.
@@ -53,12 +53,13 @@ Never commit to `main`.
 ## Design
 
 - Figma, in a team project: **JM Design System** (the library: variables, text styles, components, Read me page) and **Screens** (desktop 1440 and phone 390 for each page, plus a 🌙 Dark mode review page).
+- New and changed tokens also have to get into the JM Design System file. Who does it and when is in `DESIGN.md`, Getting tokens into Figma.
 - `DESIGN.md` has the design rules: read it before touching styles. `docs/design-system-audit.md` has the token structure: read it only when changing the tokens or the design system itself.
 
 ## Where the to-do list lives
 
-- **GitHub issues** in the repo are the working list: labeled `wrap-up`, `new`, `priority` and `later`. Pull requests close them with `Closes #N`.
-- **Notion → Website Roadmap → Site Log** is the overview and the changelog. Views: 🗺️ Roadmap (Now, Next, Later), 💡 Backlog (no timing yet), 🧾 Changelog (shipped, newest first). Fields: Change, Status (Idea, Building, Shipped, Dropped), Type (Feature, Improvement, Fix, Tweak), Size (S, M, L), When, Area, Built with, Ship date, GitHub link, Notes. Blog posts don't go here, only changes to the site.
+- **GitHub issues** in the repo are the working list: labeled `wrap-up`, `new`, `priority` and `later`. A pull request for an issue closes it with `Closes #N`; small changes don't need an issue.
+- **Notion → Website Roadmap → Site Log** is the overview and the changelog. Views: 🗺️ Roadmap (Now, Next, Later), 💡 Backlog (no timing yet), 🧾 Changelog (shipped, newest first). Fields: Change, Status (Idea, Building, Shipped, Dropped), Type (Feature, Improvement, Fix, Tweak), Size (S, M, L), When, Area, Built with, Ship date, GitHub link, Notes. Built with is the agent that did most of the work (Claude Code, Claude chat, Codex, Cursor, Muse) or By hand; if yours is missing, add it. Blog posts don't go here, only changes to the site.
 - **Keep the two in step:** a new issue gets a Site Log row (Status Idea, GitHub link to the issue). When work starts, set Building. When it goes live, update the row or create it (the rule is in `CLAUDE.md`, How we work). Work done outside GitHub (Cloudflare, Figma) still gets a Shipped row.
 - **Notion → Website Roadmap → Website Speed Log:** a Claude scheduled task (`website-speed-check`, the 1st of each month at 10 AM) runs PageSpeed on the home page and the newest post, logs the scores there, and adds a Site Log row if something got slower.
 - The older **Website Backlog** on the same Notion page is José's 2023 list from the Webflow days. Don't add to it.

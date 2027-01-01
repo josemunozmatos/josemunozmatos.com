@@ -11,6 +11,10 @@ edit them in `.claude/skills`.
 Picking up unfinished work, or stopping before it's done? Follow "Handing over"
 in `CLAUDE.md`.
 
+The publish scripts use the `gh` command line. Without it, run
+`publish-staging.mjs` with `--local`, then push and open the pull request with
+your GitHub connector.
+
 Some steps need Notion, Craft or Claude's artifact tools. If you don't have the
 one a step needs, do the rest, then tell José which step is left. Never skip it
 quietly.

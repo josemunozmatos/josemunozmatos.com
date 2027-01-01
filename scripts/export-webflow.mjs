@@ -1,7 +1,8 @@
 // Export every Webflow CMS collection into Astro content collections.
 //
 // Re-runnable: each run rewrites the entries that come from Webflow and leaves
-// everything else alone. Run it again right before launch to pick up new posts.
+// everything else alone. Don't run it again: the site is live, and it would undo
+// edits made since launch.
 //
 //   npm run export:webflow
 //
