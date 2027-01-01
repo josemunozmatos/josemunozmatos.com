@@ -1,12 +1,12 @@
 # How josemunozmatos.com works
 
-One page for any AI agent (or person) that needs the whole picture of José's site. Rules for working in the code are in `CLAUDE.md`; this page says where everything lives. Last checked Dec 23, 2026.
+One page for any AI agent (or person) that needs the whole picture of José's site. Rules for working in the code are in `CLAUDE.md`; this page says where everything lives. Last checked Jan 1, 2027.
 
 ## The short version
 
-- The site is an **Astro 7** static site in the GitHub repo **josemunozmatos/josemunozmatos.com** (local copy: `~/Developer/josemunozmatos-rebuild`).
+- The site is an **Astro 7** static site in the GitHub repo **josemunozmatos/josemunozmatos.com** (on José's Mac, the local copy is `~/Developer/josemunozmatos-rebuild`; other agents use their own clone).
 - **Cloudflare** hosts it (Workers with static assets) and builds it on every push. Webflow is no longer used for the site (plan is cancelled around Jan 16, 2027, issue #33).
-- Content is Markdown files in `src/content/`. Bookmarks and new changelog entries come from Notion (see Synced from Notion below); Claude is the editor for everything else. The site is always built from the repo.
+- Content is Markdown files in `src/content/`. Bookmarks and new changelog entries come from Notion (see Synced from Notion below); agents edit everything else, and José approves it in a pull request. The site is always built from the repo.
 - Live since **Dec 17, 2026**.
 
 ## Addresses

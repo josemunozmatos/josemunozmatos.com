@@ -1,5 +1,6 @@
 <!--
 For any agent or person opening a pull request. Fill in each section in plain words, and delete the ones that don't apply.
+Label it with its change type (design, feat, fix, content, chore) and assign it to José.
 The repo is public: nothing private goes here.
 -->
 
