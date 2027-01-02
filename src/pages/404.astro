@@ -96,14 +96,12 @@ const stars = Array.from({ length: 150 }, () => {
       padding-inline: var(--space-7);
       border: var(--border-width) solid var(--not-found-border);
       border-radius: var(--radius-lg);
-      background: radial-gradient(
-        130% 110% at 50% -10%,
-        var(--not-found-bg-glow) 0%,
-        var(--not-found-bg) 62%
-      );
+      /* Solid with an inset glow: a gradient layer makes contrast checks
+         flag every line of panel text, even though the contrast passes. */
+      background-color: var(--not-found-bg);
       color: var(--not-found-text);
       text-align: center;
-      box-shadow: var(--shadow-not-found);
+      box-shadow: var(--shadow-not-found), inset 0 0 140px var(--not-found-bg-glow);
     }
     .star {
       position: absolute;
