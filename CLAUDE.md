@@ -49,18 +49,18 @@ Anything José writes as himself follows `voice.md` in this folder. To publish a
 ## How we work
 
 - Never commit to `main`. Every change is a branch, a pull request with a preview link, then a merge after José approves. The one exception is the daily Notion sync, which merges its own pull requests when the checks pass: ticking an entry in Notion is his approval.
-- Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`.
+- Change types for branch names, commit messages (Conventional Commits) and labels: `design`, `feat`, `fix`, `content`, `chore`. Branches look like `feat/rss-feeds`; commits like `feat: add blog RSS feed`. Label every pull request with its change type and assign it to José, so his review queue is the list of what's waiting on him.
 - **Log everything that ships.** A change isn't done until it's in the Notion Site Log (Website Roadmap → Site Log, data source `43ff839e-95fa-81e1-9c7e-000be92aef67`). Right after a merge goes live, without asking: look for the change's row and update it, or create one if there is none. Fill in Status, Type, Size, Area, Built with, Ship date, the pull request in GitHub link, and one plain line in Notes. Status is Shipped, or stays Building while José is still adding to that feature (each finished piece can have its own Shipped row). Then tell José it's logged. If Notion isn't available, say so. Blog posts and other content don't go in.
 - José is learning team git workflows: explain a git or GitHub concept in one or two plain sentences the first time it comes up.
 - Before pushing, check that you're José's personal GitHub account, `josemunozmatos`, not the Bold work account. With the `gh` command line, that's `gh auth status`. With a GitHub connector, ask it who is signed in. Either way is fine. If you can't tell, ask José before pushing.
 - **Pull request descriptions** use the sections in `.github/pull_request_template.md`. GitHub only fills them in on its website, so copy them yourself when you use `gh` or a connector. Blog posts and the Notion sync have their own descriptions.
 - An issue isn't required. Write `Closes #N` only when there already is one; never make one just for the pull request.
 - Small issues found along the way go in `docs/fix-later.md`; bigger work goes in GitHub issues.
-- Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
+- Run `npm run check` and `npm run build` before opening a pull request. CI runs type checks, the token check, the build, an internal broken-link check and an accessibility check (pa11y, WCAG 2 AA). Add new pages to `.pa11yci.json`.
 
 ## Handing over
 
-Claude Code, Codex and Cursor take turns on this repo. The next agent can't see your chat, so the branch and its pull request have to be enough.
+Claude Code, Codex, Cursor and Muse (Rocky) take turns on this repo. The next agent can't see your chat, so the branch and its pull request have to be enough.
 
 - **Starting:** run `git fetch`, then look at `git status`, the last commits and the open pull requests. If one is about this task, read its description and continue on its branch instead of starting over. Never throw away uncommitted changes you didn't make: ask José.
 - **While working:** one task per branch. Commit and push each finished piece, so little is lost if a session hits its limit.
