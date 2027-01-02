@@ -4,6 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
+import rehypeAffiliateLinks from './src/lib/affiliate-links.mjs';
 import rehypeFigures from './src/lib/rehype-figures.mjs';
 import rehypeImageSizes from './src/lib/rehype-image-sizes.mjs';
 import rehypePhotoGroups from './src/lib/rehype-photo-groups.mjs';
@@ -64,6 +65,7 @@ export default defineConfig({
         ],
         rehypePhotoGroups,
         rehypeFigures,
+        rehypeAffiliateLinks,
         rehypeImageSizes,
       ],
     }),

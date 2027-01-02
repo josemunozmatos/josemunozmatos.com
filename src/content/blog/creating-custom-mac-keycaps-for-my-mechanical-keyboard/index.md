@@ -1,8 +1,8 @@
 ---
 id: "643eac4f182912af33e5dc96"
-title: "Creating custom Mac keycaps for my mechanical keyboard"
+title: "Custom Mac Keycaps for a Mechanical Keyboard, With Template"
 date: 2023-04-18
-excerpt: "I couldn't find any good Mac keycaps, so I designed my own + download the template for free."
+excerpt: "I couldn't find any good Mac keycaps, so I designed my own + download the template for $1."
 rssDescription: "I couldn't find any good Mac keycaps for my mechanical keyboard that matched the aesthetics of the Apple Magic keyboard so, I decided to design my own. I go over the keyboard details and my process for creating the custom keycaps. I also share the template I used so that you can customize and design your own keycaps for Mac."
 image: "./img-4620.jpg"
 showImage: true
@@ -15,6 +15,8 @@ views: 4459
 _Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
 
 I was thrilled to have my desk setup [showcased](https://www.workspaces.xyz/p/278-jose-munoz) on [Workpsaces.xyz](https://www.workspaces.xyz/p/278-jose-munoz), a weekly newsletter about, you guessed it, workspaces. Afterward, a few people reached out with some questions about my mechanical keyboard and its keycaps. I thought it would be nice to share the keyboard’s specs plus go over how to order custom keycaps. Let's dive in!
+
+{{mac-custom-keycaps-designs}}
 
 Since switching to Mac, I have usually stuck to Apple's own [magic keyboards](https://www.amazon.com/dp/B09BRG3GRR?tag=josemunozma02-20). But not so long ago, a coworker who's really into mechanical keyboards created a sweet custom keyboard for me, which sparked my love for them. It is night and day compared to the smushy keys of the magic keyboard! I'm still using it today, especially for long-form writing, and I love it.
 
@@ -30,7 +32,7 @@ I'm by no means an expert on mechanical keyboards – if you are like me, here i
 -   Stabilizer: [DUROCK V2 PCB Mount Screw-in Stabilizers](https://www.amazon.com/dp/B0B2RVN19F?tag=josemunozma02-20)
 -   Switches: [BOBA U4T Tactile](https://www.aliexpress.com/item/1005001982463360.html)
 
-I was lucky to have the keyboard built for me, as I'm not sure I could buy the parts separately on my own. Some good options exist for prebuilt Mechanical Keyboards for Mac if you don't want to build from scratch. A few that stand out to me are the [Keychron](https://www.keychron.com/collections/custom-keyboards) and the [MX Mechanical Mini](https://www.logitech.com/en-us/products/keyboards/mx-mechanical-mini-mac.920-010831.html) from Logitech. The tradeoffs with going that route are the quality of materials and switches are much nicer on custom boards.
+I was lucky to have the keyboard built for me, as I'm not sure I could buy the parts separately on my own. Some good options exist for prebuilt Mechanical Keyboards for Mac if you don't want to build from scratch. A few that stand out to me are the [Keychron](https://www.keychron.com/collections/custom-keyboards) and the [MX Mechanical Mini](https://www.amazon.com/dp/B09LK3JCHX?tag=josemunozma02-20) from Logitech. The tradeoffs with going that route are the quality of materials and switches are much nicer on custom boards.
 
 ## Searching for Mac-specific keycaps
 
@@ -48,7 +50,7 @@ If you want to order your keycaps, I tried to list the general steps and some ti
 
 If you're interested in placing an order, feel free to use my template and personalize it according to your preferences:
 
--   [Download Illustrator File Template](https://josemunozmatos.gumroad.com/l/mac-keycaps)
+{{mac-custom-keycaps-designs}}
 
 I know [Adobe Illustrator](https://www.adobe.com/products/illustrator.html) can be daunting, even to designers nowadays, because we all moved to Figma. If you need help setting up the file, [let me know](mailto:hello@josemunozmatos.com?subject=Re%3A%20Keycaps), I'm happy to help. You will notice that the design is all white. That's because you select the color for each key on the vendor's website.
 
@@ -58,7 +60,9 @@ I know [Adobe Illustrator](https://www.adobe.com/products/illustrator.html) can 
 
 ![WASD's order process allows you to pick and choose the color for each individual key.](./cleanshot-2023-04-14-at-09-21-31.jpg "WASD's order process allows you to pick and choose the color for each individual key.")
 
-You have the option to either buy a full keyboard with customized keys or just order the keycaps. Personally, I chose to go with just the keycaps since I already had a keyboard. After considering a few keycaps vendors, I ultimately decided to purchase from [WASD](https://www.wasdkeyboards.com/#). I chose them because they had an impressive variety of keycap colors for customization and higher-quality keycap materials compared to other vendors.
+You have the option to either buy a full keyboard with customized keys or just order the keycaps. Personally, I chose to go with just the keycaps since I already had a keyboard. After considering a few keycaps vendors, I ultimately decided to purchase from WASD. I chose them because they had an impressive variety of keycap colors for customization and higher-quality keycap materials compared to other vendors.
+
+_Update, January 2027: WASD has since closed, so try one of the vendors below._
 
 Here are other good vendors I found for printing custom keycaps:
 

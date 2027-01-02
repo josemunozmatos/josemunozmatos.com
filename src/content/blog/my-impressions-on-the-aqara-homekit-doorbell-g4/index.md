@@ -1,6 +1,6 @@
 ---
 id: "655b570d6aa9988ed269f931"
-title: "Impressions of the Aqara Homekit Doorbell G4"
+title: "Aqara G4 Doorbell Review: HomeKit, Battery Life and Setup"
 date: 2023-11-19
 excerpt: "There is finally a good battery powered option for Homekit Doorbell and it’s made by one of the most reliable smart home product makers."
 rssDescription: "There is finally a good battery powered option for Homekit Doorbell and it’s made by one of the most reliable smart home product makers."

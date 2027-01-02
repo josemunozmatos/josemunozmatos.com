@@ -1,9 +1,9 @@
 ---
 id: "6566482ab406f0523d9c6533"
-title: "My StandBy mode setup, widgets, and favorite Magsafe stand"
+title: "My iPhone StandBy Mode Setup: Widgets and Favorite MagSafe Stand"
 date: 2023-11-28
 excerpt: "StandBy mode has transformed how I work and stay organized at my desk!"
-rssDescription: "I've been using StandBy mode on my desk for over two months and it has become a staple in my setup. It provides glanceable information and auxiliary controls without adding visual noise. My favorite Magsafe dock for StandBy is the Elgato MS1 Charging Stand."
+rssDescription: "I've been using StandBy mode on my desk for over two months and it has become a staple in my setup. It provides glanceable information and auxiliary controls without adding visual noise. My favorite Magsafe dock for StandBy is the Elago MS1 Charging Stand."
 image: "./img-4388.jpg"
 imageAlt: "My Desk StandBy Mode Setup"
 showImage: true
@@ -36,9 +36,9 @@ I’ve come to realize that I have somewhat of an accesorie obsession. I tend to
 
 {{elago-ms1-charging-stand}}
 
-After testing multiple different stands, my favorite so far has been [Elgato MS1 Charging Stand](https://www.amazon.com/dp/B08RYT7XDH?tag=josemunozma02-20). It fits perfectly below my [Studio Display](/blog/thunderbolt-display-a-decade-of-desk-setups), and the angle is perfect for when I'm working. It also weighs just enough that it's easy to detach the phone from the dock. It was also much cheaper than other options I considered. Elago offers other Magsafe stands, but the angles could be better for StandBy.
+After testing multiple different stands, my favorite so far has been [Elago MS1 Charging Stand](https://www.amazon.com/dp/B08RYT7XDH?tag=josemunozma02-20). It fits perfectly below my [Studio Display](/blog/thunderbolt-display-a-decade-of-desk-setups), and the angle is perfect for when I'm working. It also weighs just enough that it's easy to detach the phone from the dock. It was also much cheaper than other options I considered. Elago offers other Magsafe stands, but the angles could be better for StandBy.
 
-![I also use a ](./image-3.jpg "I also use a Bluelounge Sumo to keep the cables tidy on my desk.")
+![I also use a ](./image-3.jpg "I also use a [Bluelounge Sumo](https://www.amazon.com/dp/B0062KGABA?tag=josemunozma02-20) to keep the cables tidy on my desk.")
 
 ## StandBy widgets setup and use cases
 

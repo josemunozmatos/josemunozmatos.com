@@ -1,3 +1,6 @@
+# Old test address of the doorbell review, still getting visits.
+/blog-post-test/3-doorbell-review /blog/my-impressions-on-the-aqara-homekit-doorbell-g4 301
+
 # Old Webflow test collection: send to the blog.
 /blog-post-test/* /blog 301
 
