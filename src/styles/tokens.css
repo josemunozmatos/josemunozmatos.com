@@ -136,6 +136,8 @@
     --text-subtle: light-dark(var(--gray-700), var(--gray-400));
     --text-bullets: light-dark(var(--gray-400), var(--gray-600));
     --text-on-brand: var(--gray-0);
+    /* On --bg-selection; darker/lighter than --text-secondary so selected text stays readable */
+    --text-selection: light-dark(var(--gray-1000), var(--gray-100));
 
     /* ---------- Links ---------- */
     --link-default: light-dark(var(--gray-1000), var(--gray-100));
