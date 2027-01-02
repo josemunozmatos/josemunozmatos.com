@@ -101,5 +101,64 @@
       "$value": "{Code.code-900}",
       "$description": "Dark in both modes (Shiki's theme colors the text)"
     }
+  },
+  "Not found panel": {
+    "not-found-bg": {
+      "$type": "color",
+      "$value": "{Gray.gray-1200}",
+      "$description": "Dark in both modes, so these point at fixed grays, not the page theme."
+    },
+    "not-found-bg-glow": {
+      "$type": "color",
+      "$value": "{Gray.gray-1000}"
+    },
+    "not-found-text": {
+      "$type": "color",
+      "$value": "{Gray.gray-100}"
+    },
+    "not-found-text-subtle": {
+      "$type": "color",
+      "$value": "{Gray.gray-300}"
+    },
+    "not-found-numeral": {
+      "$type": "color",
+      "$value": "{Gray.gray-500}"
+    },
+    "not-found-link": {
+      "$type": "color",
+      "$value": "{Blue.blue-100}"
+    },
+    "not-found-border": {
+      "$type": "color",
+      "$value": "{Gray.white-a-300}"
+    },
+    "not-found-ghost-bg": {
+      "$type": "color",
+      "$value": "{Gray.white-a-100}"
+    },
+    "not-found-ghost-hover": {
+      "$type": "color",
+      "$value": "{Gray.white-a-200}"
+    },
+    "not-found-star": {
+      "$type": "color",
+      "$value": "{Gray.gray-0}"
+    },
+    "not-found-station-light": {
+      "$type": "color",
+      "$value": "{Gray.gray-300}"
+    },
+    "not-found-station": {
+      "$type": "color",
+      "$value": "{Gray.gray-500}"
+    },
+    "not-found-station-dark": {
+      "$type": "color",
+      "$value": "{Gray.gray-800}"
+    },
+    "not-found-station-line": {
+      "$type": "color",
+      "$value": "{Gray.gray-900}"
+    }
   }
 }

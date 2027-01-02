@@ -1,11 +1,195 @@
 ---
-import PageHeader from '../components/PageHeader.astro';
+// 404: a dark galaxy panel inside the normal page, so the nav and footer
+// stay Jose's in light and dark mode. The stars and the station standing
+// in for the 0 are drawn in code: no image to load, nothing borrowed.
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Fixed star positions (a seeded list, so every build renders the same sky).
+let seed = 42;
+const random = () => {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  return seed / 2147483648;
+};
+const stars = Array.from({ length: 150 }, () => {
+  const roll = random();
+  return {
+    left: (random() * 100).toFixed(2),
+    top: (random() * 100).toFixed(2),
+    size: roll < 0.12 ? 2.4 : roll < 0.4 ? 1.6 : 1,
+    opacity: (0.3 + random() * 0.7).toFixed(2),
+    delay: (random() * 3.4).toFixed(2),
+  };
+});
 ---
 
-<BaseLayout title="Not Found">
-  <PageHeader title="Page Not Found">
-    <p>The page you are looking for doesn't exist or has been moved.</p>
-    <p><a href="/">Go Home</a></p>
-  </PageHeader>
+<BaseLayout title="Not Found" description="This is not the page you are looking for.">
+  <section class="panel" aria-labelledby="not-found-title">
+    {
+      stars.map((star) => (
+        <span
+          class="star"
+          aria-hidden="true"
+          style={`inset-inline-start:${star.left}%;inset-block-start:${star.top}%;width:${star.size}px;height:${star.size}px;opacity:${star.opacity};animation-delay:${star.delay}s`}
+        />
+      ))
+    }
+    <p class="numerals" aria-hidden="true">
+      <span>4</span>
+      <svg class="station" viewBox="0 0 200 200" focusable="false">
+        <defs>
+          <radialGradient id="station-shading" cx="36%" cy="32%" r="78%">
+            <stop offset="0%" style="stop-color: var(--not-found-station-light)" />
+            <stop offset="38%" style="stop-color: var(--not-found-station)" />
+            <stop offset="72%" style="stop-color: var(--not-found-station-dark)" />
+            <stop offset="100%" style="stop-color: var(--not-found-bg)" />
+          </radialGradient>
+          <clipPath id="station-clip"><circle cx="100" cy="100" r="96" /></clipPath>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#station-shading)" />
+        <g clip-path="url(#station-clip)" fill="none" stroke="var(--not-found-station-line)" stroke-width="1.4">
+          <path d="M4 62H196M4 84H196M4 122H196M4 146H196" />
+          <path d="M52 8V192M82 4V196M126 4V196M156 12V188" />
+          <path d="M20 34H180M14 168H186" />
+        </g>
+        <g clip-path="url(#station-clip)" fill="var(--not-found-station-line)">
+          <rect x="118" y="66" width="16" height="7" />
+          <rect x="140" y="90" width="22" height="8" />
+          <rect x="60" y="130" width="20" height="8" />
+          <rect x="128" y="128" width="13" height="6" />
+          <rect x="34" y="92" width="14" height="6" />
+          <rect x="96" y="152" width="24" height="7" />
+        </g>
+        <rect x="4" y="97" width="192" height="7" clip-path="url(#station-clip)" fill="var(--not-found-station-dark)" />
+        <circle cx="72" cy="62" r="27" fill="var(--not-found-station)" stroke="var(--not-found-station-line)" stroke-width="2" />
+        <circle cx="72" cy="62" r="19" fill="var(--not-found-station-dark)" />
+        <circle cx="72" cy="62" r="7" fill="var(--not-found-bg)" />
+        <path
+          d="M72 62L55 47M72 62L90 49M72 62L57 78M72 62L88 77"
+          stroke="var(--not-found-station-light)"
+          stroke-width="1.6"
+        />
+        <circle cx="100" cy="100" r="96" fill="none" stroke="var(--not-found-border)" stroke-width="1.5" />
+      </svg>
+      <span>4</span>
+    </p>
+    <h1 id="not-found-title">This is not the page you are looking for.</h1>
+    <p class="sub">
+      It may have moved, or the link took a wrong turn somewhere in the galaxy. Head home, or pick a
+      route below.
+    </p>
+    <p class="actions">
+      <a class="button" href="/">Back home</a>
+      <a class="button ghost" href="/blog">Read the blog</a>
+    </p>
+    <p class="routes">
+      Or try <a href="/about">About</a> · <a href="/uses">Uses</a> · <a href="/now">Now</a>
+    </p>
+  </section>
 </BaseLayout>
+
+<style>
+  @layer components {
+    .panel {
+      position: relative;
+      overflow: hidden;
+      padding-block: var(--space-11) var(--space-10);
+      padding-inline: var(--space-7);
+      border: var(--border-width) solid var(--not-found-border);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(
+        130% 110% at 50% -10%,
+        var(--not-found-bg-glow) 0%,
+        var(--not-found-bg) 62%
+      );
+      color: var(--not-found-text);
+      text-align: center;
+      box-shadow: var(--shadow-not-found);
+    }
+    .star {
+      position: absolute;
+      border-radius: var(--radius-full);
+      background: var(--not-found-star);
+      /* One slow twinkle; the global reduced-motion rule turns it off. */
+      animation: twinkle 3.4s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,
+      100% {
+        opacity: 0.25;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+    .numerals {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.04em;
+      color: var(--not-found-numeral);
+      font-size: var(--not-found-size);
+      font-weight: var(--weight-bold);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .station {
+      flex: none;
+      width: 0.92em;
+      height: 0.92em;
+    }
+    h1 {
+      position: relative;
+      max-width: 30rem;
+      margin-block-start: var(--space-8);
+      margin-inline: auto;
+      color: var(--not-found-text);
+      font-size: var(--heading-1-size);
+    }
+    .sub {
+      position: relative;
+      max-width: 28.75rem;
+      margin-block-start: var(--space-5);
+      margin-inline: auto;
+      color: var(--not-found-text-subtle);
+      font-size: var(--font-size-md);
+      line-height: var(--leading-md);
+    }
+    .actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+      justify-content: center;
+      margin-block-start: var(--space-8);
+    }
+    /* The secondary button, on the dark panel instead of the page. */
+    .button.ghost {
+      border-color: var(--not-found-border);
+      background-color: var(--not-found-ghost-bg);
+      color: var(--not-found-text);
+
+      &:hover {
+        background-color: var(--not-found-ghost-hover);
+        color: var(--not-found-text);
+      }
+    }
+    .routes {
+      position: relative;
+      margin-block-start: var(--space-7);
+      color: var(--not-found-text-subtle);
+      font-size: var(--font-size-sm);
+      line-height: var(--leading-sm);
+    }
+    .routes a {
+      color: var(--not-found-link);
+      font-weight: var(--weight-medium);
+      text-decoration-color: var(--not-found-border);
+
+      &:hover {
+        color: var(--not-found-text);
+        text-decoration-color: var(--not-found-text);
+      }
+    }
+  }
+</style>

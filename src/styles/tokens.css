@@ -200,6 +200,25 @@
     /* ---------- Footer (fluid) ---------- */
     /* More room under the copyright line on phones */
     --footer-bottom: clamp(var(--space-5), 2.75rem - 4.1667vw, var(--space-7)); /* 24 → 12 */
+
+    /* ---------- Not found panel ---------- */
+    /* Dark in both modes, so these point at fixed grays, not the page theme. */
+    --not-found-bg: var(--gray-1200);
+    --not-found-bg-glow: var(--gray-1000);
+    --not-found-text: var(--gray-100);
+    --not-found-text-subtle: var(--gray-300);
+    --not-found-numeral: var(--gray-500);
+    --not-found-link: var(--blue-100);
+    --not-found-border: var(--white-a-300);
+    --not-found-ghost-bg: var(--white-a-100);
+    --not-found-ghost-hover: var(--white-a-200);
+    --not-found-star: var(--gray-0);
+    --not-found-station-light: var(--gray-300);
+    --not-found-station: var(--gray-500);
+    --not-found-station-dark: var(--gray-800);
+    --not-found-station-line: var(--gray-900);
+    --shadow-not-found: 0 18px 44px rgb(5 19 41 / 28%);
+    --not-found-size: clamp(6rem, 1rem + 18vw, 10.5rem); /* 96 → 168, the 404 numerals */
   }
 
   /* The footer's theme button sets data-theme to override the system setting */
