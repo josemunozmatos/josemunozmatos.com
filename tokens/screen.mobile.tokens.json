@@ -98,5 +98,46 @@
       "$value": "{Space.space-7}",
       "$description": "24 → 12"
     }
+  },
+  "Not found panel": {
+    "shadow-not-found": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0196,
+            0.0745,
+            0.1608
+          ],
+          "alpha": 0.28,
+          "hex": "#051329"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 18,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 44,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "not-found-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 102.4,
+        "unit": "px"
+      },
+      "$description": "96 → 168, the 404 numerals"
+    }
   }
 }

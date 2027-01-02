@@ -27,6 +27,7 @@ Small things noticed during the rebuild that were left as they are on the live s
 Tokens that are in the code but not in the JM Design System file yet. The steps are in `DESIGN.md`, Getting tokens into Figma.
 
 - [ ] `--text-selection`, new: gray-1000 in light, gray-100 in dark (#85, once it's merged).
+- [ ] `--not-found-*` and `--shadow-not-found`, new: the 404 galaxy panel colors and numeral size (design/404-galaxy-panel, once it's merged).
 
 ## Found in the Figma step
 
