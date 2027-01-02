@@ -1,0 +1,47 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import WorkList from '../components/WorkList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ogImage from '../assets/site/og-work.png';
+
+// Still going first, then the newest. Same year: by name.
+type Work = CollectionEntry<'work'>;
+const lastYear = ({ data }: Work) => (data.current ? Infinity : (data.endYear ?? data.startYear ?? 0));
+const newestFirst = (a: Work, b: Work) =>
+  Number(b.data.current) - Number(a.data.current) ||
+  (lastYear(b) === lastYear(a) ? 0 : lastYear(b) - lastYear(a)) ||
+  (b.data.startYear ?? 0) - (a.data.startYear ?? 0) ||
+  a.data.title.localeCompare(b.data.title);
+
+const all = (await getCollection('work', (w) => !w.data.draft)).sort(newestFirst);
+const work = all.filter((w) => w.data.section === 'Work');
+const selfInitiated = all.filter((w) => w.data.section === 'Self-initiated');
+---
+
+<BaseLayout image={ogImage} title="Work" description="What I've designed and built, at work and on my own.">
+  <PageHeader title="Work" />
+  <div class="container list">
+    <WorkList items={work} />
+    <section aria-labelledby="self-initiated">
+      <h2 id="self-initiated">Self-initiated</h2>
+      <WorkList items={selfInitiated} />
+    </section>
+  </div>
+  <PageFooter />
+</BaseLayout>
+
+<style>
+  @layer components {
+    .list {
+      padding-block: var(--space-7) var(--space-8);
+    }
+    section {
+      margin-block-start: var(--space-section);
+    }
+    h2 {
+      margin-block-end: var(--space-6);
+    }
+  }
+</style>

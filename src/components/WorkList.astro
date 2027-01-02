@@ -1,0 +1,125 @@
+---
+// Work list: one line per project on /work, its name joined by a thin line to what I did and when.
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import NewTab from './NewTab.astro';
+
+interface Props {
+  items: CollectionEntry<'work'>[];
+}
+const { items } = Astro.props;
+
+const years = ({ startYear, endYear, current }: CollectionEntry<'work'>['data']) => {
+  const end = current ? 'now' : endYear;
+  return startYear && end ? `${startYear}–${end}` : startYear;
+};
+---
+
+<ul>
+  {
+    items.map(({ data }) => {
+      const external = !data.url.startsWith('/');
+      return (
+        <li>
+          <a href={data.url} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="title">
+              {data.title}
+              {external && <Icon name="arrow-up-right" size="0.75rem" />}
+            </span>{' '}
+            <span class="meta">
+              <span class="roles">{data.roles.join(', ')}</span>{' '}
+              {years(data) && <span class="years">{years(data)}</span>}
+            </span>
+            {external && <NewTab />}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  @layer components {
+    ul {
+      display: grid;
+      gap: var(--link-list-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding-block: var(--space-2);
+      color: var(--text-default);
+      font-size: var(--heading-3-size);
+      line-height: var(--leading-md);
+      text-decoration: none;
+
+      &:hover .title {
+        color: var(--link-brand-hover);
+        text-decoration: underline;
+      }
+    }
+    .title {
+      font-weight: var(--weight-medium);
+      transition: color var(--duration-fast) ease-out;
+    }
+    .title :global(svg) {
+      margin-inline-start: var(--space-1);
+      color: var(--text-secondary);
+    }
+    .meta {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: var(--space-5);
+    }
+    /* The thin line, drawn in whatever room is left */
+    .meta::before {
+      flex: 1;
+      height: var(--border-width);
+      background-color: var(--border-default);
+      content: '';
+    }
+    .roles {
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+    }
+    .years {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Phones: no line. The name and years share the first row, with the roles under the name. */
+    @container (width < 440px) {
+      a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        column-gap: var(--space-6);
+        row-gap: var(--space-1);
+        padding-block: 0;
+      }
+      .meta {
+        display: contents;
+      }
+      .meta::before {
+        content: none;
+      }
+      .roles {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        line-height: var(--leading-sm);
+      }
+      .years {
+        grid-row: 1;
+        grid-column: 2;
+        color: var(--text-subtle);
+        font-size: var(--font-size-sm);
+      }
+    }
+  }
+</style>

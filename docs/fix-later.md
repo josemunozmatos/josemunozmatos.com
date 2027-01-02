@@ -30,6 +30,7 @@ Tokens that are in the code but not in the JM Design System file yet. The steps 
 
 ## Found in the Figma step
 
+- **WorkList isn't in the library yet** (the rows on /work), and /work has no screen in the Screens file.
 - **The Figma file cover photo looks dated** (José, Dec 22). Make a more modern cover.
 - **The Screens file needs a proper cover thumbnail** (José, Dec 22), in the same style as the library's new cover, so both files look like a set.
 - **Put desktop and mobile side by side in the Screens file** (José, Dec 22). Today each phone screen sits under its desktop screen; place it to the right instead, so each page reads as one row.
