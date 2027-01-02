@@ -21,6 +21,7 @@ import { recentFilms } from '../lib/letterboxd';
 import SectionHeading from '../components/SectionHeading.astro';
 import SignOff from '../components/SignOff.astro';
 import TagList from '../components/TagList.astro';
+import WorkList from '../components/WorkList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Content as PhotoGridExamples } from '../components/examples/photo-grid.md';
 import { Content as PhotoSwipeExamples } from '../components/examples/photo-swipe.md';
@@ -90,6 +91,7 @@ const changeGroups = [
   },
   { label: 'Fixed', changes: [{ text: 'A sample fix.', date: new Date('2026-12-22') }] },
 ];
+const work = (await getCollection('work', (w) => !w.data.draft)).filter((w) => ['bold', 'find-rss-feeds'].includes(w.id));
 const films = await recentFilms(3);
 ---
 
@@ -289,6 +291,11 @@ const films = await recentFilms(3);
           <p class="note">Homepage sections and /then. Links to other sites get an arrow and open in a new tab.</p>
           <LinkList items={links} />
           <LinkList items={features} external />
+        </div>
+        <div class="sample">
+          <h3>Work list</h3>
+          <p class="note">/work. A thin line joins the name to the roles and years; on phones they move to a second line.</p>
+          <WorkList items={work} />
         </div>
         <div class="sample">
           <h3>Info card</h3>

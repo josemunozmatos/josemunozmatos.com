@@ -27,6 +27,7 @@
     "http://localhost:4321/tags",
     "http://localhost:4321/tags/apple",
     "http://localhost:4321/uses",
+    "http://localhost:4321/work",
     "http://localhost:4321/now",
     "http://localhost:4321/then",
     "http://localhost:4321/feeds",

@@ -17,7 +17,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <ul>
       {
         navLinks.map((l) => (
-          <li>
+          <li class:list={{ wide: l.href === '/feeds' }}>
             <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} data-umami-event="Menu" data-umami-event-clicked={l.label}>
               {l.label}
             </a>
@@ -32,6 +32,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   @layer components {
     header {
       padding-block-start: var(--space-8);
+      container-type: inline-size;
     }
     nav {
       display: flex;
@@ -80,6 +81,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     ul a[aria-current='page'] {
       color: var(--link-brand);
       font-weight: var(--weight-semibold);
+    }
+
+    /* Phones only have room for five links. RSS is also in the footer. */
+    @container (width < 440px) {
+      .wide {
+        display: none;
+      }
     }
   }
 </style>

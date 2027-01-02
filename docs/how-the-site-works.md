@@ -33,9 +33,9 @@ One page for any AI agent (or person) that needs the whole picture of José's si
 
 ## Code map
 
-- `src/content/<collection>/`: blog, bookmarks, changelog, lego, products, features, series, tags, categories, pages (body of /about and /uses). Schemas in `src/content.config.ts`.
+- `src/content/<collection>/`: blog, bookmarks, changelog, lego, products, features, work (one file per row on /work), series, tags, categories, pages (body of /about and /uses). Schemas in `src/content.config.ts`.
 - `src/pages/`: one file per page or route. `src/layouts/BaseLayout.astro`: head, nav, footer, analytics.
-- `src/components/`: the 25 components, matching the Figma library.
+- `src/components/`: the 26 components, matching the Figma library (except WorkList, which isn't in Figma yet).
 - `src/styles/tokens.css`: every color, size and space. This is the one to edit. `npm run tokens` makes the files in `tokens/` from it, for Figma, and CI checks the two match.
 - `public/_redirects` and `public/_headers`: real redirects and headers.
 - `docs/`: the brief (plan and phases), the design system audit, the launch comparison, the fix-later list.

@@ -143,4 +143,21 @@ const lego = defineCollection({
     }),
 });
 
-export const collections = { pages, blog, tags, series, categories, bookmarks, changelog, products, features, lego };
+// One row each on /work. No body: `url` is where the row goes, a page on this
+// site ("/about#career") or another site's address.
+const work = defineCollection({
+  loader: md('work'),
+  schema: z
+    .strictObject({
+      ...common,
+      section: z.enum(['Work', 'Self-initiated']),
+      roles: z.array(z.string()).min(1),
+      url: z.union([z.url(), z.string().startsWith('/')]),
+      startYear: z.number().int().optional(), // without it the row shows no year
+      endYear: z.number().int().optional(), // only if it ran longer than a year
+      current: z.boolean().default(false), // still going: shows "2017–now", and comes first
+    })
+    .refine((w) => !(w.current && w.endYear), { message: 'Use current or endYear, not both', path: ['endYear'] }),
+});
+
+export const collections = { pages, blog, tags, series, categories, bookmarks, changelog, products, features, lego, work };
