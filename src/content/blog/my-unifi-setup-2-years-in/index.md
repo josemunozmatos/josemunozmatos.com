@@ -11,6 +11,8 @@ tags: ["home-project","smart-home","tech"]
 category: "tech"
 ---
 
+_Heads up, some links in this post are affiliate links. If you shop using them, I'll get a small commission at no cost to you. As an Amazon Associate I earn from qualifying purchases._
+
 Two years ago, we moved into our new house in Puerto Rico, and one of the first projects I wanted to tackle was the network. Today it runs on 3 UniFi access points, Ethernet to every room and a little rack under the TV.
 
 My wife and I both work from home full time, so my day is all Zoom calls and meetings, and I need my connection to be rock solid for my job. We're also home a lot and love watching TV and movies, so having the best network is a priority for us.
@@ -81,7 +83,7 @@ The living room with the BESTÅ closed, and with the door open so you can see th
 
 </div>
 
-Finding a rack that fit took some searching, and I went with one from Amazon.
+Finding a rack that fit took some searching, and I went with [one from Amazon](https://www.amazon.com/dp/B084P2PQ3G?tag=josemunozma02-20).
 
 <div class="photo-grid">
 
@@ -178,10 +180,10 @@ This part was very cool. I sent Claude pictures of my rack and screenshots from 
 | --- | --- | ---: | ---: |
 | Gateway | [UniFi Dream Machine SE](https://store.ui.com/us/en/products/udm-se) | 1 | $499 |
 | Main switch | [UniFi Pro Max 24 PoE](https://store.ui.com/us/en/products/usw-pro-max-24-poe) | 1 | $799 |
-| Patch panel | [Rapink 24-port Cat6 pass-through](https://www.newegg.com/p/3C6-005Y-02CC3) | 1 | $75 |
-| Rack | [StarTech 4U desktop open frame rack](https://www.startech.com/en-us/products/rk4od) | 1 | $68 |
+| Patch panel | [Rapink 24-port Cat6 pass-through](https://www.newegg.com/p/3C6-005Y-02CC3) ([Amazon](https://www.amazon.com/dp/B0CPVFZXSS?tag=josemunozma02-20)) | 1 | $75 |
+| Rack | [StarTech 4U desktop open frame rack](https://www.startech.com/en-us/products/rk4od) ([Amazon](https://www.amazon.com/dp/B084P2PQ3G?tag=josemunozma02-20)) | 1 | $68 |
 | Battery backup | [CyberPower S175UC](https://www.cyberpowersystems.com/product/ups/battery-backup/s175uc/) | 1 | $130 |
-| Cabinet fan | [AC Infinity AIRPLATE S7](https://acinfinity.com/airplate-s7-quiet-cabinet-cooling-fan-12-with-speed-controller/) | 1 | $50 |
+| Cabinet fan | [AC Infinity AIRPLATE S7](https://acinfinity.com/airplate-s7-quiet-cabinet-cooling-fan-12-with-speed-controller/) ([Amazon](https://www.amazon.com/dp/B009CO543S?tag=josemunozma02-20)) | 1 | $50 |
 | Upstairs switch | [UniFi Enterprise 8 PoE](https://store.ui.com/us/en/category/switching-utility/products/usw-enterprise-8-poe) | 1 | $479 |
 | Access points | [UniFi U7 Pro Wall](https://store.ui.com/us/en/category/all-wifi/products/u7-pro-wall) | 3 | $597 |
 | Room switches | [UniFi Flex Mini](https://store.ui.com/us/en/products/usw-flex-mini) | 2 | $58 |

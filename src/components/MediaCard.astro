@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import NewTab from './NewTab.astro';
+import { isAffiliate } from '../lib/affiliate-links.mjs';
 
 interface Props {
   href: string;
@@ -27,7 +28,7 @@ const { href, title, image, imageAlt = '', eyebrow, meta, summary, action, layou
 const external = /^https?:/.test(href);
 ---
 
-<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: 'noopener' }} data-umami-event={event} data-umami-event-clicked={event && 'Card'} data-umami-event-detail={event && code}>
+<a class:list={['card', 'media-card', layout, { icon }]} href={href} {...external && { target: '_blank', rel: isAffiliate(href) ? 'noopener sponsored' : 'noopener' }} data-umami-event={event} data-umami-event-clicked={event && 'Card'} data-umami-event-detail={event && code}>
   {
     image && (
       <Image

@@ -97,7 +97,7 @@ It waits for José instead, and the run shows as failed, when a check fails or w
 ## Decisions to know about
 
 - **Newsletter:** the plan is one email a month, sent with Audienceful instead of Buttondown. The site part is pull request #82. Don't merge it until `newsletterForm` in `src/lib/site.ts` has Audienceful's address and a test signup worked. José approves every send.
-- **Affiliate links:** the Notion database "Affiliate Links" is the only list. Each program gets one Dub.co link (`link.josemunozmatos.com/…`). Amazon links go straight to Amazon, never through Dub.co, and those posts need the Amazon disclosure line. What's left is in issue #50 and `docs/fix-later.md`.
+- **Affiliate links:** the Notion database "Affiliate Links" is the only list. Each program gets one Dub.co link (`link.josemunozmatos.com/…`). Amazon links go straight to Amazon, never through Dub.co, and those posts need the Amazon disclosure line. The build adds `rel="sponsored"` to them on its own; a new program goes in the list in `src/lib/affiliate-links.mjs`. What's left is in issue #50 and `docs/fix-later.md`.
 - **Analytics:** Umami counts clicks. Tinylytics stays only for the 👍 button and the counters on /about.
 - **Testing analytics:** block `tinylytics.app/collector`, `tinylytics.app/kudos` and `gateway.umami.is` in the test browser, so no fake visits are counted. The Tinylytics script doesn't load on localhost.
 - **Checking affiliate links:** the Notion and Webflow ones can answer 404 to a plain `curl`. Use a normal browser user agent before calling one broken.

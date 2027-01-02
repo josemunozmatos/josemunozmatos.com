@@ -1,7 +1,8 @@
 ---
 id: "640cf0edf79bec7b804a79b1"
-title: "Repurposing an old iPad mini into a home office meeting conference room display"
+title: "How I Turned an Old iPad Into a Meeting Room Display"
 date: 2023-03-18
+excerpt: "How I mounted an old iPad mini outside my office to show when I'm in a meeting, with the parts, power and app I used."
 image: "./image.png"
 showImage: true
 featured: true
@@ -21,9 +22,9 @@ Looking for a plan B, I learned that a whole category of iPad apps exists for th
 
 I mounted the iPad on a small wall between my wife and my office. The setup needed to look presentable even when not in use because our apartment is small, and most guests would see the iPad.
 
-For the actual mount, I decided to go with the [Elago Home Hub](https://www.elago.com/products/home-hub-mount-white) because of its minimal looks. Also, unlike similar products, it's designed to work with any size iPad. Plus, it comes in multiple colors; I chose black because it contrasts better with the white iPad Mini. Most of the other products in this category needed to be more bulky or required in-wall installation.
+For the actual mount, I decided to go with the [Elago Home Hub](https://www.amazon.com/dp/B078YR6PPL?tag=josemunozma02-20) because of its minimal looks. Also, unlike similar products, it's designed to work with any size iPad. Plus, it comes in multiple colors; I chose black because it contrasts better with the white iPad Mini. Most of the other products in this category needed to be more bulky or required in-wall installation.
 
-I used [Command Strips](https://www.command.com/3M/en_US/command/) to attach it to the wall instead of drilling. This way, I could readjust the strips if I did not like the result or the placement. I love these strips and use them to hang almost everything around the house. One minor hiccup is that I had to use a little bit of Gorilla Glue because the rubber of the Home Hub was not adhering to the Command Strips.
+I used [Command Strips](https://www.amazon.com/dp/B07P32RHQ4?tag=josemunozma02-20) to attach it to the wall instead of drilling. This way, I could readjust the strips if I did not like the result or the placement. I love these strips and use them to hang almost everything around the house. One minor hiccup is that I had to use a little bit of Gorilla Glue because the rubber of the Home Hub was not adhering to the Command Strips.
 
 The final result was perfect and left me enough space between the wall and iPad for the charging cables.
 
@@ -52,12 +53,12 @@ Then, I created time-based automation in the Homekit app to control the Vocolinc
 These were all the materials and devices I used to mount and power the iPad mini:
 
 -   [iPad Mini 1st Gen](https://www.gsmarena.com/apple_ipad_mini_wi_fi-5070.php)
--   [Elago Home Hub Mount](https://www.elago.com/products/home-hub-mount-white)
+-   [Elago Home Hub Mount](https://www.amazon.com/dp/B078YR6PPL?tag=josemunozma02-20)
 -   [90-degree USB to lightning cable](https://www.amazon.com/dp/B09BN1N44Y?tag=josemunozma02-20)
 -   [USB Extension Cable](https://www.amazon.com/dp/B06XC9FV7Q?tag=josemunozma02-20)
 -   [Cord Hider](https://www.amazon.com/dp/B09QCF7PJ5?tag=josemunozma02-20)
 -   [Gorilla super glue](https://www.gorillatough.com/product/gorilla-super-glue/)
--   [Command Strips](https://www.command.com/3M/en_US/command/)
+-   [Command Strips](https://www.amazon.com/dp/B07P32RHQ4?tag=josemunozma02-20)
 -   [Vocolinc Homekit](https://www.amazon.com/dp/B091KS37F4?tag=josemunozma02-20)
 
 ## The Software
